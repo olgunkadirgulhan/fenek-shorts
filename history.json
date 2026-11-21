@@ -767,12 +767,18 @@
    "format": "kelime",
    "topic": "a1home",
    "title": "Almanca 9. sınıf 1. dönem: Ev 🏠 #almanca"
+  },
+  {
+   "id": "20261121-1649-sahne",
+   "format": "sahne",
+   "topic": "g_kutuphanede",
+   "title": "Kütüphanede: Almanca diyalog 📚 | A1 #almanca"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 128,
+ "count": 129,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -901,6 +907,7 @@
   "kelime|b1trip|das Reiseziel/der Bahnsteig/der Wechselkurs/die Führung/die Unterkunft",
   "sahne|g_okulun_ilk_gunu|Hallo, ich bin Lena. Und du?/Hast du einen Kaffee dabei?/Ich heiße Emre. Guten Morgen!/Ja, besonders ohne Matheprüfung heute!/Nein, aber ich habe süßen Tee./Tee am Morgen ist sehr gut./der Tee",
   "kelime|a1cal|das Jahr/der August/der Dienstag/der Mai/der Monat",
-  "kelime|a1home|das Bett/der Boden/der Kleiderschrank/der Schlüssel/der Tisch"
+  "kelime|a1home|das Bett/der Boden/der Kleiderschrank/der Schlüssel/der Tisch",
+  "sahne|g_kutuphanede|Dann lies lieber leise weiter, Urlaubskopf!/Du vergisst heute echt alles, Lena./Emre, hast du mein Handy gesehen?/Ja, mein Kopf ist im Urlaub./Nein, schau mal unter den Büchern./Oh, hier ist es ja!/das Handy"
  ]
 }
