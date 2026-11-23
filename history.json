@@ -779,12 +779,18 @@
    "format": "kelime",
    "topic": "a1food",
    "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ Yiyecekler | A1"
+  },
+  {
+   "id": "20261123-1649-kelime",
+   "format": "kelime",
+   "topic": "a1school",
+   "title": "Almanca yazılıdan önce izle ✍️ Okul (9. sınıf, A1)"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 130,
+ "count": 131,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -915,6 +921,7 @@
   "kelime|a1cal|das Jahr/der August/der Dienstag/der Mai/der Monat",
   "kelime|a1home|das Bett/der Boden/der Kleiderschrank/der Schlüssel/der Tisch",
   "sahne|g_kutuphanede|Dann lies lieber leise weiter, Urlaubskopf!/Du vergisst heute echt alles, Lena./Emre, hast du mein Handy gesehen?/Ja, mein Kopf ist im Urlaub./Nein, schau mal unter den Büchern./Oh, hier ist es ja!/das Handy",
-  "kelime|a1food|das Mittagessen/der Joghurt/der Nachtisch/die Marmelade/die Speisekarte"
+  "kelime|a1food|das Mittagessen/der Joghurt/der Nachtisch/die Marmelade/die Speisekarte",
+  "kelime|a1school|das Papier/der Bleistift/der Radiergummi/die Hausaufgabe/die Prüfung"
  ]
 }
