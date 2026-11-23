@@ -170,6 +170,15 @@
     "die Arbeit",
     "der Bus"
    ]
+  },
+  {
+   "date": "2026-11-23",
+   "unit": "family",
+   "words": [
+    "die Schwester",
+    "das Haus",
+    "der Hund"
+   ]
   }
  ],
  "sentences": [
@@ -229,6 +238,9 @@
   "Dann braten wir sie im Topf an.",
   "Ich wache um sieben auf und dusche.",
   "Frühstückst du?",
-  "Ich koche Abendessen und sehe fern."
+  "Ich koche Abendessen und sehe fern.",
+  "Wo wohnen deine Eltern?",
+  "Hast du einen Hund?",
+  "Ich liebe Katzen!"
  ]
 }
