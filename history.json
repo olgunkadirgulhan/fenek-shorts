@@ -803,12 +803,18 @@
    "format": "kelime",
    "topic": "a1num",
    "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ Sayılar | A1"
+  },
+  {
+   "id": "20261127-1649-sahne",
+   "format": "sahne",
+   "topic": "g_kafede_siparis",
+   "title": "Kafede sipariş: Almanca diyalog ☕ | A1 #almanca"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 134,
+ "count": 135,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -943,6 +949,7 @@
   "kelime|a1school|das Papier/der Bleistift/der Radiergummi/die Hausaufgabe/die Prüfung",
   "sahne|g_magazada_beden|Aber du bist doch gar nicht so groß!/Die sieht wirklich sehr schön aus, Lena./Emre, schau dir mal diese rote Jacke an!/Ich nehme lieber gleich Größe XXL./Nach dem Essen passt nur das./Welche Größe brauchst du denn hier?/die Jacke",
   "kelime|a1verbs|denken/hören/wissen/wohnen/wollen",
-  "kelime|a1num|dreizehn/tausend/vierzehn/vierzig/zwölf"
+  "kelime|a1num|dreizehn/tausend/vierzehn/vierzig/zwölf",
+  "sahne|g_kafede_siparis|Das ist keine Milch, das ist Torte!/Genau, flüssiges Glück im großen Glas./Hi Emre, was trinken wir heute?/Ich möchte einen heißen Kakao, bitte./Kakao? Ohne Sahne hoffentlich!/Nein, mit ganz viel Sahne, bitte./der Kakao"
  ]
 }
