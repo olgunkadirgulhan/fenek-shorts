@@ -179,6 +179,15 @@
     "das Haus",
     "der Hund"
    ]
+  },
+  {
+   "date": "2026-11-27",
+   "unit": "hobby",
+   "words": [
+    "das Fitnessstudio",
+    "die Freizeit",
+    "der Fußball"
+   ]
   }
  ],
  "sentences": [
@@ -241,6 +250,9 @@
   "Ich koche Abendessen und sehe fern.",
   "Wo wohnen deine Eltern?",
   "Hast du einen Hund?",
-  "Ich liebe Katzen!"
+  "Ich liebe Katzen!",
+  "Was machst du in deiner Freizeit?",
+  "Tut mir leid, am Samstag habe ich Gitarrenunterricht.",
+  "Hast du noch andere Hobbys?"
  ]
 }
