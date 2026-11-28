@@ -809,12 +809,18 @@
    "format": "sahne",
    "topic": "g_kafede_siparis",
    "title": "Kafede sipariş: Almanca diyalog ☕ | A1 #almanca"
+  },
+  {
+   "id": "20261128-1649-kelime",
+   "format": "kelime",
+   "topic": "a1time",
+   "title": "Almanca yazılıdan önce izle ✍️ Zaman (9. sınıf, A1)"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 135,
+ "count": 136,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -950,6 +956,7 @@
   "sahne|g_magazada_beden|Aber du bist doch gar nicht so groß!/Die sieht wirklich sehr schön aus, Lena./Emre, schau dir mal diese rote Jacke an!/Ich nehme lieber gleich Größe XXL./Nach dem Essen passt nur das./Welche Größe brauchst du denn hier?/die Jacke",
   "kelime|a1verbs|denken/hören/wissen/wohnen/wollen",
   "kelime|a1num|dreizehn/tausend/vierzehn/vierzig/zwölf",
-  "sahne|g_kafede_siparis|Das ist keine Milch, das ist Torte!/Genau, flüssiges Glück im großen Glas./Hi Emre, was trinken wir heute?/Ich möchte einen heißen Kakao, bitte./Kakao? Ohne Sahne hoffentlich!/Nein, mit ganz viel Sahne, bitte./der Kakao"
+  "sahne|g_kafede_siparis|Das ist keine Milch, das ist Torte!/Genau, flüssiges Glück im großen Glas./Hi Emre, was trinken wir heute?/Ich möchte einen heißen Kakao, bitte./Kakao? Ohne Sahne hoffentlich!/Nein, mit ganz viel Sahne, bitte./der Kakao",
+  "kelime|a1time|der Abend/der Morgen/die Minute/manchmal/spät"
  ]
 }
