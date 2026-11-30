@@ -194,6 +194,7 @@ def metadata(ep):
     desc = (f"{ep.get('desc', '')}\n\n"
             + (f'Tüm üniteler ücretsiz: {site}\n' if site else '')
             + ('Android uygulaması: https://play.google.com/store/apps/details?id=app.fenek.learn&utm_source=youtube&utm_medium=fenektr\n' if site else '')
+            + ('iPhone uygulaması: https://apps.apple.com/app/fenek-learn-languages/id6834101873?pt=youtube&ct=fenektr\n' if site else '')
             + (f"Almanya'da iş arıyorsan Almanca CV (Lebenslauf) ve ön yazı: {cv}\n" if (cv := os.environ.get('CV_URL', '').strip()) else '')
             + 'Her gün yeni Almanca video. Takip et, Almancan her gün biraz daha gelişsin! 🔔\n\n'
             '#almanca #almancaöğren #deutsch #shorts')
