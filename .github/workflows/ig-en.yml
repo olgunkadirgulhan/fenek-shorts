@@ -4,7 +4,7 @@ name: ig-en
 # (Türkçe fenek-shorts videosu 16:00 UTC'de üretilip 15 UTC yuvasında ~17 UTC paylaşılır). Salı+Cuma: Reel yerine kaydırmalı gönderi.
 on:
   schedule:
-    - cron: "23 4,12 * * *"   # 2 İngilizce gönderi: 09 ve 15 UTC yuvaları
+    - cron: "23 4 * * *"   # 1 İngilizce gönderi: 09 UTC (17 UTC yuvası = Türkçe Almanca videos.yml, 12-02)
   workflow_dispatch:
     inputs:
       format:
