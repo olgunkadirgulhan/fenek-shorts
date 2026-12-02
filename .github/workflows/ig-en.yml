@@ -1,7 +1,7 @@
 name: ig-en
 # Instagram global hesabı (Fenek • Learn Languages) için çevirisiz Reel: kelime / I say-You say oyunu / cümle sırayla.
 # YouTube'a YÜKLEMEZ. social-<run> artifact'ı → social-hub 'fenek' slug'ı 06:00 UTC yuvasında paylaşır
-# (Türkçe fenek-shorts videosu 16:00 UTC'de üretilip 18:00 yuvasına kalır).
+# (Türkçe fenek-shorts videosu 16:00 UTC'de üretilip 15 UTC yuvasında ~17 UTC paylaşılır). Salı+Cuma: Reel yerine kaydırmalı gönderi.
 on:
   schedule:
     - cron: "23 4 * * *"
@@ -10,7 +10,7 @@ on:
       format:
         description: Format (boş = sıra kelime→oyun→cumle)
         type: choice
-        options: ["", kelime, oyun, cumle]
+        options: ["", kelime, oyun, cumle, carousel]
         default: ""
       lang:
         description: Dil (sadece kelime; boş = sıra en/de)
@@ -52,17 +52,19 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # sadece banka bitince yedek
         run: python ig_en.py ${{ inputs.format && format('--format {0}', inputs.format) || '' }} ${{ inputs.lang && format('--lang {0}', inputs.lang) || '' }} ${{ inputs.topic && format('--topic {0}', inputs.topic) || '' }}
+      - name: Commit history
+        run: |
+          git config user.name "fenek-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A ig_history.json $(ls -d ig_carousel 2>/dev/null)
+          git diff --cached --quiet && exit 0
+          git commit -m "ig-en: $(date -u +%F)"
+          git pull --rebase
+          git push
+      - name: Kaydırmalı görsel linkleri (commit SHA)
+        run: '[ -f social/post.json ] && sed -i "s/{SHA}/$(git rev-parse HEAD)/g" social/post.json || true'
       - uses: actions/upload-artifact@v5
         with:
           name: social-${{ github.run_id }}
           path: social/
           retention-days: 3
-      - name: Commit history
-        run: |
-          git config user.name "fenek-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add ig_history.json
-          git diff --cached --quiet && exit 0
-          git commit -m "ig-en: $(date -u +%F)"
-          git pull --rebase
-          git push

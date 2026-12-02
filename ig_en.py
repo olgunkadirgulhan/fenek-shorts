@@ -319,7 +319,8 @@ def outro_frame(img, lt, lg, n_all, q):
     e = lg.resize((sz, sz), Image.LANCZOS)
     img.paste(e, ((W - sz) // 2, 470 - (sz - 300) // 2), e)
     center_text(d, 830, q, fit(q, FONT_B, W - 120, 72), INK)
-    center_text(d, 960, f'{n_all}+ words · free', font(FONT_S, 40), SOFT)
+    center_text(d, 935, 'Send this to your study buddy!', fit('Send this to your study buddy!', FONT_B, W - 160, 56), ORANGE)
+    center_text(d, 1020, f'{n_all}+ words · free', font(FONT_S, 40), SOFT)
     d.rounded_rectangle((140, 1100, W - 140, 1240), 70, fill=ORANGE)
     center_text(d, 1128, 'Fenek app · link in bio', fit('Fenek app · link in bio', FONT_B, W - 360, 64), (255, 255, 255))
 
@@ -343,7 +344,7 @@ def make_cards(t, lang, fmt, items, out):
         segs.append((cur, dur, it))
         cur += dur
     OUTRO_T = cur
-    o = tr.say(cur + 0.4, f"Learn {L['name']} for free with Fenek!", LANG['en']['voice'])
+    o = tr.say(cur + 0.4, f"Send this to your study buddy! Learn {L['name']} free with Fenek.", LANG['en']['voice'])
     total = cur + max(3.2, 0.4 + o + 1.0)
     tr.sfx(cur + 0.05, 'ding', 0.4)
     tr.write(total, hash(t['id'] + fmt) % 1000)
@@ -417,8 +418,9 @@ def make_game(t, pairs, out):
     v_char, g = CHARS[who]
     v_you = 'en-US-AndrewNeural' if g == 'f' else 'en-US-EmmaNeural'
     tr = Track(out)
-    INTRO = max(2.4, 0.35 + tr.say(0.35, f"Practice your English! I say, you say: {title}.", v_char) + 0.4)
-    WAIT = 2.6                                     # izleyicinin cevap vereceği sessiz süre
+    pairs = pairs[:4]
+    INTRO = max(2.0, 0.25 + tr.say(0.25, f"Can you answer all four? {title}!", v_char) + 0.3)
+    WAIT = 2.3                                     # izleyicinin cevap vereceği sessiz süre
     segs, cur = [], INTRO
     for p in pairs:
         a = tr.say(cur + 0.3, p['a'], v_char)
@@ -431,7 +433,7 @@ def make_game(t, pairs, out):
         segs.append((cur, dur, tb - cur, tc - cur, p))
         cur += dur
     OUTRO_T = cur
-    o = tr.say(cur + 0.4, 'Practice more for free with Fenek!', v_char)
+    o = tr.say(cur + 0.4, 'Send this to your study buddy, and practice together!', v_char)
     total = cur + max(3.2, 0.4 + o + 1.0)
     tr.write(total, hash(t['id'] + 'oyun') % 1000)
 
@@ -468,7 +470,7 @@ def make_game(t, pairs, out):
             e = face.resize((sz, sz), Image.LANCZOS)
             img.paste(e, ((W - sz) // 2, 520 - (sz - 384) // 2), e)
             center_text(d, 990, title, fit(title, FONT_B, W - 140, 100), INK)
-            center_text(d, 1120, 'Answer out loud before the voice does!', fit('Answer out loud before the voice does!', FONT_S, W - 160, 44), SOFT)
+            center_text(d, 1110, 'Can you answer all 4?', fit('Can you answer all 4?', FONT_B, W - 160, 76), ORANGE)
         elif tm < OUTRO_T:
             i = next(k for k, s in enumerate(segs) if tm < s[0] + s[1])
             s0, du, ob, oc, p = segs[i]
@@ -503,6 +505,88 @@ def make_game(t, pairs, out):
     return mp4, total
 
 
+# ── kaydırmalı gönderi (Salı+Cuma; Mosseri 2025: carousel + kaydet/gönder iyi çalışıyor) ──
+CW, CH = 1080, 1350
+RAW = 'https://raw.githubusercontent.com/olgunkadirgulhan/fenek-shorts/{SHA}/'   # repo herkese açık; SHA iş akışında yazılır
+CAR_DIR = HERE / 'ig_carousel'
+
+
+def make_carousel(t, words, lang='en'):
+    L = LANG[lang]
+    title = t['title']['en']
+    n = len(words)
+    d0 = CAR_DIR / f"{datetime.now(timezone.utc):%Y%m%d}-{t['id']}"
+    d0.mkdir(parents=True, exist_ok=True)
+    y = np.linspace(0, 1, CH)[:, None, None]
+    bgimg = Image.fromarray(np.repeat((np.array(BG) * (1 - y) + np.array(BG2) * y).astype(np.uint8), CW, axis=1))
+    flag = emoji_png(L['flag'], 64)
+    f_head, f_small = font(FONT_S, 42), font(FONT_S, 38)
+    files = []
+
+    def base_(k):
+        im = bgimg.copy()
+        dr = ImageDraw.Draw(im)
+        im.paste(flag, (64, 64), flag)
+        dr.text((148, 70), f"{L['name']} · {t.get('cefr', 'A1')}", font=f_head, fill=INK)
+        if k:
+            dr.text((CW - 64 - f_small.getlength(k), 74), k, font=f_small, fill=SOFT)
+        dr.text(((CW - f_small.getlength('fenek')) / 2, CH - 90), 'fenek', font=f_small, fill=ORANGE)
+        return im, dr
+
+    def cx(dr, yy, text, f, fill):
+        dr.text(((CW - f.getlength(text)) / 2, yy), text, font=f, fill=fill)
+
+    im, dr = base_('')                                           # kapak
+    e = emoji_png(t.get('emoji') or words[0]['emoji'], 380)
+    im.paste(e, ((CW - 380) // 2, 230), e)
+    cx(dr, 690, f"{n} {L['n']}", fit(f"{n} {L['n']}", FONT_B, CW - 140, 84), ORANGE)
+    cx(dr, 800, title, fit(title, FONT_B, CW - 140, 112), INK)
+    dr.rounded_rectangle((CW / 2 - 200, 1010, CW / 2 + 200, 1110), 50, fill=INK)
+    fs = font(FONT_B, 58)
+    tx = CW / 2 - (fs.getlength('Swipe') + 60) / 2
+    dr.text((tx, 1026), 'Swipe', font=fs, fill=(255, 255, 255))
+    ax = tx + fs.getlength('Swipe') + 20                       # ok (Poppins'te → yok)
+    dr.line((ax, 1062, ax + 40, 1062), fill=(255, 255, 255), width=8)
+    dr.polygon([(ax + 30, 1046), (ax + 52, 1062), (ax + 30, 1078)], fill=(255, 255, 255))
+    slides = [im]
+    for i, w in enumerate(words):                                # kelime slaytları
+        im, dr = base_(f'{i + 1}/{n}')
+        e = emoji_png(w['emoji'], 520)
+        im.paste(e, ((CW - 520) // 2, 200), e)
+        cx(dr, 800, w['text'], fit(w['text'], FONT_B, CW - 140, 150), INK)
+        dr.rounded_rectangle((CW / 2 - 230, 1030, CW / 2 + 230, 1120), 45, fill=ORANGE)
+        cx(dr, 1043, 'Say it out loud', font(FONT_B, 50), (255, 255, 255))
+        slides.append(im)
+    im, dr = base_('')                                           # kapanış
+    lg = logo().resize((260, 260), Image.LANCZOS)
+    im.paste(lg, ((CW - 260) // 2, 200), lg)
+    cx(dr, 540, 'Save this for later', fit('Save this for later', FONT_B, CW - 140, 84), INK)
+    cx(dr, 660, 'Send it to your study buddy!', fit('Send it to your study buddy!', FONT_B, CW - 160, 60), ORANGE)
+    dr.rounded_rectangle((140, 860, CW - 140, 1000), 70, fill=ORANGE)
+    cx(dr, 888, 'Fenek app · link in bio', fit('Fenek app · link in bio', FONT_B, CW - 360, 64), (255, 255, 255))
+    slides.append(im)
+    for k, im in enumerate(slides):
+        f = d0 / f'{k + 1:02d}.jpg'
+        im.convert('RGB').save(f, quality=90)
+        files.append(f)
+    for old in sorted(CAR_DIR.iterdir())[:-6]:                  # IG görseli yayında kopyalar; eskileri tut-ma
+        for x in old.iterdir():
+            x.unlink()
+        old.rmdir()
+    return files
+
+
+def pick_carousel(hist, topic_id=None):
+    used = set(hist.get('used_carousel', []))
+    ok = lambda u: len([w for w in u['words'] if w.get('en') and w.get('emoji') and len(w['en']) <= 22]) >= 8  # noqa: E731
+    ts = [u for u in topics() if ok(u)]
+    t = next(u for u in ts if u['id'] == topic_id) if topic_id else \
+        (next((u for u in ts if u['id'] not in used), None) or ts[len(used) % len(ts)])
+    words = [{'emoji': w['emoji'], 'text': w['en']} for w in t['words']
+             if w.get('en') and w.get('emoji') and len(w['en']) <= 22][:8]
+    return t, words
+
+
 # ── açıklamalar ─────────────────────────────────────────────────────────
 GAME_TAGS = ['#learnenglish', '#englishspeaking', '#speakenglish', '#englishpractice', '#languagelearning']
 
@@ -511,15 +595,16 @@ def captions(t, lang, fmt, items):
     L = LANG[lang]
     title = t['title']['en']
     if fmt == 'oyun':
-        lines = '\n'.join(f"💬 {p['a']}\n🗣️ {p['b']}" for p in items)
-        ig = (f"Practice your English: {title} 🗣️\nI say… you say! Answer out loud before the voice does 👀\n\n{lines}\n\n"
-              f"Tag a friend to practice with 👇\nLearn English for free with Fenek 🦊 link in bio\n\n" + ' '.join(GAME_TAGS))
+        lines = '\n'.join(f"💬 {p['a']}\n🗣️ {p['b']}" for p in items[:4])
+        ig = (f"Practice your English: {title} 🗣️\nCan you answer all 4? Say it out loud before the voice does 👀\n\n{lines}\n\n"
+              f"📩 Send this to your study buddy and practice together!\nLearn English for free with Fenek 🦊 link in bio\n\n" + ' '.join(GAME_TAGS))
         tt = f"Practice your English: {title} 🗣️ I say… you say!\n\n" + ' '.join(GAME_TAGS[:4] + ['#fyp'])
         return ig, tt, GAME_TAGS, f"Practice your English: {title}"
     unit = L['n'] if fmt == 'kelime' else f"{L['name']} sentences"
     head = f"{len(items)} {unit}: {title}"
     lines = '\n'.join(f"{i['emoji']} {i['text']}" for i in items)
     ig = (f"{head} {L['flag']}\n\n{lines}\n\nListen, then say each one out loud 🗣️ Save it for later 📌\n"
+          f"📩 Send it to a friend who's learning too!\n"
           f"Learn {L['name']} for free with Fenek 🦊 link in bio\n\n" + ' '.join(L['tags']))
     tt = f"{head} {L['flag']}\nSay them out loud 🗣️\n\n" + ' '.join(L['tags'][:4] + ['#fyp'])
     return ig, tt, L['tags'], head
@@ -528,17 +613,36 @@ def captions(t, lang, fmt, items):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--lang', choices=list(LANG))
-    ap.add_argument('--format', choices=FORMATS)
+    ap.add_argument('--format', choices=FORMATS + ['carousel'])
     ap.add_argument('--topic')
     ap.add_argument('--out', default=str(HERE / 'social'))
     ap.add_argument('--no-history', action='store_true')
     a = ap.parse_args()
     hist = json.loads(HIST.read_text(encoding='utf-8')) if HIST.exists() else {'used': [], 'count': 0}
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    if a.format == 'carousel' or (not a.format and not a.topic and datetime.now(timezone.utc).weekday() in (1, 4)):
+        t, words = pick_carousel(hist, a.topic)
+        files = make_carousel(t, words)
+        (out / 'video.mp4').unlink(missing_ok=True)
+        title = f"{len(words)} English words: {t['title']['en']}"
+        lines = '\n'.join(f"{w['emoji']} {w['text']}" for w in words)
+        ig = (f"{title} 🇬🇧\n\n{lines}\n\nSwipe, say each word out loud 🗣️ Save it for later 📌\n"
+              f"📩 Send it to your study buddy!\nLearn English for free with Fenek 🦊 link in bio\n\n" + ' '.join(LANG['en']['tags']))
+        (out / 'post.json').write_text(json.dumps({
+            'channel': 'Fenek Global', 'title': title, 'instagram': ig, 'tiktok': '', 'tags': LANG['en']['tags'],
+            'carousel': [RAW + str(f.relative_to(HERE)) for f in files],
+            'comment': 'Which word was new for you? Write it below 👇 Follow for a new list every day 🦊',
+            'lang': 'en', 'format': 'carousel', 'topic': t['id']}, ensure_ascii=False, indent=1), encoding='utf-8')
+        if not a.no_history:
+            hist.setdefault('used_carousel', []).append(t['id'])
+            hist['last'] = datetime.now(timezone.utc).isoformat()
+            HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
+        print(f'[ig_en] carousel: {title} ({len(files)} slayt) → {files[0].parent}')
+        return
     t, lang, fmt, items = pick(hist, a.topic, a.lang, a.format)
     work = HERE / 'output' / f"ig-{fmt}-{t['id']}-{lang}"
     mp4, total = make_game(t, items, work) if fmt == 'oyun' else make_cards(t, lang, fmt, items, work)
-    out = Path(a.out)
-    out.mkdir(parents=True, exist_ok=True)
     (out / 'video.mp4').write_bytes(mp4.read_bytes())
     ig, tiktok, tags, title = captions(t, lang, fmt, items)
     (out / 'post.json').write_text(json.dumps({
