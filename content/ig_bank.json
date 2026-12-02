@@ -1,0 +1,1186 @@
+{
+ "oyun": [
+  {
+   "topic": "greet",
+   "pairs": [
+    {
+     "a": "Hi! I'm new here. What's your name?",
+     "b": "Hi! I'm Alex. Nice to meet you."
+    },
+    {
+     "a": "Nice to meet you too! Where are you from?",
+     "b": "I'm from Brazil. And you?"
+    },
+    {
+     "a": "I'm from Canada. How long have you lived here?",
+     "b": "About two years now."
+    },
+    {
+     "a": "Do you like it here?",
+     "b": "Yes, I love it!"
+    },
+    {
+     "a": "Great! See you around!",
+     "b": "See you later!"
+    }
+   ],
+   "title": "Meeting someone new",
+   "cefr": "A1",
+   "who": "friend"
+  },
+  {
+   "topic": "family",
+   "pairs": [
+    {
+     "a": "Do you have any brothers or sisters?",
+     "b": "Yes, I have one older sister."
+    },
+    {
+     "a": "Is she married?",
+     "b": "Yes, and she has two kids."
+    },
+    {
+     "a": "So you're an aunt! Do you see them often?",
+     "b": "Every weekend, actually."
+    },
+    {
+     "a": "Who do you look like more?",
+     "b": "People say I look like my dad."
+    },
+    {
+     "a": "That's sweet. Say hi to them!",
+     "b": "Thanks, I will!"
+    }
+   ],
+   "title": "Talking about family",
+   "cefr": "A1",
+   "who": "lina"
+  },
+  {
+   "topic": "cafe",
+   "pairs": [
+    {
+     "a": "Hi! What can I get for you?",
+     "b": "A large latte, please."
+    },
+    {
+     "a": "Hot or iced?",
+     "b": "Iced, please."
+    },
+    {
+     "a": "Anything to eat?",
+     "b": "Yes, a chocolate muffin."
+    },
+    {
+     "a": "For here or to go?",
+     "b": "To go, please."
+    },
+    {
+     "a": "That's six dollars fifty.",
+     "b": "Here you go. Thanks!"
+    }
+   ],
+   "title": "At the café",
+   "cefr": "A1",
+   "who": "lina"
+  },
+  {
+   "topic": "city",
+   "pairs": [
+    {
+     "a": "Excuse me, are you lost?",
+     "b": "Yes, I'm looking for the station."
+    },
+    {
+     "a": "Go straight and turn left.",
+     "b": "Is it far from here?"
+    },
+    {
+     "a": "About five minutes on foot.",
+     "b": "Great. Is there a bus too?"
+    },
+    {
+     "a": "Yes, bus number twelve.",
+     "b": "Thank you so much!"
+    },
+    {
+     "a": "No problem. Have a nice day!",
+     "b": "You too!"
+    }
+   ],
+   "title": "Asking for directions",
+   "cefr": "A1",
+   "who": "manager"
+  },
+  {
+   "topic": "shopping",
+   "pairs": [
+    {
+     "a": "Hi! Can I help you?",
+     "b": "Yes, do you have this in blue?"
+    },
+    {
+     "a": "What size do you need?",
+     "b": "Medium, please."
+    },
+    {
+     "a": "Here you are. The fitting room is there.",
+     "b": "Thanks! How much is it?"
+    },
+    {
+     "a": "It's thirty dollars, but it's on sale today.",
+     "b": "Perfect, I'll take it."
+    },
+    {
+     "a": "Cash or card?",
+     "b": "Card, please."
+    }
+   ],
+   "title": "Shopping for clothes",
+   "cefr": "A1",
+   "who": "lina"
+  },
+  {
+   "topic": "doctor",
+   "pairs": [
+    {
+     "a": "Hello. What seems to be the problem?",
+     "b": "I have a bad headache."
+    },
+    {
+     "a": "How long have you had it?",
+     "b": "Since yesterday morning."
+    },
+    {
+     "a": "Do you have a fever?",
+     "b": "Yes, a little."
+    },
+    {
+     "a": "Take this twice a day.",
+     "b": "Should I take it with food?"
+    },
+    {
+     "a": "Yes, and drink lots of water.",
+     "b": "Okay. Thank you, doctor."
+    }
+   ],
+   "title": "At the doctor",
+   "cefr": "A2",
+   "who": "manager"
+  },
+  {
+   "topic": "travel",
+   "pairs": [
+    {
+     "a": "Good morning. Passport, please.",
+     "b": "Here you go."
+    },
+    {
+     "a": "What's the purpose of your visit?",
+     "b": "I'm here on vacation."
+    },
+    {
+     "a": "How long are you staying?",
+     "b": "Two weeks."
+    },
+    {
+     "a": "Where are you staying?",
+     "b": "At a hotel downtown."
+    },
+    {
+     "a": "Enjoy your trip!",
+     "b": "Thank you!"
+    }
+   ],
+   "title": "At the airport",
+   "cefr": "A2",
+   "who": "customer"
+  },
+  {
+   "topic": "work",
+   "pairs": [
+    {
+     "a": "So, tell me about yourself.",
+     "b": "I'm a designer with five years of experience."
+    },
+    {
+     "a": "Why do you want this job?",
+     "b": "I love your products and your team."
+    },
+    {
+     "a": "What's your biggest strength?",
+     "b": "I learn fast and I work well with people."
+    },
+    {
+     "a": "When can you start?",
+     "b": "I can start next month."
+    },
+    {
+     "a": "Great. We'll call you soon.",
+     "b": "Thank you for your time."
+    }
+   ],
+   "title": "A job interview",
+   "cefr": "A2",
+   "who": "manager"
+  },
+  {
+   "topic": "housing",
+   "pairs": [
+    {
+     "a": "Hi! Are you here to see the apartment?",
+     "b": "Yes, I am. Can I look around?"
+    },
+    {
+     "a": "Sure. This is the living room.",
+     "b": "It's very bright! How much is the rent?"
+    },
+    {
+     "a": "Twelve hundred a month.",
+     "b": "Are bills included?"
+    },
+    {
+     "a": "Water is included, electricity isn't.",
+     "b": "When is it available?"
+    },
+    {
+     "a": "From the first of next month.",
+     "b": "Great, I'm interested!"
+    }
+   ],
+   "title": "Renting an apartment",
+   "cefr": "A2",
+   "who": "customer"
+  },
+  {
+   "topic": "clothes",
+   "pairs": [
+    {
+     "a": "That jacket looks great on you!",
+     "b": "Really? I'm not sure about the color."
+    },
+    {
+     "a": "Green really suits you.",
+     "b": "Thanks! Is it too big?"
+    },
+    {
+     "a": "Maybe try a smaller size.",
+     "b": "Good idea. Can you hold my bag?"
+    },
+    {
+     "a": "Of course. Take your time.",
+     "b": "How do I look now?"
+    },
+    {
+     "a": "Perfect! Buy it!",
+     "b": "Okay, okay, you win!"
+    }
+   ],
+   "title": "Trying on clothes",
+   "cefr": "A2",
+   "who": "friend"
+  },
+  {
+   "topic": "routine",
+   "pairs": [
+    {
+     "a": "What time do you usually get up?",
+     "b": "Around seven o'clock."
+    },
+    {
+     "a": "Do you eat breakfast?",
+     "b": "Just coffee and some toast."
+    },
+    {
+     "a": "How do you get to work?",
+     "b": "I take the bus."
+    },
+    {
+     "a": "What do you do after work?",
+     "b": "I go to the gym or cook dinner."
+    },
+    {
+     "a": "Wow, you're so organized!",
+     "b": "I try my best!"
+    }
+   ],
+   "title": "Daily routine",
+   "cefr": "A1",
+   "who": "lina"
+  },
+  {
+   "topic": "weather",
+   "pairs": [
+    {
+     "a": "Wow, it's so cold today!",
+     "b": "I know! I forgot my gloves."
+    },
+    {
+     "a": "Do you think it will snow?",
+     "b": "Maybe tonight."
+    },
+    {
+     "a": "Do you like winter?",
+     "b": "Not really. I prefer summer."
+    },
+    {
+     "a": "Me too. I love the beach.",
+     "b": "Let's go somewhere warm!"
+    },
+    {
+     "a": "Good idea! Where?",
+     "b": "How about Spain?"
+    }
+   ],
+   "title": "Talking about the weather",
+   "cefr": "A1",
+   "who": "friend"
+  },
+  {
+   "topic": "hobby",
+   "pairs": [
+    {
+     "a": "What do you do in your free time?",
+     "b": "I love playing the guitar."
+    },
+    {
+     "a": "Cool! How long have you played?",
+     "b": "About three years."
+    },
+    {
+     "a": "Do you play in a band?",
+     "b": "No, just for fun at home."
+    },
+    {
+     "a": "Can you play a song for me?",
+     "b": "Sure, but don't laugh!"
+    },
+    {
+     "a": "I promise I won't!",
+     "b": "Okay, here we go!"
+    }
+   ],
+   "title": "Free time",
+   "cefr": "A1",
+   "who": "lina"
+  },
+  {
+   "topic": "cooking",
+   "pairs": [
+    {
+     "a": "What are you cooking? It smells amazing!",
+     "b": "Pasta with tomato sauce."
+    },
+    {
+     "a": "Can I help you?",
+     "b": "Sure! Can you cut the onions?"
+    },
+    {
+     "a": "How many onions do you need?",
+     "b": "Just two, please."
+    },
+    {
+     "a": "Should I add salt?",
+     "b": "Yes, just a little."
+    },
+    {
+     "a": "When is it ready?",
+     "b": "In ten minutes!"
+    }
+   ],
+   "title": "In the kitchen",
+   "cefr": "A1",
+   "who": "friend"
+  },
+  {
+   "topic": "restaurant",
+   "pairs": [
+    {
+     "a": "Good evening! Do you have a reservation?",
+     "b": "Yes, a table for two."
+    },
+    {
+     "a": "Right this way. Here's the menu.",
+     "b": "Thank you. What do you recommend?"
+    },
+    {
+     "a": "The fish is very good today.",
+     "b": "I'll have the fish, please."
+    },
+    {
+     "a": "Anything to drink?",
+     "b": "Just water, please."
+    },
+    {
+     "a": "Is everything okay with your meal?",
+     "b": "Yes, it's delicious!"
+    }
+   ],
+   "title": "At the restaurant",
+   "cefr": "A1",
+   "who": "lina"
+  },
+  {
+   "topic": "relations",
+   "pairs": [
+    {
+     "a": "You look happy today!",
+     "b": "I am! I have a date tonight."
+    },
+    {
+     "a": "Oh, nice! Where are you going?",
+     "b": "To a small Italian restaurant."
+    },
+    {
+     "a": "How did you meet?",
+     "b": "We met at a friend's party."
+    },
+    {
+     "a": "Are you nervous?",
+     "b": "A little bit, honestly."
+    },
+    {
+     "a": "You'll be fine. Have fun!",
+     "b": "Thanks! I'll tell you everything tomorrow."
+    }
+   ],
+   "title": "Dating",
+   "cefr": "A2",
+   "who": "lina"
+  },
+  {
+   "topic": "digital",
+   "pairs": [
+    {
+     "a": "My phone is so slow!",
+     "b": "Have you tried restarting it?"
+    },
+    {
+     "a": "Yes, but it didn't help.",
+     "b": "Maybe your storage is full."
+    },
+    {
+     "a": "How do I check that?",
+     "b": "Go to settings, then storage."
+    },
+    {
+     "a": "Wow, I have too many photos!",
+     "b": "Back them up and delete some."
+    },
+    {
+     "a": "Thanks, that's a great tip!",
+     "b": "No problem!"
+    }
+   ],
+   "title": "Phone problems",
+   "cefr": "A2",
+   "who": "friend"
+  },
+  {
+   "topic": "education",
+   "pairs": [
+    {
+     "a": "How are your classes going?",
+     "b": "Pretty good, but math is hard."
+    },
+    {
+     "a": "Do you need any help?",
+     "b": "Yes, please! Do you have time?"
+    },
+    {
+     "a": "Sure, after lunch?",
+     "b": "Perfect. Where should we meet?"
+    },
+    {
+     "a": "In the library, at two.",
+     "b": "Great. I'll bring my notes."
+    },
+    {
+     "a": "See you there!",
+     "b": "Thanks a lot!"
+    }
+   ],
+   "title": "At school",
+   "cefr": "A2",
+   "who": "lina"
+  },
+  {
+   "topic": "business",
+   "pairs": [
+    {
+     "a": "Thanks for coming to the meeting.",
+     "b": "Thanks for inviting me."
+    },
+    {
+     "a": "Did you get my email?",
+     "b": "Yes, I read it this morning."
+    },
+    {
+     "a": "What do you think about the plan?",
+     "b": "I like it, but the budget is tight."
+    },
+    {
+     "a": "Can you send me your ideas?",
+     "b": "Sure, I'll send them by Friday."
+    },
+    {
+     "a": "Great. Let's talk next week.",
+     "b": "Sounds good!"
+    }
+   ],
+   "title": "A work meeting",
+   "cefr": "A2",
+   "who": "manager"
+  },
+  {
+   "topic": "town",
+   "pairs": [
+    {
+     "a": "Is there a pharmacy near here?",
+     "b": "Yes, next to the bank."
+    },
+    {
+     "a": "Is it open on Sundays?",
+     "b": "I think it's open until noon."
+    },
+    {
+     "a": "Is there a supermarket too?",
+     "b": "Yes, across the street."
+    },
+    {
+     "a": "Thanks! You know this area well.",
+     "b": "I've lived here for ten years."
+    },
+    {
+     "a": "Lucky you! It's a nice town.",
+     "b": "It really is!"
+    }
+   ],
+   "title": "Around town",
+   "cefr": "A1",
+   "who": "customer"
+  }
+ ],
+ "cumle": [
+  {
+   "topic": "greet",
+   "items": [
+    {
+     "emoji": "👋",
+     "text": "Hi! How are you doing?"
+    },
+    {
+     "emoji": "😊",
+     "text": "Nice to meet you!"
+    },
+    {
+     "emoji": "🌍",
+     "text": "Where are you from?"
+    },
+    {
+     "emoji": "💼",
+     "text": "What do you do for work?"
+    },
+    {
+     "emoji": "📱",
+     "text": "Can I get your number?"
+    },
+    {
+     "emoji": "👋",
+     "text": "See you later!"
+    }
+   ],
+   "title": "Meeting someone new",
+   "cefr": "A1"
+  },
+  {
+   "topic": "cafe",
+   "items": [
+    {
+     "emoji": "☕",
+     "text": "Can I have a coffee, please?"
+    },
+    {
+     "emoji": "🧊",
+     "text": "I'd like it iced, please."
+    },
+    {
+     "emoji": "🥐",
+     "text": "I'll have a croissant too."
+    },
+    {
+     "emoji": "🛍️",
+     "text": "It's to go, please."
+    },
+    {
+     "emoji": "💳",
+     "text": "Can I pay by card?"
+    },
+    {
+     "emoji": "🙏",
+     "text": "Thank you, have a nice day!"
+    }
+   ],
+   "title": "At the café",
+   "cefr": "A1"
+  },
+  {
+   "topic": "restaurant",
+   "items": [
+    {
+     "emoji": "🍽️",
+     "text": "A table for two, please."
+    },
+    {
+     "emoji": "📋",
+     "text": "Can I see the menu?"
+    },
+    {
+     "emoji": "🤔",
+     "text": "What do you recommend?"
+    },
+    {
+     "emoji": "🥗",
+     "text": "I'm vegetarian."
+    },
+    {
+     "emoji": "💧",
+     "text": "Could we have some water?"
+    },
+    {
+     "emoji": "🧾",
+     "text": "Can we have the bill, please?"
+    }
+   ],
+   "title": "At the restaurant",
+   "cefr": "A1"
+  },
+  {
+   "topic": "travel",
+   "items": [
+    {
+     "emoji": "✈️",
+     "text": "Where is gate twelve?"
+    },
+    {
+     "emoji": "🧳",
+     "text": "My suitcase is lost."
+    },
+    {
+     "emoji": "🎫",
+     "text": "One ticket to the city, please."
+    },
+    {
+     "emoji": "🏨",
+     "text": "I have a reservation."
+    },
+    {
+     "emoji": "🗺️",
+     "text": "How do I get downtown?"
+    },
+    {
+     "emoji": "🚕",
+     "text": "Can you call a taxi for me?"
+    }
+   ],
+   "title": "At the airport",
+   "cefr": "A1"
+  },
+  {
+   "topic": "shopping",
+   "items": [
+    {
+     "emoji": "👕",
+     "text": "Do you have this in medium?"
+    },
+    {
+     "emoji": "🪞",
+     "text": "Where is the fitting room?"
+    },
+    {
+     "emoji": "🏷️",
+     "text": "How much is this?"
+    },
+    {
+     "emoji": "💸",
+     "text": "Is it on sale?"
+    },
+    {
+     "emoji": "🔄",
+     "text": "Can I return it?"
+    },
+    {
+     "emoji": "🛍️",
+     "text": "I'll take it!"
+    }
+   ],
+   "title": "Shopping for clothes",
+   "cefr": "A1"
+  },
+  {
+   "topic": "doctor",
+   "items": [
+    {
+     "emoji": "🤒",
+     "text": "I don't feel well."
+    },
+    {
+     "emoji": "🤕",
+     "text": "My head hurts."
+    },
+    {
+     "emoji": "🌡️",
+     "text": "I have a fever."
+    },
+    {
+     "emoji": "💊",
+     "text": "Do I need medicine?"
+    },
+    {
+     "emoji": "📅",
+     "text": "Can I make an appointment?"
+    },
+    {
+     "emoji": "🛌",
+     "text": "I need to rest today."
+    }
+   ],
+   "title": "At the doctor",
+   "cefr": "A1"
+  },
+  {
+   "topic": "city",
+   "items": [
+    {
+     "emoji": "🗺️",
+     "text": "Excuse me, where is the station?"
+    },
+    {
+     "emoji": "➡️",
+     "text": "Is it far from here?"
+    },
+    {
+     "emoji": "🚌",
+     "text": "Which bus goes downtown?"
+    },
+    {
+     "emoji": "🚶",
+     "text": "Can I walk there?"
+    },
+    {
+     "emoji": "📍",
+     "text": "Can you show me on the map?"
+    },
+    {
+     "emoji": "🙏",
+     "text": "Thanks for your help!"
+    }
+   ],
+   "title": "Asking for directions",
+   "cefr": "A1"
+  },
+  {
+   "topic": "work",
+   "items": [
+    {
+     "emoji": "💼",
+     "text": "I have a meeting at ten."
+    },
+    {
+     "emoji": "📧",
+     "text": "I'll send you an email."
+    },
+    {
+     "emoji": "⏰",
+     "text": "Sorry, I'm running late."
+    },
+    {
+     "emoji": "🤝",
+     "text": "Nice working with you!"
+    },
+    {
+     "emoji": "📞",
+     "text": "Can I call you back later?"
+    },
+    {
+     "emoji": "🏠",
+     "text": "I'm working from home today."
+    }
+   ],
+   "title": "A job interview",
+   "cefr": "A1"
+  },
+  {
+   "topic": "routine",
+   "items": [
+    {
+     "emoji": "⏰",
+     "text": "I wake up at seven."
+    },
+    {
+     "emoji": "🚿",
+     "text": "I take a quick shower."
+    },
+    {
+     "emoji": "☕",
+     "text": "I drink coffee every morning."
+    },
+    {
+     "emoji": "🚌",
+     "text": "I take the bus to work."
+    },
+    {
+     "emoji": "🍝",
+     "text": "I cook dinner at eight."
+    },
+    {
+     "emoji": "😴",
+     "text": "I go to bed at eleven."
+    }
+   ],
+   "title": "Daily routine",
+   "cefr": "A1"
+  },
+  {
+   "topic": "weather",
+   "items": [
+    {
+     "emoji": "☀️",
+     "text": "It's a beautiful day!"
+    },
+    {
+     "emoji": "🌧️",
+     "text": "It's raining again."
+    },
+    {
+     "emoji": "❄️",
+     "text": "It's freezing outside!"
+    },
+    {
+     "emoji": "🌬️",
+     "text": "It's really windy today."
+    },
+    {
+     "emoji": "☂️",
+     "text": "Don't forget your umbrella."
+    },
+    {
+     "emoji": "🌡️",
+     "text": "It's too hot for me!"
+    }
+   ],
+   "title": "Talking about the weather",
+   "cefr": "A1"
+  },
+  {
+   "topic": "hobby",
+   "items": [
+    {
+     "emoji": "🎸",
+     "text": "I play the guitar."
+    },
+    {
+     "emoji": "📚",
+     "text": "I love reading books."
+    },
+    {
+     "emoji": "⚽",
+     "text": "Do you want to play football?"
+    },
+    {
+     "emoji": "🎮",
+     "text": "I play video games on weekends."
+    },
+    {
+     "emoji": "🏃",
+     "text": "I go running every morning."
+    },
+    {
+     "emoji": "🎨",
+     "text": "Painting helps me relax."
+    }
+   ],
+   "title": "Free time",
+   "cefr": "A1"
+  },
+  {
+   "topic": "family",
+   "items": [
+    {
+     "emoji": "👨‍👩‍👧",
+     "text": "I have a big family."
+    },
+    {
+     "emoji": "👵",
+     "text": "My grandma lives with us."
+    },
+    {
+     "emoji": "👶",
+     "text": "My sister just had a baby!"
+    },
+    {
+     "emoji": "🏡",
+     "text": "We visit my parents on Sundays."
+    },
+    {
+     "emoji": "❤️",
+     "text": "I miss my family."
+    },
+    {
+     "emoji": "📸",
+     "text": "This is my brother."
+    }
+   ],
+   "title": "Talking about family",
+   "cefr": "A1"
+  },
+  {
+   "topic": "housing",
+   "items": [
+    {
+     "emoji": "🏠",
+     "text": "I'm looking for an apartment."
+    },
+    {
+     "emoji": "💰",
+     "text": "How much is the rent?"
+    },
+    {
+     "emoji": "🛏️",
+     "text": "It has two bedrooms."
+    },
+    {
+     "emoji": "🔑",
+     "text": "When can I move in?"
+    },
+    {
+     "emoji": "🔧",
+     "text": "The heating is broken."
+    },
+    {
+     "emoji": "📦",
+     "text": "I'm moving next week."
+    }
+   ],
+   "title": "Renting an apartment",
+   "cefr": "A1"
+  },
+  {
+   "topic": "cooking",
+   "items": [
+    {
+     "emoji": "🍳",
+     "text": "I'm making breakfast."
+    },
+    {
+     "emoji": "🧂",
+     "text": "Can you pass the salt?"
+    },
+    {
+     "emoji": "🔥",
+     "text": "Turn on the oven, please."
+    },
+    {
+     "emoji": "🥕",
+     "text": "Cut the vegetables, please."
+    },
+    {
+     "emoji": "😋",
+     "text": "This tastes amazing!"
+    },
+    {
+     "emoji": "🍽️",
+     "text": "Dinner is ready!"
+    }
+   ],
+   "title": "In the kitchen",
+   "cefr": "A1"
+  },
+  {
+   "topic": "digital",
+   "items": [
+    {
+     "emoji": "📶",
+     "text": "What's the Wi-Fi password?"
+    },
+    {
+     "emoji": "🔋",
+     "text": "My battery is almost dead."
+    },
+    {
+     "emoji": "🔌",
+     "text": "Can I charge my phone here?"
+    },
+    {
+     "emoji": "📸",
+     "text": "Can you send me the photo?"
+    },
+    {
+     "emoji": "🔒",
+     "text": "I forgot my password."
+    },
+    {
+     "emoji": "💻",
+     "text": "My laptop is not working."
+    }
+   ],
+   "title": "Phone problems",
+   "cefr": "A1"
+  },
+  {
+   "topic": "education",
+   "items": [
+    {
+     "emoji": "📚",
+     "text": "I have an exam tomorrow."
+    },
+    {
+     "emoji": "✏️",
+     "text": "Can I borrow a pen?"
+    },
+    {
+     "emoji": "🙋",
+     "text": "Can you repeat that, please?"
+    },
+    {
+     "emoji": "❓",
+     "text": "I don't understand this word."
+    },
+    {
+     "emoji": "📝",
+     "text": "What's the homework?"
+    },
+    {
+     "emoji": "🎓",
+     "text": "I want to study abroad."
+    }
+   ],
+   "title": "At school",
+   "cefr": "A1"
+  },
+  {
+   "topic": "relations",
+   "items": [
+    {
+     "emoji": "💌",
+     "text": "Do you want to go out sometime?"
+    },
+    {
+     "emoji": "🍕",
+     "text": "Let's grab dinner this weekend."
+    },
+    {
+     "emoji": "😂",
+     "text": "You're so funny!"
+    },
+    {
+     "emoji": "🤗",
+     "text": "I'm so happy to see you!"
+    },
+    {
+     "emoji": "🙏",
+     "text": "Thanks for always being there."
+    },
+    {
+     "emoji": "❤️",
+     "text": "I really like you."
+    }
+   ],
+   "title": "Dating",
+   "cefr": "A1"
+  },
+  {
+   "topic": "clothes",
+   "items": [
+    {
+     "emoji": "👟",
+     "text": "These shoes are so comfortable."
+    },
+    {
+     "emoji": "🧥",
+     "text": "Take a jacket, it's cold."
+    },
+    {
+     "emoji": "👗",
+     "text": "That dress looks great on you."
+    },
+    {
+     "emoji": "🧦",
+     "text": "I can't find my other sock!"
+    },
+    {
+     "emoji": "👔",
+     "text": "Do I need to wear a tie?"
+    },
+    {
+     "emoji": "🕶️",
+     "text": "I love your sunglasses!"
+    }
+   ],
+   "title": "Trying on clothes",
+   "cefr": "A1"
+  },
+  {
+   "topic": "town",
+   "items": [
+    {
+     "emoji": "🏦",
+     "text": "Where is the nearest bank?"
+    },
+    {
+     "emoji": "💊",
+     "text": "Is there a pharmacy near here?"
+    },
+    {
+     "emoji": "📮",
+     "text": "I need to go to the post office."
+    },
+    {
+     "emoji": "🛒",
+     "text": "The supermarket closes at ten."
+    },
+    {
+     "emoji": "🌳",
+     "text": "Let's meet at the park."
+    },
+    {
+     "emoji": "☕",
+     "text": "There's a nice café on the corner."
+    }
+   ],
+   "title": "Around town",
+   "cefr": "A1"
+  },
+  {
+   "topic": "business",
+   "items": [
+    {
+     "emoji": "🤝",
+     "text": "Thank you for your time."
+    },
+    {
+     "emoji": "📊",
+     "text": "Let me show you the numbers."
+    },
+    {
+     "emoji": "📅",
+     "text": "Are you free next Tuesday?"
+    },
+    {
+     "emoji": "✅",
+     "text": "That sounds like a good plan."
+    },
+    {
+     "emoji": "💡",
+     "text": "I have an idea."
+    },
+    {
+     "emoji": "📧",
+     "text": "I'll send you the details."
+    }
+   ],
+   "title": "A work meeting",
+   "cefr": "A1"
+  }
+ ]
+}

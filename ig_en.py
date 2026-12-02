@@ -1,4 +1,6 @@
-"""Instagram (global 'Fenek • Learn Languages') için ÇEVİRİSİZ kelime Reel'i: resim + yazı + ses.
+"""Instagram (global 'Fenek • Learn Languages') için ÇEVİRİSİZ Reel'ler — 3 format sırayla:
+  kelime: emoji + kelime + okunuş (yarısı Almanca) · oyun: "I say / You say" konuşma oyunu · cumle: 6 günlük cümle
+  (oyun/cumle içeriği Gemini ücretsiz kota; hata olursa kelime formatına düşer)
 
     emoji 👋  +  "hello"  +  okunuş (2 kez, 2. yavaş)  → 6 kelime → kapanış (uygulama çağrısı)
 
@@ -13,6 +15,7 @@ Maliyet: $0 (edge-tts + Noto emoji PNG + Pillow + ffmpeg).
 import argparse
 import asyncio
 import json
+import os
 import subprocess
 import sys
 import urllib.request
@@ -52,19 +55,6 @@ def topics():
     return sorted(allt, key=lambda u: CEFR.index(u.get('cefr', 'A1')) if u.get('cefr') in CEFR else 9)
 
 
-def pick(hist, topic_id=None, lang=None):
-    ts = topics()
-    if topic_id:
-        t = next(u for u in ts if u['id'] == topic_id)
-    else:
-        used = set(hist['used'])
-        t = next((u for u in ts if u['id'] not in used), None) or ts[hist['count'] % len(ts)]
-    lang = lang or ('de' if hist['count'] % 4 == 3 else 'en')
-    words = [w for w in t['words'] if w.get(lang) and w.get('emoji') and len(w[lang]) <= 22][:N_WORDS]
-    return t, lang, words
-
-
-# ── görsel ──────────────────────────────────────────────────────────────
 NOTO = 'https://raw.githubusercontent.com/googlefonts/noto-emoji/v2.047'   # sabit sürüm (main'de png/ yok)
 
 
@@ -163,161 +153,408 @@ def tts(text, voice, rate, path):
     return np.fromfile(path, np.float32)
 
 
-# ── üretim ──────────────────────────────────────────────────────────────
-def make(t, lang, words, out):
+# ── içerik üretimi (Gemini, ücretsiz kota) ──────────────────────────────
+FORMATS = ['kelime', 'oyun', 'cumle']   # sırayla döner (kullanıcı 12-02: üçü de)
+CHARS = {   # kendi karakterlerimiz (fenek-reklam) → ses
+    'lina': ('en-US-AvaNeural', 'f'), 'friend': ('en-US-BrianNeural', 'm'),
+    'manager': ('en-GB-SoniaNeural', 'f'), 'customer': ('en-US-AndrewNeural', 'm')}
+
+
+def gemini(prompt):
+    import requests
+    key = os.environ.get('GEMINI_API_KEY', '')
+    if not key:
+        return None
+    for model in ('gemini-flash-latest', 'gemini-flash-lite-latest'):
+        try:
+            r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+                              json={'contents': [{'parts': [{'text': prompt}]}],
+                                    'generationConfig': {'temperature': 0.9, 'responseMimeType': 'application/json'}},
+                              headers={'x-goog-api-key': key}, timeout=90)
+            if r.status_code != 200:
+                print(f'{model}: {r.status_code}', flush=True); continue
+            txt = ''.join(p.get('text', '') for p in r.json()['candidates'][0]['content']['parts'] if not p.get('thought'))
+            return json.loads(txt[txt.index('{'):txt.rindex('}') + 1])
+        except Exception as e:  # noqa: BLE001
+            print(f'{model}: {str(e)[:120]}', flush=True)
+    return None
+
+
+def short(s, n):
+    return isinstance(s, str) and 0 < len(s.split()) <= n and len(s) <= 60
+
+
+def gen_game(t):
+    d = gemini(f"Write a short spoken English role-play for language learners, CEFR {t.get('cefr', 'A1')}, topic "
+               f"'{t['title']['en']}'. A character in a fitting role (waiter, friend, doctor…) talks to the viewer and the "
+               f"viewer answers. Return JSON {{\"pairs\":[{{\"a\":\"character line\",\"b\":\"viewer's natural reply\"}}]}} "
+               f"with exactly 5 pairs that form one small conversation. Each line max 9 words, everyday natural English, "
+               f"no names, no brands, family friendly.")
+    try:
+        pairs = [{'a': p['a'].strip(), 'b': p['b'].strip()} for p in d['pairs']]
+        pairs = [p for p in pairs if short(p['a'], 10) and short(p['b'], 10)][:5]
+        return pairs if len(pairs) >= 4 else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def gen_sentences(t):
+    d = gemini(f"Give 6 useful everyday English sentences for CEFR {t.get('cefr', 'A1')} learners about "
+               f"'{t['title']['en']}'. Each max 8 words, each with ONE fitting common emoji (single code point preferred). "
+               f"Return JSON {{\"items\":[{{\"emoji\":\"☕\",\"text\":\"Can I have a coffee, please?\"}}]}}. Family friendly.")
+    try:
+        items = [{'emoji': i['emoji'].strip(), 'text': i['text'].strip()} for i in d['items']]
+        items = [i for i in items if short(i['text'], 9)][:6]
+        return items if len(items) >= 5 else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def pick(hist, topic_id=None, lang=None, fmt=None):
+    ts = topics()
+    fmt = fmt or FORMATS[hist['count'] % len(FORMATS)]
+    used = set(hist['used'] if fmt == 'kelime' else hist.get(f'used_{fmt}', []))
+    if fmt in ('oyun', 'cumle'):                 # önce sabit banka (content/ig_bank.json), bitince Gemini, o da yoksa kelime
+        bank = json.loads((HERE / 'content' / 'ig_bank.json').read_text(encoding='utf-8'))[fmt]
+        e = next((b for b in bank if b['topic'] == topic_id), None) if topic_id else \
+            next((b for b in bank if b['topic'] not in used), None)
+        if e:
+            t = next(u for u in ts if u['id'] == e['topic'])
+            t = dict(t, title={**t['title'], 'en': e.get('title', t['title']['en'])}, cefr=e.get('cefr', t.get('cefr')),
+                     who=e.get('who'))
+            return t, 'en', fmt, e['pairs' if fmt == 'oyun' else 'items']
+    t = next(u for u in ts if u['id'] == topic_id) if topic_id else \
+        (next((u for u in ts if u['id'] not in used), None) or ts[hist['count'] % len(ts)])
+    if fmt == 'oyun' and (pairs := gen_game(t)):
+        return t, 'en', fmt, pairs
+    if fmt == 'cumle' and (items := gen_sentences(t)):
+        return t, 'en', fmt, items
+    if fmt != 'kelime':
+        print(f'[ig_en] {fmt}: içerik üretilemedi (Gemini yok/hata) → kelime formatı', flush=True)
+        fmt = 'kelime'
+    k = hist.get('kelime_n', 0)
+    lang = lang or ('de' if k % 2 == 1 else 'en')               # kelime videolarının yarısı Almanca
+    words = [{'emoji': w['emoji'], 'text': w[lang]} for w in t['words']
+             if w.get(lang) and w.get('emoji') and len(w[lang]) <= 22][:N_WORDS]
+    return t, lang, 'kelime', words
+
+
+# ── yardımcılar ─────────────────────────────────────────────────────────
+def wrap(text, path, maxw, start, max_lines=3, minsize=44):
+    s = start
+    while True:
+        f = font(path, s)
+        lines, cur = [], ''
+        for w in text.split():
+            nxt = f'{cur} {w}'.strip()
+            if f.getlength(nxt) <= maxw or not cur:
+                cur = nxt
+            else:
+                lines.append(cur); cur = w
+        lines.append(cur)
+        if (len(lines) <= max_lines and all(f.getlength(l) <= maxw for l in lines)) or s <= minsize:
+            return f, lines
+        s -= 4
+
+
+def draw_lines(d, x0, x1, y, lines, f, fill, gap=1.18):
+    lh = int(f.size * gap)
+    for i, l in enumerate(lines):
+        d.text((x0 + (x1 - x0 - f.getlength(l)) / 2, y + i * lh), l, font=f, fill=fill)
+    return lh * len(lines)
+
+
+def circle(path, size):
+    im = Image.open(path).convert('RGBA').resize((size, size), Image.LANCZOS)
+    m = Image.new('L', im.size, 0)
+    ImageDraw.Draw(m).ellipse((0, 0, size - 1, size - 1), fill=255)
+    im.putalpha(m)
+    ring = Image.new('RGBA', (size + 24, size + 24), (0, 0, 0, 0))
+    ImageDraw.Draw(ring).ellipse((0, 0, size + 23, size + 23), fill=ORANGE)
+    ring.paste(im, (12, 12), im)
+    return ring
+
+
+def encode(frame, total, out):
+    mp4 = out / 'video.mp4'
+    p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
+                          '-r', str(FPS), '-i', '-', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', str(out / 'track.f32'),
+                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
+                          '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', str(mp4)],
+                         stdin=subprocess.PIPE)
+    for k in range(int(total * FPS)):
+        p.stdin.write(frame(k / FPS).tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise RuntimeError('ffmpeg başarısız')
+    return mp4
+
+
+class Track:
+    def __init__(self, out):
+        self.out, self.voices, self.effects, self.mask, self.k = out, [], [], [(0.0, 0.0)], 0
+
+    def say(self, start, text, voice, rate='+0%'):
+        self.k += 1
+        x = tts(text, voice, rate, self.out / f'v{self.k}.raw')
+        self.voices.append((start, x, 1.0))
+        e = start + len(x) / SR
+        self.mask.extend([(start - 0.05, 1.0), (e + 0.05, 1.0), (e + 0.25, 0.0)])
+        return len(x) / SR
+
+    def sfx(self, start, name, g=0.45):
+        self.effects.append((start, audio.sfx(name, self.k), g))
+
+    def write(self, total, seed):
+        mt, mv = zip(*sorted(self.mask))
+        mix = audio.mix(total, self.voices, self.effects, audio.music(total + 1, seed=seed),
+                        (np.array(mt), np.array(mv)))
+        (self.out / 'track.f32').write_bytes(mix.astype(np.float32).tobytes())
+
+
+def outro_frame(img, lt, lg, n_all, q):
+    d = ImageDraw.Draw(img)
+    s = ease(lt / 0.45)
+    sz = max(2, int(300 * s))
+    e = lg.resize((sz, sz), Image.LANCZOS)
+    img.paste(e, ((W - sz) // 2, 470 - (sz - 300) // 2), e)
+    center_text(d, 830, q, fit(q, FONT_B, W - 120, 72), INK)
+    center_text(d, 960, f'{n_all}+ words · free', font(FONT_S, 40), SOFT)
+    d.rounded_rectangle((140, 1100, W - 140, 1240), 70, fill=ORANGE)
+    center_text(d, 1128, 'Fenek app · link in bio', fit('Fenek app · link in bio', FONT_B, W - 360, 64), (255, 255, 255))
+
+
+# ── format 1+3: kelime / cümle kartları ─────────────────────────────────
+def make_cards(t, lang, fmt, items, out):
     out.mkdir(parents=True, exist_ok=True)
     L = LANG[lang]
     title = t['title']['en']                     # izleyici global: konu başlığı hep İngilizce
-    n = len(words)
-    voices, effects, mask = [], [], [(0.0, 0.0)]
-
-    def say(start, text, rate, key):
-        x = tts(text, L['voice'], rate, out / f'{key}.raw')
-        voices.append((start, x, 1.0))
-        mask.extend([(start - 0.05, 1.0), (start + len(x) / SR + 0.05, 1.0), (start + len(x) / SR + 0.25, 0.0)])
-        return len(x) / SR
-
-    # zaman çizelgesi
-    INTRO = 2.2
-    intro_text = f"{NUM.get(n, n)} {L['n']}: {title}" if lang == 'en' else f"{t['title'].get('de') or title}!"
-    d0 = say(0.35, intro_text, '+0%', 'intro')
-    INTRO = max(INTRO, 0.35 + d0 + 0.35)
+    n = len(items)
+    unit = L['n'] if fmt == 'kelime' else f"{L['name']} sentences"
+    tr = Track(out)
+    intro_text = (f"{NUM.get(n, n)} {unit}: {title}" if lang == 'en' else f"{t['title'].get('de') or title}!")
+    INTRO = max(2.2, 0.35 + tr.say(0.35, intro_text, L['voice']) + 0.35)
     segs, cur = [], INTRO
-    for i, w in enumerate(words):
-        a = say(cur + 0.35, w[lang], '-5%', f'w{i}a')
-        b = say(cur + 0.35 + a + 0.55, w[lang], '-30%', f'w{i}b')
-        dur = max(2.6, 0.35 + a + 0.55 + b + 0.55)
-        effects.append((cur + 0.02, audio.sfx('pop', i), 0.5))
-        segs.append((cur, dur, w))
+    for i, it in enumerate(items):
+        a = tr.say(cur + 0.35, it['text'], L['voice'], '-5%')
+        b = tr.say(cur + 0.35 + a + 0.6, it['text'], L['voice'], '-30%')
+        dur = max(2.6, 0.35 + a + 0.6 + b + 0.6)
+        tr.sfx(cur + 0.02, 'pop', 0.5)
+        segs.append((cur, dur, it))
         cur += dur
     OUTRO_T = cur
-    q = 'Which one was new to you? 👇'
-    o = say(cur + 0.4, 'Learn more for free with Fenek!' if lang == 'en' else 'Learn German for free with Fenek!', '+0%', 'outro')
+    o = tr.say(cur + 0.4, f"Learn {L['name']} for free with Fenek!", LANG['en']['voice'])
     total = cur + max(3.2, 0.4 + o + 1.0)
-    effects.append((cur + 0.05, audio.sfx('ding', 7), 0.4))
+    tr.sfx(cur + 0.05, 'ding', 0.4)
+    tr.write(total, hash(t['id'] + fmt) % 1000)
 
-    mt, mv = zip(*sorted(mask))
-    mix = audio.mix(total, voices, effects, audio.music(total + 1, seed=hash(t['id']) % 1000),
-                    (np.array(mt), np.array(mv)))
-    (out / 'track.f32').write_bytes(mix.astype(np.float32).tobytes())
-
-    # görsel katmanlar
     bg = background()
-    fb_word = lambda s: fit(s, FONT_B, W - 140, 150)  # noqa: E731
     f_head, f_small, f_mid, f_say = font(FONT_S, 46), font(FONT_S, 40), font(FONT_B, 82), font(FONT_B, 54)
     flag_small = emoji_png(L['flag'], 70)
-    topic_em = emoji_png(t.get('emoji') or words[0]['emoji'], 380)
-    em_cache = {i: emoji_png(w['emoji'], 560) for i, (_, _, w) in enumerate(segs)}
+    topic_em = emoji_png(t.get('emoji') or items[0]['emoji'], 380)
+    esz = 560 if fmt == 'kelime' else 400
+    em = {}
+    for i, it in enumerate(items):
+        e = emoji_png(it['emoji'], esz)
+        em[i] = e if e.getbbox() else emoji_png(t.get('emoji') or '💬', esz)
+    txt = {i: (fit(it['text'], FONT_B, W - 140, 150), [it['text']]) if fmt == 'kelime'
+           else wrap(it['text'], FONT_B, W - 160, 96) for i, it in enumerate(items)}
     lg = logo()
     n_all = sum(len(u['words']) for u in topics()) // 100 * 100
+    ey, ty = (430, 1100) if fmt == 'kelime' else (380, 900)
 
     def header(img, i):
         d = ImageDraw.Draw(img)
         img.paste(flag_small, (70, 120), flag_small)
         d.text((160, 128), f"{L['name']} · {t.get('cefr', 'A1')}", font=f_head, fill=INK)
-        if i is not None:                                   # ilerleme noktaları
+        if i is not None:
             x0 = W - 70 - n * 40
             for k in range(n):
-                c = ORANGE if k <= i else (230, 210, 190)
-                d.ellipse((x0 + k * 40, 145, x0 + k * 40 + 24, 169), fill=c)
+                d.ellipse((x0 + k * 40, 145, x0 + k * 40 + 24, 169), fill=ORANGE if k <= i else (230, 210, 190))
 
     def frame(tm):
         img = bg.copy()
         d = ImageDraw.Draw(img)
         if tm < INTRO:
             header(img, None)
-            s = ease(tm / 0.45)
-            sz = max(2, int(380 * s))
+            sz = max(2, int(380 * ease(tm / 0.45)))
             e = topic_em.resize((sz, sz), Image.LANCZOS)
             img.paste(e, ((W - sz) // 2, 560 - (sz - 380) // 2), e)
-            center_text(d, 1010, f"{n} {L['n']}", f_mid, ORANGE)
-            ft = fit(title, FONT_B, W - 140, 110)
-            center_text(d, 1120, title, ft, INK)
+            center_text(d, 1010, f"{n} {unit}", fit(f"{n} {unit}", FONT_B, W - 140, 82), ORANGE)
+            center_text(d, 1120, title, fit(title, FONT_B, W - 140, 110), INK)
             center_text(d, 1330, 'Watch · Listen · Repeat', f_small, SOFT)
         elif tm < OUTRO_T:
             i = next(k for k, (s0, du, _) in enumerate(segs) if tm < s0 + du)
-            s0, du, w = segs[i]
+            s0, du, it = segs[i]
             lt = tm - s0
             header(img, i)
-            s = ease(lt / 0.4)
-            sz = max(2, int(560 * s))
-            bob = int(10 * np.sin(lt * 3.2))
-            e = em_cache[i].resize((sz, sz), Image.LANCZOS) if sz != 560 else em_cache[i]
-            img.paste(e, ((W - sz) // 2, 430 - (sz - 560) // 2 + bob), e)
-            word = w[lang]
-            fw = fb_word(word)
+            sz = max(2, int(esz * ease(lt / 0.4)))
+            e = em[i].resize((sz, sz), Image.LANCZOS) if sz != esz else em[i]
+            img.paste(e, ((W - sz) // 2, ey - (sz - esz) // 2 + int(10 * np.sin(lt * 3.2))), e)
             a = min(max((lt - 0.25) / 0.25, 0), 1)
             col = tuple(int(BG[k] + (INK[k] - BG[k]) * a) for k in range(3))
-            center_text(d, 1100 + int(30 * (1 - a)), word, fw, col)
-            if lt > 1.2:                                    # 2. (yavaş) okunuşta "tekrar et" ipucu
-                d.rounded_rectangle((W / 2 - 210, 1360, W / 2 + 210, 1450), 45, fill=ORANGE)
-                center_text(d, 1372, 'Say it!', f_say, (255, 255, 255))
+            f, lines = txt[i]
+            h = draw_lines(d, 70, W - 70, ty + int(30 * (1 - a)), lines, f, col)
+            if lt > 1.2:
+                y = ty + h + 70
+                d.rounded_rectangle((W / 2 - 210, y, W / 2 + 210, y + 90), 45, fill=ORANGE)
+                center_text(d, y + 12, 'Say it!', f_say, (255, 255, 255))
         else:
-            lt = tm - OUTRO_T
             header(img, n - 1)
-            s = ease(lt / 0.45)
-            sz = max(2, int(300 * s))
-            e = lg.resize((sz, sz), Image.LANCZOS)
-            img.paste(e, ((W - sz) // 2, 470 - (sz - 300) // 2), e)
-            center_text(d, 830, q.replace(' 👇', ''), fit(q.replace(' 👇', ''), FONT_B, W - 120, 72), INK)
-            center_text(d, 960, f'{n_all}+ words · free', f_small, SOFT)
-            d.rounded_rectangle((140, 1100, W - 140, 1240), 70, fill=ORANGE)
-            center_text(d, 1128, 'Fenek app · link in bio', fit('Fenek app · link in bio', FONT_B, W - 360, 64), (255, 255, 255))
+            outro_frame(img, tm - OUTRO_T, lg, n_all, 'Which one was new to you?')
         return img
 
-    mp4 = out / 'video.mp4'
-    nf = int(total * FPS)
-    p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
-                          '-r', str(FPS), '-i', '-', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', str(out / 'track.f32'),
-                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
-                          '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', str(mp4)],
-                         stdin=subprocess.PIPE)
-    for k in range(nf):
-        p.stdin.write(frame(k / FPS).tobytes())
-    p.stdin.close()
-    if p.wait():
-        raise RuntimeError('ffmpeg başarısız')
+    mp4 = encode(frame, total, out)
     frame(segs[0][0] + 2.0).save(out / 'thumb.png')
     return mp4, total
 
 
-def captions(t, lang, words):
+# ── format 2: konuşma oyunu (I say / You say) ───────────────────────────
+def make_game(t, pairs, out):
+    out.mkdir(parents=True, exist_ok=True)
+    title = t['title']['en']
+    who = t.get('who') or list(CHARS)[sum(map(ord, t['id'])) % len(CHARS)]
+    v_char, g = CHARS[who]
+    v_you = 'en-US-AndrewNeural' if g == 'f' else 'en-US-EmmaNeural'
+    tr = Track(out)
+    INTRO = max(2.4, 0.35 + tr.say(0.35, f"Practice your English! I say, you say: {title}.", v_char) + 0.4)
+    WAIT = 2.6                                     # izleyicinin cevap vereceği sessiz süre
+    segs, cur = [], INTRO
+    for p in pairs:
+        a = tr.say(cur + 0.3, p['a'], v_char)
+        tb = cur + 0.3 + a + 0.35                   # "Your turn" + cevap metni görünür
+        tc = tb + WAIT                              # doğrulama sesi
+        b = tr.say(tc, p['b'], v_you)
+        tr.sfx(cur + 0.02, 'pop', 0.4)
+        tr.sfx(tc - 0.05, 'ding', 0.25)
+        dur = tc + b + 0.7 - cur
+        segs.append((cur, dur, tb - cur, tc - cur, p))
+        cur += dur
+    OUTRO_T = cur
+    o = tr.say(cur + 0.4, 'Practice more for free with Fenek!', v_char)
+    total = cur + max(3.2, 0.4 + o + 1.0)
+    tr.write(total, hash(t['id'] + 'oyun') % 1000)
+
+    bg = background()
+    lg = logo()
+    n_all = sum(len(u['words']) for u in topics()) // 100 * 100
+    face = circle(HERE / 'chars' / f'{who}.png', 360)
+    f_h, f_pill, f_lab = font(FONT_B, 70), font(FONT_B, 44), font(FONT_S, 38)
+    wa = {i: wrap(p['a'], FONT_B, W - 260, 66) for i, p in enumerate(pairs)}
+    wb = {i: wrap(p['b'], FONT_B, W - 260, 66) for i, p in enumerate(pairs)}
+    n = len(pairs)
+
+    def top(d):
+        center_text(d, 110, 'Practice your English', f_h, INK)
+        for x0, x1, lab, c in ((W / 2 - 330, W / 2 - 10, 'I say', ORANGE), (W / 2 + 10, W / 2 + 330, 'You say', INK)):
+            d.rounded_rectangle((x0, 215, x1, 295), 22, fill=c)
+            d.text((x0 + (x1 - x0 - f_pill.getlength(lab)) / 2, 225), lab, font=f_pill, fill=(255, 255, 255))
+
+    def bubble(d, y, lines, f, fill, ink, a=1.0):
+        lh = int(f.size * 1.18)
+        h = lh * len(lines) + 70
+        fillc = tuple(int(BG[k] + (fill[k] - BG[k]) * a) for k in range(3))
+        inkc = tuple(int(fillc[k] + (ink[k] - fillc[k]) * a) for k in range(3))
+        d.rounded_rectangle((90, y, W - 90, y + h), 46, fill=fillc)
+        draw_lines(d, 90, W - 90, y + 32, lines, f, inkc)
+        return h
+
+    def frame(tm):
+        img = bg.copy()
+        d = ImageDraw.Draw(img)
+        top(d)
+        if tm < INTRO:
+            sz = max(2, int(384 * ease(tm / 0.45)))
+            e = face.resize((sz, sz), Image.LANCZOS)
+            img.paste(e, ((W - sz) // 2, 520 - (sz - 384) // 2), e)
+            center_text(d, 990, title, fit(title, FONT_B, W - 140, 100), INK)
+            center_text(d, 1120, 'Answer out loud before the voice does!', fit('Answer out loud before the voice does!', FONT_S, W - 160, 44), SOFT)
+        elif tm < OUTRO_T:
+            i = next(k for k, s in enumerate(segs) if tm < s[0] + s[1])
+            s0, du, ob, oc, p = segs[i]
+            lt = tm - s0
+            img.paste(face, ((W - 384) // 2, 360 + int(6 * np.sin(lt * 3))), face)
+            x0 = W - 70 - n * 40
+            for k in range(n):
+                d.ellipse((x0 + k * 40, 1830, x0 + k * 40 + 24, 1854), fill=ORANGE if k <= i else (230, 210, 190))
+            fa, la = wa[i]
+            ha = bubble(d, 800, la, fa, (255, 255, 255), INK, min(1, lt / 0.25))
+            if lt >= ob:
+                yb = 800 + ha + 60
+                d.text((100, yb - 6), 'YOU', font=f_lab, fill=SOFT)
+                fb, lb = wb[i]
+                hb = bubble(d, yb + 44, lb, fb, ORANGE if lt >= oc else INK, (255, 255, 255), min(1, (lt - ob) / 0.25))
+                if lt < oc:                                   # geri sayım çubuğu + "Your turn!"
+                    r = 1 - (lt - ob) / (oc - ob)
+                    yb2 = yb + 44 + hb + 40
+                    d.rounded_rectangle((140, yb2, W - 140, yb2 + 22), 11, fill=(235, 220, 205))
+                    d.rounded_rectangle((140, yb2, 140 + max(22, (W - 280) * r), yb2 + 22), 11, fill=ORANGE)
+                    center_text(d, yb2 + 50, 'Your turn! 🗣'.replace(' 🗣', ''), font(FONT_B, 60), INK)
+                else:
+                    cx, cy = W - 120, yb + 44
+                    d.ellipse((cx - 40, cy - 40, cx + 40, cy + 40), fill=(46, 170, 90))
+                    d.line((cx - 18, cy, cx - 4, cy + 15, cx + 20, cy - 14), fill=(255, 255, 255), width=10)
+        else:
+            outro_frame(img, tm - OUTRO_T, lg, n_all, 'Did you get them all?')
+        return img
+
+    mp4 = encode(frame, total, out)
+    frame(segs[0][0] + segs[0][2] + 1.0).save(out / 'thumb.png')
+    return mp4, total
+
+
+# ── açıklamalar ─────────────────────────────────────────────────────────
+GAME_TAGS = ['#learnenglish', '#englishspeaking', '#speakenglish', '#englishpractice', '#languagelearning']
+
+
+def captions(t, lang, fmt, items):
     L = LANG[lang]
     title = t['title']['en']
-    lines = '\n'.join(f"{w['emoji']} {w[lang]}" for w in words)
-    ig = (f"{len(words)} {L['n']}: {title} {L['flag']}\n\n{lines}\n\n"
-          f"Listen, then say each word out loud 🗣️ Save it for later 📌\n"
+    if fmt == 'oyun':
+        lines = '\n'.join(f"💬 {p['a']}\n🗣️ {p['b']}" for p in items)
+        ig = (f"Practice your English: {title} 🗣️\nI say… you say! Answer out loud before the voice does 👀\n\n{lines}\n\n"
+              f"Tag a friend to practice with 👇\nLearn English for free with Fenek 🦊 link in bio\n\n" + ' '.join(GAME_TAGS))
+        tt = f"Practice your English: {title} 🗣️ I say… you say!\n\n" + ' '.join(GAME_TAGS[:4] + ['#fyp'])
+        return ig, tt, GAME_TAGS, f"Practice your English: {title}"
+    unit = L['n'] if fmt == 'kelime' else f"{L['name']} sentences"
+    head = f"{len(items)} {unit}: {title}"
+    lines = '\n'.join(f"{i['emoji']} {i['text']}" for i in items)
+    ig = (f"{head} {L['flag']}\n\n{lines}\n\nListen, then say each one out loud 🗣️ Save it for later 📌\n"
           f"Learn {L['name']} for free with Fenek 🦊 link in bio\n\n" + ' '.join(L['tags']))
-    tiktok = f"{len(words)} {L['n']}: {title} {L['flag']}\nSay them out loud 🗣️\n\n" + ' '.join(L['tags'][:4] + ['#fyp'])
-    return ig, tiktok
+    tt = f"{head} {L['flag']}\nSay them out loud 🗣️\n\n" + ' '.join(L['tags'][:4] + ['#fyp'])
+    return ig, tt, L['tags'], head
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--lang', choices=list(LANG))
+    ap.add_argument('--format', choices=FORMATS)
     ap.add_argument('--topic')
     ap.add_argument('--out', default=str(HERE / 'social'))
     ap.add_argument('--no-history', action='store_true')
     a = ap.parse_args()
     hist = json.loads(HIST.read_text(encoding='utf-8')) if HIST.exists() else {'used': [], 'count': 0}
-    t, lang, words = pick(hist, a.topic, a.lang)
+    t, lang, fmt, items = pick(hist, a.topic, a.lang, a.format)
+    work = HERE / 'output' / f"ig-{fmt}-{t['id']}-{lang}"
+    mp4, total = make_game(t, items, work) if fmt == 'oyun' else make_cards(t, lang, fmt, items, work)
     out = Path(a.out)
-    work = HERE / 'output' / f"ig-{t['id']}-{lang}"
-    mp4, total = make(t, lang, words, work)
     out.mkdir(parents=True, exist_ok=True)
     (out / 'video.mp4').write_bytes(mp4.read_bytes())
-    ig, tiktok = captions(t, lang, words)
-    title = f"{len(words)} {LANG[lang]['n']}: {t['title']['en']}"
+    ig, tiktok, tags, title = captions(t, lang, fmt, items)
     (out / 'post.json').write_text(json.dumps({
-        'channel': 'Fenek Global', 'title': title, 'instagram': ig, 'tiktok': tiktok,
-        'tags': LANG[lang]['tags'], 'comment': 'Which word was new for you? Write it below 👇 Follow for a new word list every day 🦊',
-        'lang': lang, 'topic': t['id']}, ensure_ascii=False, indent=1), encoding='utf-8')
+        'channel': 'Fenek Global', 'title': title, 'instagram': ig, 'tiktok': tiktok, 'tags': tags,
+        'comment': ('Which answer was hardest? Write it below 👇 Follow for daily practice 🦊' if fmt == 'oyun' else
+                    'Which one was new for you? Write it below 👇 Follow for a new list every day 🦊'),
+        'lang': lang, 'format': fmt, 'topic': t['id']}, ensure_ascii=False, indent=1), encoding='utf-8')
     if not a.no_history:
-        hist['used'].append(t['id'])
+        if fmt == 'kelime':
+            hist['used'].append(t['id']); hist['kelime_n'] = hist.get('kelime_n', 0) + 1
+        else:
+            hist.setdefault(f'used_{fmt}', []).append(t['id'])
         hist['count'] += 1
         hist['last'] = datetime.now(timezone.utc).isoformat()
         HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(f'[ig_en] {title} ({lang}, {total:.1f} sn) → {out / "video.mp4"}')
+    print(f'[ig_en] {fmt}: {title} ({lang}, {total:.1f} sn) → {out / "video.mp4"}')
 
 
 if __name__ == '__main__':

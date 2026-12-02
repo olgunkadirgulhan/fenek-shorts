@@ -1,5 +1,5 @@
 name: ig-en
-# Instagram global hesabı (Fenek • Learn Languages) için çevirisiz İngilizce kelime Reel'i (her 4.sü Almanca).
+# Instagram global hesabı (Fenek • Learn Languages) için çevirisiz Reel: kelime / I say-You say oyunu / cümle sırayla.
 # YouTube'a YÜKLEMEZ. social-<run> artifact'ı → social-hub 'fenek' slug'ı 06:00 UTC yuvasında paylaşır
 # (Türkçe fenek-shorts videosu 16:00 UTC'de üretilip 18:00 yuvasına kalır).
 on:
@@ -7,8 +7,13 @@ on:
     - cron: "23 4 * * *"
   workflow_dispatch:
     inputs:
+      format:
+        description: Format (boş = sıra kelime→oyun→cumle)
+        type: choice
+        options: ["", kelime, oyun, cumle]
+        default: ""
       lang:
-        description: Dil (boş = sıra; en, her 4. de)
+        description: Dil (sadece kelime; boş = sıra en/de)
         type: choice
         options: ["", en, de]
         default: ""
@@ -44,7 +49,9 @@ jobs:
           key: ig-emoji-v1-${{ github.run_id }}
           restore-keys: ig-emoji-v1-
       - name: Render
-        run: python ig_en.py ${{ inputs.lang && format('--lang {0}', inputs.lang) || '' }} ${{ inputs.topic && format('--topic {0}', inputs.topic) || '' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # sadece banka bitince yedek
+        run: python ig_en.py ${{ inputs.format && format('--format {0}', inputs.format) || '' }} ${{ inputs.lang && format('--lang {0}', inputs.lang) || '' }} ${{ inputs.topic && format('--topic {0}', inputs.topic) || '' }}
       - uses: actions/upload-artifact@v5
         with:
           name: social-${{ github.run_id }}
