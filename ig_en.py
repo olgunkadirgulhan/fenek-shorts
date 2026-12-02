@@ -155,9 +155,23 @@ def tts(text, voice, rate, path):
 
 # ── içerik üretimi (Gemini, ücretsiz kota) ──────────────────────────────
 FORMATS = ['kelime', 'oyun', 'cumle']   # sırayla döner (kullanıcı 12-02: üçü de)
-CHARS = {   # kendi karakterlerimiz (fenek-reklam) → ses
-    'lina': ('en-US-AvaNeural', 'f'), 'friend': ('en-US-BrianNeural', 'm'),
-    'manager': ('en-GB-SoniaNeural', 'f'), 'customer': ('en-US-AndrewNeural', 'm')}
+CHARS = {   # 12-02: 12 yeni animasyon karakteri (chars/<ad>.jpg) → (İngilizce ses, Almanca ses, cinsiyet)
+    'zeynep': ('en-US-AvaNeural', 'de-DE-KatjaNeural', 'f'), 'kofi': ('en-US-GuyNeural', 'de-DE-ConradNeural', 'm'),
+    'sofia': ('en-US-EmmaNeural', 'de-DE-AmalaNeural', 'f'), 'hiro': ('en-US-BrianNeural', 'de-DE-KillianNeural', 'm'),
+    'amira': ('en-US-JennyNeural', 'de-AT-IngridNeural', 'f'), 'ben': ('en-US-ChristopherNeural', 'de-CH-JanNeural', 'm'),
+    'lea': ('en-US-AriaNeural', 'de-DE-SeraphinaMultilingualNeural', 'f'), 'raj': ('en-GB-RyanNeural', 'de-AT-JonasNeural', 'm'),
+    'nina': ('en-GB-SoniaNeural', 'de-CH-LeniNeural', 'f'), 'omar': ('en-US-AndrewNeural', 'de-DE-FlorianMultilingualNeural', 'm'),
+    'grace': ('en-AU-NatashaNeural', 'de-DE-AmalaNeural', 'f'), 'tom': ('en-US-EricNeural', 'de-DE-KillianNeural', 'm')}
+UI = 'en'   # --ui tr: akşam yuvası, Türkçe arayüz + Almanca içerik (content/ig_bank_de.json)
+U = {'en': dict(practice='Practice your English', i='I say', you='You say', q4='Can you answer all 4?', turn='Your turn!',
+                YOU='YOU', send='Send this to your study buddy!', words='{n}+ words · free', app='Fenek app · link in bio',
+                wlr='Watch · Listen · Repeat', say='Say it!', got='Did you get them all?', new='Which one was new to you?'),
+     'tr': dict(practice='Almanca pratik', i='Ben söylerim', you='Sen söyle', q4='4’ünü de bilebilir misin?', turn='Sıra sende!',
+                YOU='SEN', send='Almanca öğrenen arkadaşına gönder!', words='{n}+ kelime · ücretsiz', app='Fenek · link profilde',
+                wlr='İzle · Dinle · Tekrarla', say='Sen söyle!', got='Hepsini bildin mi?', new='Hangisi yeniydi?')}
+TR_VOICE = 'tr-TR-EmelNeural'
+TR_TAGS = ['#almanca', '#almancaöğreniyorum', '#almanya', '#deutschlernen', '#dilöğren']
+HIST_TR = HERE / 'ig_history_tr.json'
 
 
 def gemini(prompt):
@@ -319,10 +333,11 @@ def outro_frame(img, lt, lg, n_all, q):
     e = lg.resize((sz, sz), Image.LANCZOS)
     img.paste(e, ((W - sz) // 2, 470 - (sz - 300) // 2), e)
     center_text(d, 830, q, fit(q, FONT_B, W - 120, 72), INK)
-    center_text(d, 935, 'Send this to your study buddy!', fit('Send this to your study buddy!', FONT_B, W - 160, 56), ORANGE)
-    center_text(d, 1020, f'{n_all}+ words · free', font(FONT_S, 40), SOFT)
+    u = U[UI]
+    center_text(d, 935, u['send'], fit(u['send'], FONT_B, W - 160, 56), ORANGE)
+    center_text(d, 1020, u['words'].format(n=n_all), font(FONT_S, 40), SOFT)
     d.rounded_rectangle((140, 1100, W - 140, 1240), 70, fill=ORANGE)
-    center_text(d, 1128, 'Fenek app · link in bio', fit('Fenek app · link in bio', FONT_B, W - 360, 64), (255, 255, 255))
+    center_text(d, 1128, u['app'], fit(u['app'], FONT_B, W - 360, 64), (255, 255, 255))
 
 
 # ── format 1+3: kelime / cümle kartları ─────────────────────────────────
@@ -331,10 +346,13 @@ def make_cards(t, lang, fmt, items, out):
     L = LANG[lang]
     title = t['title']['en']                     # izleyici global: konu başlığı hep İngilizce
     n = len(items)
-    unit = L['n'] if fmt == 'kelime' else f"{L['name']} sentences"
+    u, trui = U[UI], UI == 'tr'
+    unit = (('Almanca kelime' if fmt == 'kelime' else 'Almanca cümle') if trui else
+            L['n'] if fmt == 'kelime' else f"{L['name']} sentences")
     tr = Track(out)
-    intro_text = (f"{NUM.get(n, n)} {unit}: {title}" if lang == 'en' else f"{t['title'].get('de') or title}!")
-    INTRO = max(2.2, 0.35 + tr.say(0.35, intro_text, L['voice']) + 0.35)
+    intro_text = (f"{n} {unit}: {title}" if trui else
+                  f"{NUM.get(n, n)} {unit}: {title}" if lang == 'en' else f"{t['title'].get('de') or title}!")
+    INTRO = max(2.2, 0.35 + tr.say(0.35, intro_text, TR_VOICE if trui else L['voice']) + 0.35)
     segs, cur = [], INTRO
     for i, it in enumerate(items):
         a = tr.say(cur + 0.35, it['text'], L['voice'], '-5%')
@@ -344,7 +362,8 @@ def make_cards(t, lang, fmt, items, out):
         segs.append((cur, dur, it))
         cur += dur
     OUTRO_T = cur
-    o = tr.say(cur + 0.4, f"Send this to your study buddy! Learn {L['name']} free with Fenek.", LANG['en']['voice'])
+    o = (tr.say(cur + 0.4, 'Bunu Almanca öğrenen arkadaşına gönder! Fenek ile ücretsiz öğren.', TR_VOICE) if trui else
+         tr.say(cur + 0.4, f"Send this to your study buddy! Learn {L['name']} free with Fenek.", LANG['en']['voice']))
     total = cur + max(3.2, 0.4 + o + 1.0)
     tr.sfx(cur + 0.05, 'ding', 0.4)
     tr.write(total, hash(t['id'] + fmt) % 1000)
@@ -367,7 +386,7 @@ def make_cards(t, lang, fmt, items, out):
     def header(img, i):
         d = ImageDraw.Draw(img)
         img.paste(flag_small, (70, 120), flag_small)
-        d.text((160, 128), f"{L['name']} · {t.get('cefr', 'A1')}", font=f_head, fill=INK)
+        d.text((160, 128), f"{'Almanca' if trui else L['name']} · {t.get('cefr', 'A1')}", font=f_head, fill=INK)
         if i is not None:
             x0 = W - 70 - n * 40
             for k in range(n):
@@ -383,7 +402,7 @@ def make_cards(t, lang, fmt, items, out):
             img.paste(e, ((W - sz) // 2, 560 - (sz - 380) // 2), e)
             center_text(d, 1010, f"{n} {unit}", fit(f"{n} {unit}", FONT_B, W - 140, 82), ORANGE)
             center_text(d, 1120, title, fit(title, FONT_B, W - 140, 110), INK)
-            center_text(d, 1330, 'Watch · Listen · Repeat', f_small, SOFT)
+            center_text(d, 1330, u['wlr'], f_small, SOFT)
         elif tm < OUTRO_T:
             i = next(k for k, (s0, du, _) in enumerate(segs) if tm < s0 + du)
             s0, du, it = segs[i]
@@ -396,13 +415,17 @@ def make_cards(t, lang, fmt, items, out):
             col = tuple(int(BG[k] + (INK[k] - BG[k]) * a) for k in range(3))
             f, lines = txt[i]
             h = draw_lines(d, 70, W - 70, ty + int(30 * (1 - a)), lines, f, col)
+            if it.get('tr') and a > 0:                       # Türkçe anlamı (akşam Almanca modu)
+                center_text(d, ty + h + 25, it['tr'], fit(it['tr'], FONT_S, W - 160, 50), SOFT)
+                h += 80
             if lt > 1.2:
                 y = ty + h + 70
-                d.rounded_rectangle((W / 2 - 210, y, W / 2 + 210, y + 90), 45, fill=ORANGE)
-                center_text(d, y + 12, 'Say it!', f_say, (255, 255, 255))
+                w2 = max(210, f_say.getlength(u['say']) / 2 + 50)
+                d.rounded_rectangle((W / 2 - w2, y, W / 2 + w2, y + 90), 45, fill=ORANGE)
+                center_text(d, y + 12, u['say'], f_say, (255, 255, 255))
         else:
             header(img, n - 1)
-            outro_frame(img, tm - OUTRO_T, lg, n_all, 'Which one was new to you?')
+            outro_frame(img, tm - OUTRO_T, lg, n_all, u['new'])
         return img
 
     mp4 = encode(frame, total, out)
@@ -414,16 +437,23 @@ def make_cards(t, lang, fmt, items, out):
 def make_game(t, pairs, out):
     out.mkdir(parents=True, exist_ok=True)
     title = t['title']['en']
-    who = t.get('who') or list(CHARS)[sum(map(ord, t['id'])) % len(CHARS)]
-    v_char, g = CHARS[who]
-    v_you = 'en-US-AndrewNeural' if g == 'f' else 'en-US-EmmaNeural'
+    who = t.get('who') if t.get('who') in CHARS else list(CHARS)[sum(map(ord, t['id'])) % len(CHARS)]
+    ve, vd, g = CHARS[who]
+    u, trui = U[UI], UI == 'tr'
+    v_char = vd if trui else ve
+    v_you = (('de-DE-ConradNeural' if g == 'f' else 'de-DE-KatjaNeural') if trui else
+             ('en-US-AndrewNeural' if g == 'f' else 'en-US-EmmaNeural'))
     tr = Track(out)
     pairs = pairs[:4]
-    INTRO = max(2.0, 0.25 + tr.say(0.25, f"Can you answer all four? {title}!", v_char) + 0.3)
+    i0 = tr.say(0.25, f"Dördünü de bilebilir misin? {title}!" if trui else f"Can you answer all four? {title}!",
+                TR_VOICE if trui else v_char)
+    INTRO = max(2.0, 0.25 + i0 + 0.3)
+    talk = [(0.25, 0.25 + i0)]                     # karakterin konuştuğu aralıklar (animasyon)
     WAIT = 2.3                                     # izleyicinin cevap vereceği sessiz süre
     segs, cur = [], INTRO
     for p in pairs:
         a = tr.say(cur + 0.3, p['a'], v_char)
+        talk.append((cur + 0.3, cur + 0.3 + a))
         tb = cur + 0.3 + a + 0.35                   # "Your turn" + cevap metni görünür
         tc = tb + WAIT                              # doğrulama sesi
         b = tr.say(tc, p['b'], v_you)
@@ -433,24 +463,45 @@ def make_game(t, pairs, out):
         segs.append((cur, dur, tb - cur, tc - cur, p))
         cur += dur
     OUTRO_T = cur
-    o = tr.say(cur + 0.4, 'Send this to your study buddy, and practice together!', v_char)
+    o = (tr.say(cur + 0.4, 'Bunu Almanca öğrenen arkadaşına gönder, birlikte pratik yapın!', TR_VOICE) if trui else
+         tr.say(cur + 0.4, 'Send this to your study buddy, and practice together!', v_char))
     total = cur + max(3.2, 0.4 + o + 1.0)
     tr.write(total, hash(t['id'] + 'oyun') % 1000)
 
     bg = background()
     lg = logo()
     n_all = sum(len(u['words']) for u in topics()) // 100 * 100
-    face = circle(HERE / 'chars' / f'{who}.png', 360)
+    face = circle(next(p for p in (HERE / 'chars' / f'{who}.jpg', HERE / 'chars' / f'{who}.png') if p.exists()), 360)
+    f_tr = font(FONT_S, 40)
+
+    def anim(img, tm, y, scale=1.0):
+        """Animasyon: konuşurken zıplama/esneme + baş sallama + ses dalgası, susarken nefes alma."""
+        sp = any(a0 <= tm < a1 for a0, a1 in talk)
+        if sp:
+            k = abs(np.sin(tm * 13))
+            sx, sy, rot = 1 - 0.025 * k, 1 + 0.05 * k, 4 * np.sin(tm * 5)
+        else:
+            sx, sy, rot = 1.0, 1 + 0.012 * np.sin(tm * 2.4), 1.5 * np.sin(tm * 1.3)
+        bw, bh = max(2, int(384 * scale * sx)), max(2, int(384 * scale * sy))
+        e = face.resize((bw, bh), Image.LANCZOS).rotate(rot, resample=Image.BICUBIC, expand=True)
+        img.paste(e, (int(W / 2 - e.width / 2), int(y + 384 * scale - e.height)), e)
+        if sp:                                       # konuşma dalgası (sağda 3 çubuk)
+            d = ImageDraw.Draw(img)
+            for j in range(3):
+                hh = 18 + 34 * abs(np.sin(tm * 11 + j * 1.3))
+                x = W / 2 + 230 + j * 28
+                d.rounded_rectangle((x, y + 192 - hh, x + 16, y + 192 + hh), 8, fill=ORANGE)
     f_h, f_pill, f_lab = font(FONT_B, 70), font(FONT_B, 44), font(FONT_S, 38)
     wa = {i: wrap(p['a'], FONT_B, W - 260, 66) for i, p in enumerate(pairs)}
     wb = {i: wrap(p['b'], FONT_B, W - 260, 66) for i, p in enumerate(pairs)}
     n = len(pairs)
 
     def top(d):
-        center_text(d, 110, 'Practice your English', f_h, INK)
-        for x0, x1, lab, c in ((W / 2 - 330, W / 2 - 10, 'I say', ORANGE), (W / 2 + 10, W / 2 + 330, 'You say', INK)):
+        center_text(d, 110, u['practice'], f_h, INK)
+        for x0, x1, lab, c in ((W / 2 - 330, W / 2 - 10, u['i'], ORANGE), (W / 2 + 10, W / 2 + 330, u['you'], INK)):
             d.rounded_rectangle((x0, 215, x1, 295), 22, fill=c)
-            d.text((x0 + (x1 - x0 - f_pill.getlength(lab)) / 2, 225), lab, font=f_pill, fill=(255, 255, 255))
+            fp = fit(lab, FONT_B, x1 - x0 - 30, 44)
+            d.text((x0 + (x1 - x0 - fp.getlength(lab)) / 2, 225 + (44 - fp.size) // 2), lab, font=fp, fill=(255, 255, 255))
 
     def bubble(d, y, lines, f, fill, ink, a=1.0):
         lh = int(f.size * 1.18)
@@ -466,38 +517,43 @@ def make_game(t, pairs, out):
         d = ImageDraw.Draw(img)
         top(d)
         if tm < INTRO:
-            sz = max(2, int(384 * ease(tm / 0.45)))
-            e = face.resize((sz, sz), Image.LANCZOS)
-            img.paste(e, ((W - sz) // 2, 520 - (sz - 384) // 2), e)
+            x = min(1.0, tm / 0.5)                    # yaylı giriş (hafif taşma)
+            sc = max(0.01, 1 + 0.18 * np.sin(x * np.pi) * (1 - x) * 3 - (1 - ease(x)))
+            anim(img, tm, 520 + 384 * (1 - sc) / 2, sc)
             center_text(d, 990, title, fit(title, FONT_B, W - 140, 100), INK)
-            center_text(d, 1110, 'Can you answer all 4?', fit('Can you answer all 4?', FONT_B, W - 160, 76), ORANGE)
+            center_text(d, 1110, u['q4'], fit(u['q4'], FONT_B, W - 160, 76), ORANGE)
         elif tm < OUTRO_T:
             i = next(k for k, s in enumerate(segs) if tm < s[0] + s[1])
             s0, du, ob, oc, p = segs[i]
             lt = tm - s0
-            img.paste(face, ((W - 384) // 2, 360 + int(6 * np.sin(lt * 3))), face)
+            anim(img, tm, 360)
             x0 = W - 70 - n * 40
             for k in range(n):
                 d.ellipse((x0 + k * 40, 1830, x0 + k * 40 + 24, 1854), fill=ORANGE if k <= i else (230, 210, 190))
             fa, la = wa[i]
             ha = bubble(d, 800, la, fa, (255, 255, 255), INK, min(1, lt / 0.25))
+            if p.get('a_tr'):                              # Türkçe anlamı
+                center_text(d, 800 + ha + 14, p['a_tr'], fit(p['a_tr'], FONT_S, W - 200, 40), SOFT)
+                ha += 56
             if lt >= ob:
                 yb = 800 + ha + 60
-                d.text((100, yb - 6), 'YOU', font=f_lab, fill=SOFT)
+                d.text((100, yb - 6), u['YOU'], font=f_lab, fill=SOFT)
                 fb, lb = wb[i]
                 hb = bubble(d, yb + 44, lb, fb, ORANGE if lt >= oc else INK, (255, 255, 255), min(1, (lt - ob) / 0.25))
+                if p.get('b_tr') and lt >= oc:
+                    center_text(d, yb + 44 + hb + 14, p['b_tr'], fit(p['b_tr'], FONT_S, W - 200, 40), SOFT)
                 if lt < oc:                                   # geri sayım çubuğu + "Your turn!"
                     r = 1 - (lt - ob) / (oc - ob)
                     yb2 = yb + 44 + hb + 40
                     d.rounded_rectangle((140, yb2, W - 140, yb2 + 22), 11, fill=(235, 220, 205))
                     d.rounded_rectangle((140, yb2, 140 + max(22, (W - 280) * r), yb2 + 22), 11, fill=ORANGE)
-                    center_text(d, yb2 + 50, 'Your turn! 🗣'.replace(' 🗣', ''), font(FONT_B, 60), INK)
+                    center_text(d, yb2 + 50, u['turn'], font(FONT_B, 60), INK)
                 else:
                     cx, cy = W - 120, yb + 44
                     d.ellipse((cx - 40, cy - 40, cx + 40, cy + 40), fill=(46, 170, 90))
                     d.line((cx - 18, cy, cx - 4, cy + 15, cx + 20, cy - 14), fill=(255, 255, 255), width=10)
         else:
-            outro_frame(img, tm - OUTRO_T, lg, n_all, 'Did you get them all?')
+            outro_frame(img, tm - OUTRO_T, lg, n_all, u['got'])
         return img
 
     mp4 = encode(frame, total, out)
@@ -594,6 +650,17 @@ GAME_TAGS = ['#learnenglish', '#englishspeaking', '#speakenglish', '#englishprac
 def captions(t, lang, fmt, items):
     L = LANG[lang]
     title = t['title']['en']
+    if UI == 'tr':
+        send = '📩 Almanca öğrenen arkadaşına gönder, birlikte pratik yapın!\nFenek ile ücretsiz Almanca öğren 🦊 link profilde\n\n'
+        if fmt == 'oyun':
+            lines = '\n'.join(f"💬 {p['a']} ({p['a_tr']})\n🗣️ {p['b']} ({p['b_tr']})" for p in items[:4])
+            head = f"Almanca pratik: {title}"
+            ig = f"{head} 🇩🇪🗣️\n4'ünü de bilebilir misin? Ses söylemeden önce sen söyle 👀\n\n{lines}\n\n{send}" + ' '.join(TR_TAGS)
+        else:
+            lines = '\n'.join(f"{i['emoji']} {i['text']} — {i['tr']}" for i in items)
+            head = f"{len(items)} Almanca cümle: {title}"
+            ig = f"{head} 🇩🇪\n\n{lines}\n\nDinle, her birini sesli tekrar et 🗣️ Kaydet 📌\n{send}" + ' '.join(TR_TAGS)
+        return ig, f"{head} 🇩🇪\n\n" + ' '.join(TR_TAGS[:4] + ['#fyp']), TR_TAGS, head
     if fmt == 'oyun':
         lines = '\n'.join(f"💬 {p['a']}\n🗣️ {p['b']}" for p in items[:4])
         ig = (f"Practice your English: {title} 🗣️\nCan you answer all 4? Say it out loud before the voice does 👀\n\n{lines}\n\n"
@@ -610,6 +677,49 @@ def captions(t, lang, fmt, items):
     return ig, tt, L['tags'], head
 
 
+def main_tr(a):
+    """Akşam yuvası (17 UTC): Türkçe arayüzlü Almanca. Gün sırası: eski fenek-shorts videosu → karakter oyunu → cümle.
+    Eski video günü burada hiçbir şey üretilmez; social-hub o yuvada videos.yml'ye düşer."""
+    global UI
+    UI = 'tr'
+    fmt = a.format
+    if not fmt:
+        k = datetime.now(timezone.utc).timetuple().tm_yday % 3
+        if k == 0:
+            print('[ig_tr] bugün eski usul (fenek-shorts videosu) → üretim yok'); return
+        fmt = 'oyun' if k == 1 else 'cumle'
+    if fmt not in ('oyun', 'cumle'):
+        raise SystemExit('--ui tr yalnız oyun/cumle')
+    hist = json.loads(HIST_TR.read_text(encoding='utf-8')) if HIST_TR.exists() else {}
+    bank = json.loads((HERE / 'content' / 'ig_bank_de.json').read_text(encoding='utf-8'))[fmt]
+    used = hist.setdefault(f'used_{fmt}', [])
+    if a.topic:
+        e = next(b for b in bank if b['topic'] == a.topic)
+    else:
+        e = next((b for b in bank if b['topic'] not in used), None)
+        if e is None:                                # banka bitti → baştan (yeni set yazılana kadar)
+            used.clear(); e = bank[0]
+    t = next(u for u in topics() if u['id'] == e['topic'])
+    t = dict(t, title={**t['title'], 'en': e['title']}, cefr=e.get('cefr'), who=e.get('who'))
+    items = e['pairs' if fmt == 'oyun' else 'items']
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    work = HERE / 'output' / f"ig-tr-{fmt}-{t['id']}"
+    mp4, total = make_game(t, items, work) if fmt == 'oyun' else make_cards(t, 'de', fmt, items, work)
+    (out / 'video.mp4').write_bytes(mp4.read_bytes())
+    ig, tiktok, tags, title = captions(t, 'de', fmt, items)
+    (out / 'post.json').write_text(json.dumps({
+        'channel': 'Fenek TR', 'title': title, 'instagram': ig, 'tiktok': tiktok, 'tags': tags,
+        'comment': ('Hangisi en zordu? Yorumlara yaz 👇 Her akşam Almanca pratik için takip et 🦊' if fmt == 'oyun' else
+                    'Hangi cümle yeniydi? Yorumlara yaz 👇 Her akşam yeni Almanca için takip et 🦊'),
+        'lang': 'de', 'format': fmt, 'topic': t['id']}, ensure_ascii=False, indent=1), encoding='utf-8')
+    if not a.no_history:
+        used.append(t['id'])
+        hist['last'] = datetime.now(timezone.utc).isoformat()
+        HIST_TR.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f'[ig_tr] {fmt}: {title} ({total:.1f} sn) → {out / "video.mp4"}')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--lang', choices=list(LANG))
@@ -617,11 +727,14 @@ def main():
     ap.add_argument('--topic')
     ap.add_argument('--out', default=str(HERE / 'social'))
     ap.add_argument('--no-history', action='store_true')
+    ap.add_argument('--ui', choices=['en', 'tr'], default='en')
     a = ap.parse_args()
+    if a.ui == 'tr':
+        return main_tr(a)
     hist = json.loads(HIST.read_text(encoding='utf-8')) if HIST.exists() else {'used': [], 'count': 0}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    if a.format == 'carousel' or (not a.format and not a.topic and datetime.now(timezone.utc).weekday() in (1, 4) and datetime.now(timezone.utc).hour < 10)   # Salı+Cuma sabah:
+    if a.format == 'carousel' or (not a.format and not a.topic and datetime.now(timezone.utc).weekday() in (1, 4) and datetime.now(timezone.utc).hour < 10):   # Salı+Cuma sabah
         t, words = pick_carousel(hist, a.topic)
         files = make_carousel(t, words)
         (out / 'video.mp4').unlink(missing_ok=True)
