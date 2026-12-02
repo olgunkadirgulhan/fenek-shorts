@@ -621,7 +621,7 @@ def main():
     hist = json.loads(HIST.read_text(encoding='utf-8')) if HIST.exists() else {'used': [], 'count': 0}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    if a.format == 'carousel' or (not a.format and not a.topic and datetime.now(timezone.utc).weekday() in (1, 4)):
+    if a.format == 'carousel' or (not a.format and not a.topic and datetime.now(timezone.utc).weekday() in (1, 4) and datetime.now(timezone.utc).hour < 10)   # Salı+Cuma sabah:
         t, words = pick_carousel(hist, a.topic)
         files = make_carousel(t, words)
         (out / 'video.mp4').unlink(missing_ok=True)
