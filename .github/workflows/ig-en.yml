@@ -1,0 +1,61 @@
+name: ig-en
+# Instagram global hesabı (Fenek • Learn Languages) için çevirisiz İngilizce kelime Reel'i (her 4.sü Almanca).
+# YouTube'a YÜKLEMEZ. social-<run> artifact'ı → social-hub 'fenek' slug'ı 06:00 UTC yuvasında paylaşır
+# (Türkçe fenek-shorts videosu 16:00 UTC'de üretilip 18:00 yuvasına kalır).
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: Dil (boş = sıra; en, her 4. de)
+        type: choice
+        options: ["", en, de]
+        default: ""
+      topic:
+        description: Konu id (boş = sıradaki)
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: pip install numpy pillow edge-tts
+      - name: Emoji önbelleği
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/fenek/ig
+          key: ig-emoji-v1-${{ github.run_id }}
+          restore-keys: ig-emoji-v1-
+      - name: Render
+        run: python ig_en.py ${{ inputs.lang && format('--lang {0}', inputs.lang) || '' }} ${{ inputs.topic && format('--topic {0}', inputs.topic) || '' }}
+      - uses: actions/upload-artifact@v5
+        with:
+          name: social-${{ github.run_id }}
+          path: social/
+          retention-days: 3
+      - name: Commit history
+        run: |
+          git config user.name "fenek-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add ig_history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "ig-en: $(date -u +%F)"
+          git pull --rebase
+          git push
