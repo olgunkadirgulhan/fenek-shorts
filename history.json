@@ -839,12 +839,18 @@
    "format": "kelime",
    "topic": "b1digital",
    "title": "5 Almanca kelime: Dijital dünya 📱 | B1 #almanca"
+  },
+  {
+   "id": "20261203-1651-sahne",
+   "format": "sahne",
+   "topic": "g_saat_kac",
+   "title": "Saat kaç?: Almanca diyalog ⏰ | A1 #almanca"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 140,
+ "count": 141,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -985,6 +991,7 @@
   "kelime|a2adj|breit/ganz/leuchtend/rund/typisch",
   "sahne|city|Am Automaten neben dem Eingang./Entschuldigung, wo ist der Bahnhof?/Fährt der Bus auch ins Zentrum?/Gehen Sie geradeaus und dann links./Ist es weit?/Ja, die Linie 5 fährt alle zehn Minuten./Nein, etwa zehn Minuten zu Fuß./Wo kann ich eine Fahrkarte kaufen?/die Bank",
   "kelime|a1small|aber/hier/warum/was/willkommen",
-  "kelime|b1digital|das Benutzerkonto/das Smartphone/der Nutzer/die Einstellungen/die Software"
+  "kelime|b1digital|das Benutzerkonto/das Smartphone/der Nutzer/die Einstellungen/die Software",
+  "sahne|g_saat_kac|Emre, hast du kurz Zeit?/Es ist Zeit für einen Tee!/Ja, natürlich. Was gibt es?/Mein Handy ist leider leer./Moment, ich schaue mal nach./Weißt du, wie spät es ist?/die Zeit"
  ]
 }
