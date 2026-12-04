@@ -10,7 +10,7 @@ on:
       format:
         description: Format (boş = sıra kelime→oyun→cumle)
         type: choice
-        options: ["", kelime, oyun, cumle, carousel]
+        options: ["", kelime, oyun, cumle, skit, carousel]
         default: ""
       lang:
         description: Dil (sadece kelime; boş = sıra en/de)

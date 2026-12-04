@@ -1,0 +1,134 @@
+[
+ {"id": "fliege", "scene": "restaurant", "cefr": "A2", "title": {"en": "A fly in my soup", "tr": "Çorbamda sinek var"},
+  "cast": {"A": "raj", "B": "nina"},
+  "lines": [
+   {"s": "A", "de": "Entschuldigung! Da ist eine Fliege in meiner Suppe!", "en": "Excuse me! There's a fly in my soup!", "tr": "Afedersiniz! Çorbamda sinek var!", "prop": "🪰"},
+   {"s": "B", "de": "Keine Sorge. Die isst nicht viel.", "en": "Don't worry. It doesn't eat much.", "tr": "Merak etmeyin. Çok yemez."},
+   {"s": "A", "de": "Und warum schwimmt sie?", "en": "And why is it swimming?", "tr": "Peki neden yüzüyor?"},
+   {"s": "B", "de": "Sie trainiert. Für Olympia.", "en": "It's training. For the Olympics.", "tr": "Antrenman yapıyor. Olimpiyatlar için.", "prop": "🏅"}],
+  "vocab": [{"de": "die Fliege", "en": "fly", "tr": "sinek", "e": "🪰", "line": 0},
+            {"de": "die Suppe", "en": "soup", "tr": "çorba", "e": "🍲", "line": 0},
+            {"de": "schwimmen", "en": "to swim", "tr": "yüzmek", "e": "🏊", "line": 2}]},
+
+ {"id": "kuehlschrank", "scene": "kitchen", "cefr": "A1", "title": {"en": "The smart fridge", "tr": "Akıllı buzdolabı"},
+  "cast": {"A": "hiro", "B": "robot"},
+  "lines": [
+   {"s": "A", "de": "Hallo Kühlschrank! Ich möchte Schokolade.", "en": "Hi fridge! I want chocolate.", "tr": "Merhaba buzdolabı! Çikolata istiyorum.", "prop": "🍫"},
+   {"s": "B", "de": "Nein. Es ist dreiundzwanzig Uhr.", "en": "No. It's 11 PM.", "tr": "Hayır. Saat yirmi üç."},
+   {"s": "A", "de": "Okay… dann einen Apfel?", "en": "Okay… an apple then?", "tr": "Tamam… o zaman bir elma?", "prop": "🍎"},
+   {"s": "B", "de": "Gute Wahl. Die Schokolade habe ich schon gegessen.", "en": "Good choice. I already ate the chocolate.", "tr": "İyi seçim. Çikolatayı ben zaten yedim."}],
+  "vocab": [{"de": "der Kühlschrank", "en": "fridge", "tr": "buzdolabı", "e": "🧊", "line": 0},
+            {"de": "die Schokolade", "en": "chocolate", "tr": "çikolata", "e": "🍫", "line": 0},
+            {"de": "der Apfel", "en": "apple", "tr": "elma", "e": "🍎", "line": 2}]},
+
+ {"id": "ruhezeit", "scene": "hallway", "cefr": "A2", "title": {"en": "10:01 PM in Germany", "tr": "Almanya'da saat 22:01"},
+  "cast": {"A": "ben", "B": "zeynep"},
+  "lines": [
+   {"s": "A", "de": "Frau Yilmaz! Es ist zweiundzwanzig Uhr eins! Ruhezeit!", "en": "Ms. Yilmaz! It's 10:01 PM! Quiet hours!", "tr": "Bayan Yılmaz! Saat 22:01! Sessizlik saati!", "prop": "🕙"},
+   {"s": "B", "de": "Aber ich schlafe doch schon!", "en": "But I'm already asleep!", "tr": "Ama ben zaten uyuyorum!"},
+   {"s": "A", "de": "Sie schnarchen. Sehr laut.", "en": "You're snoring. Very loudly.", "tr": "Horluyorsunuz. Çok yüksek sesle.", "prop": "😴"},
+   {"s": "B", "de": "Und warum sind Sie wach?", "en": "And why are you awake?", "tr": "Peki siz neden uyanıksınız?"},
+   {"s": "A", "de": "Ich messe die Lautstärke. Mit Protokoll.", "en": "I'm measuring the volume. With a written report.", "tr": "Ses seviyesini ölçüyorum. Tutanakla.", "prop": "📋"}],
+  "vocab": [{"de": "die Ruhezeit", "en": "quiet hours", "tr": "sessizlik saati", "e": "🤫", "line": 0},
+            {"de": "schlafen", "en": "to sleep", "tr": "uyumak", "e": "😴", "line": 1},
+            {"de": "laut", "en": "loud", "tr": "yüksek sesli", "e": "🔊", "line": 2}]},
+
+ {"id": "verspaetung", "scene": "station", "cefr": "A2", "title": {"en": "Only 5 minutes late", "tr": "Sadece 5 dakika rötar"},
+  "cast": {"A": "omar", "B": "raj"},
+  "lines": [
+   {"s": "A", "de": "Entschuldigung, wann kommt der Zug nach München?", "en": "Excuse me, when does the train to Munich come?", "tr": "Afedersiniz, Münih treni ne zaman geliyor?", "prop": "🚆"},
+   {"s": "B", "de": "Keine Panik. Nur fünf Minuten Verspätung.", "en": "Don't panic. Only five minutes late.", "tr": "Panik yok. Sadece beş dakika rötar."},
+   {"s": "A", "de": "Super! Dann warte ich hier.", "en": "Great! Then I'll wait here.", "tr": "Süper! O zaman burada beklerim."},
+   {"s": "B", "de": "Ich meine den Zug von gestern.", "en": "I mean yesterday's train.", "tr": "Dünkü treni diyorum.", "prop": "📅"}],
+  "vocab": [{"de": "der Zug", "en": "train", "tr": "tren", "e": "🚆", "line": 0},
+            {"de": "die Verspätung", "en": "delay", "tr": "rötar", "e": "⏰", "line": 1},
+            {"de": "warten", "en": "to wait", "tr": "beklemek", "e": "⏳", "line": 2}]},
+
+ {"id": "schwaeche", "scene": "office", "cefr": "B1", "title": {"en": "The job interview", "tr": "İş görüşmesi"},
+  "cast": {"A": "amira", "B": "kofi"},
+  "lines": [
+   {"s": "A", "de": "Was ist Ihre größte Schwäche?", "en": "What is your biggest weakness?", "tr": "En büyük zayıf yönünüz nedir?"},
+   {"s": "B", "de": "Ich bin zu ehrlich.", "en": "I'm too honest.", "tr": "Fazla dürüstüm."},
+   {"s": "A", "de": "Das ist doch keine Schwäche!", "en": "That's not a weakness!", "tr": "Bu bir zayıflık değil ki!"},
+   {"s": "B", "de": "Ist mir egal, was Sie denken.", "en": "I don't care what you think.", "tr": "Ne düşündüğünüz umurumda değil.", "prop": "😎"}],
+  "vocab": [{"de": "die Schwäche", "en": "weakness", "tr": "zayıf yön", "e": "🥀", "line": 0},
+            {"de": "ehrlich", "en": "honest", "tr": "dürüst", "e": "😇", "line": 1},
+            {"de": "denken", "en": "to think", "tr": "düşünmek", "e": "🤔", "line": 3}]},
+
+ {"id": "broetchen", "scene": "bakery", "cefr": "A1", "title": {"en": "Ordering bread in Berlin", "tr": "Berlin'de ekmek almak"},
+  "cast": {"A": "lea", "B": "kofi"},
+  "lines": [
+   {"s": "A", "de": "Guten Morgen! Ein Brötchen, bitte.", "en": "Good morning! A bread roll, please.", "tr": "Günaydın! Bir küçük ekmek lütfen.", "prop": "🥖"},
+   {"s": "B", "de": "Wir sind in Berlin. Das heißt hier Schrippe.", "en": "We're in Berlin. Here it's called 'Schrippe'.", "tr": "Berlin'deyiz. Burada adı 'Schrippe'."},
+   {"s": "A", "de": "Okay… eine Schrippe, bitte.", "en": "Okay… one Schrippe, please.", "tr": "Tamam… bir Schrippe lütfen."},
+   {"s": "B", "de": "Schrippen sind leider aus. Möchten Sie ein Brötchen?", "en": "Sorry, Schrippen are sold out. Would you like a bread roll?", "tr": "Maalesef Schrippe kalmadı. Brötchen ister misiniz?", "prop": "🤷"}],
+  "vocab": [{"de": "das Brötchen", "en": "bread roll", "tr": "küçük ekmek", "e": "🥖", "line": 0},
+            {"de": "bitte", "en": "please", "tr": "lütfen", "e": "🙏", "line": 0},
+            {"de": "möchten", "en": "would like", "tr": "istemek", "e": "🙋", "line": 3}]},
+
+ {"id": "finger", "scene": "doctor", "cefr": "A2", "title": {"en": "It hurts everywhere", "tr": "Her yerim ağrıyor"},
+  "cast": {"A": "ben", "B": "sofia"},
+  "lines": [
+   {"s": "B", "de": "Guten Tag! Wo tut es weh?", "en": "Hello! Where does it hurt?", "tr": "Merhaba! Neresi ağrıyor?"},
+   {"s": "A", "de": "Überall! Hier… au! Und hier… au! Und hier… au!", "en": "Everywhere! Here… ow! And here… ow! And here… ow!", "tr": "Her yerim! Burası… ah! Burası… ah! Burası da… ah!", "prop": "🤕"},
+   {"s": "B", "de": "Zeigen Sie mal Ihre Hand.", "en": "Show me your hand.", "tr": "Elinizi gösterin."},
+   {"s": "B", "de": "Ihr Finger ist gebrochen.", "en": "Your finger is broken.", "tr": "Parmağınız kırık.", "prop": "👆"}],
+  "vocab": [{"de": "weh tun", "en": "to hurt", "tr": "ağrımak", "e": "🤕", "line": 0},
+            {"de": "die Hand", "en": "hand", "tr": "el", "e": "✋", "line": 2},
+            {"de": "der Finger", "en": "finger", "tr": "parmak", "e": "👆", "line": 3}]},
+
+ {"id": "pronomen", "scene": "classroom", "cefr": "A2", "title": {"en": "Name two pronouns", "tr": "İki zamir söyle"},
+  "cast": {"A": "lea", "B": "tom"},
+  "lines": [
+   {"s": "A", "de": "Tom, nenne mir zwei Pronomen!", "en": "Tom, name two pronouns!", "tr": "Tom, bana iki zamir söyle!"},
+   {"s": "B", "de": "Wer, ich?", "en": "Who, me?", "tr": "Kim, ben mi?", "prop": "😳"},
+   {"s": "A", "de": "Richtig! Sehr gut, Tom!", "en": "Correct! Very good, Tom!", "tr": "Doğru! Çok iyi, Tom!", "prop": "💯"},
+   {"s": "B", "de": "Ich weiß nicht mal, was ein Pronomen ist.", "en": "I don't even know what a pronoun is.", "tr": "Zamir ne, onu bile bilmiyorum."}],
+  "vocab": [{"de": "das Pronomen", "en": "pronoun", "tr": "zamir", "e": "📝", "line": 0},
+            {"de": "richtig", "en": "correct", "tr": "doğru", "e": "✅", "line": 2},
+            {"de": "wissen", "en": "to know", "tr": "bilmek", "e": "🧠", "line": 3}]},
+
+ {"id": "rechnung", "scene": "restaurant", "cefr": "A2", "title": {"en": "Separate bills", "tr": "Hesaplar ayrı"},
+  "cast": {"A": "omar", "B": "nina"},
+  "lines": [
+   {"s": "B", "de": "Zahlen Sie zusammen oder getrennt?", "en": "Are you paying together or separately?", "tr": "Birlikte mi ödüyorsunuz, ayrı mı?"},
+   {"s": "A", "de": "Getrennt. Mein Hund bezahlt selbst.", "en": "Separately. My dog pays for himself.", "tr": "Ayrı. Köpeğim kendi hesabını öder.", "prop": "🐕"},
+   {"s": "B", "de": "Ihr Hund? Und womit?", "en": "Your dog? With what?", "tr": "Köpeğiniz mi? Neyle?"},
+   {"s": "A", "de": "Mit Knochen. Er hat viele.", "en": "With bones. He has a lot.", "tr": "Kemikle. Bir sürü var.", "prop": "🦴"}],
+  "vocab": [{"de": "getrennt", "en": "separately", "tr": "ayrı", "e": "👥", "line": 0},
+            {"de": "bezahlen", "en": "to pay", "tr": "ödemek", "e": "💶", "line": 1},
+            {"de": "der Hund", "en": "dog", "tr": "köpek", "e": "🐕", "line": 1}]},
+
+ {"id": "homeoffice", "scene": "office", "cefr": "A2", "title": {"en": "Who works from home?", "tr": "Evden kim çalışıyor?"},
+  "cast": {"A": "amira", "B": "grace"},
+  "lines": [
+   {"s": "A", "de": "Frau Becker, warum sind Sie heute im Büro?", "en": "Ms. Becker, why are you in the office today?", "tr": "Bayan Becker, bugün neden ofistesiniz?"},
+   {"s": "B", "de": "Mein WLAN zu Hause ist kaputt.", "en": "My Wi-Fi at home is broken.", "tr": "Evdeki internetim bozuk.", "prop": "📶"},
+   {"s": "A", "de": "Und wo ist Ihre Katze?", "en": "And where is your cat?", "tr": "Peki kediniz nerede?"},
+   {"s": "B", "de": "Die arbeitet heute im Homeoffice.", "en": "She's working from home today.", "tr": "O bugün evden çalışıyor.", "prop": "🐈"}],
+  "vocab": [{"de": "das Büro", "en": "office", "tr": "ofis", "e": "🏢", "line": 0},
+            {"de": "kaputt", "en": "broken", "tr": "bozuk", "e": "💥", "line": 1},
+            {"de": "die Katze", "en": "cat", "tr": "kedi", "e": "🐈", "line": 2}]},
+
+ {"id": "koch", "scene": "doctor", "cefr": "A2", "title": {"en": "The chef's diet", "tr": "Aşçının diyeti"},
+  "cast": {"A": "kofi", "B": "sofia"},
+  "lines": [
+   {"s": "B", "de": "Sie müssen weniger essen.", "en": "You need to eat less.", "tr": "Daha az yemelisiniz."},
+   {"s": "A", "de": "Aber ich bin Koch!", "en": "But I'm a chef!", "tr": "Ama ben aşçıyım!", "prop": "🍳"},
+   {"s": "B", "de": "Dann kochen Sie für andere.", "en": "Then cook for other people.", "tr": "O zaman başkaları için pişirin."},
+   {"s": "A", "de": "Mache ich. Und dann probiere ich alles. Zweimal.", "en": "I do. And then I taste everything. Twice.", "tr": "Yapıyorum. Sonra hepsini tadıyorum. İki kez.", "prop": "😋"}],
+  "vocab": [{"de": "essen", "en": "to eat", "tr": "yemek", "e": "🍴", "line": 0},
+            {"de": "kochen", "en": "to cook", "tr": "pişirmek", "e": "🍳", "line": 2},
+            {"de": "probieren", "en": "to taste", "tr": "tatmak", "e": "😋", "line": 3}]},
+
+ {"id": "hausaufgaben", "scene": "classroom", "cefr": "A2", "title": {"en": "The dog ate my homework", "tr": "Ödevimi köpek yedi"},
+  "cast": {"A": "lea", "B": "tom"},
+  "lines": [
+   {"s": "A", "de": "Tom, wo sind deine Hausaufgaben?", "en": "Tom, where is your homework?", "tr": "Tom, ödevin nerede?"},
+   {"s": "B", "de": "Mein Hund hat sie gefressen.", "en": "My dog ate it.", "tr": "Köpeğim yedi.", "prop": "🐕"},
+   {"s": "A", "de": "Tom… du hast doch gar keinen Hund.", "en": "Tom… you don't even have a dog.", "tr": "Tom… senin köpeğin bile yok."},
+   {"s": "B", "de": "Ich weiß. Ich habe ihn vom Nachbarn geliehen.", "en": "I know. I borrowed him from the neighbor.", "tr": "Biliyorum. Komşudan ödünç aldım.", "prop": "🏠"}],
+  "vocab": [{"de": "die Hausaufgaben", "en": "homework", "tr": "ödev", "e": "📚", "line": 0},
+            {"de": "der Hund", "en": "dog", "tr": "köpek", "e": "🐕", "line": 1},
+            {"de": "der Nachbar", "en": "neighbor", "tr": "komşu", "e": "🏠", "line": 3}]}
+]

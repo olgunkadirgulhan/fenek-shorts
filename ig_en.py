@@ -154,7 +154,7 @@ def tts(text, voice, rate, path):
 
 
 # ── içerik üretimi (Gemini, ücretsiz kota) ──────────────────────────────
-FORMATS = ['kelime', 'oyun', 'cumle']   # sırayla döner (kullanıcı 12-02: üçü de)
+FORMATS = ['kelime', 'oyun', 'cumle', 'skit']   # sırayla döner (12-02: üçü de; 12-04: + Almanca mini skeç, skit.py)
 CHARS = {   # 12-02: 12 yeni animasyon karakteri (chars/<ad>.jpg) → (İngilizce ses, Almanca ses, cinsiyet)
     'zeynep': ('en-US-AvaNeural', 'de-DE-KatjaNeural', 'f'), 'kofi': ('en-US-GuyNeural', 'de-DE-ConradNeural', 'm'),
     'sofia': ('en-US-EmmaNeural', 'de-DE-AmalaNeural', 'f'), 'hiro': ('en-US-BrianNeural', 'de-DE-KillianNeural', 'm'),
@@ -677,6 +677,27 @@ def captions(t, lang, fmt, items):
     return ig, tt, L['tags'], head
 
 
+def run_skit(a, hist, hist_path, ui):
+    import skit
+    sk = skit.pick(hist, a.topic)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    mp4, total = skit.make_skit(sk, ui, HERE / 'output' / f"ig-{ui}-skit-{sk['id']}")
+    (out / 'video.mp4').write_bytes(mp4.read_bytes())
+    ig, tiktok, tags, title = skit.captions(sk, ui)
+    (out / 'post.json').write_text(json.dumps({
+        'channel': 'Fenek TR' if ui == 'tr' else 'Fenek Global', 'title': title, 'instagram': ig, 'tiktok': tiktok,
+        'tags': tags, 'comment': ('Şakayı anladın mı? 😂 Yorumlara bir Almanca kelime yaz 👇 Her akşam yeni sahne için takip et 🦊'
+                                  if ui == 'tr' else
+                                  'Did you get the joke? 😂 Write one German word you learned below 👇 Follow for more 🦊'),
+        'lang': 'de', 'format': 'skit', 'topic': sk['id']}, ensure_ascii=False, indent=1), encoding='utf-8')
+    if not a.no_history:
+        hist.setdefault('used_skit', []).append(sk['id'])
+        hist['last'] = datetime.now(timezone.utc).isoformat()
+        hist_path.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f'[ig_{ui}] skit: {title} ({total:.1f} sn) → {out / "video.mp4"}')
+
+
 def main_tr(a):
     """Akşam yuvası (17 UTC): Türkçe arayüzlü Almanca. Gün sırası: eski fenek-shorts videosu → karakter oyunu → cümle.
     Eski video günü burada hiçbir şey üretilmez; social-hub o yuvada videos.yml'ye düşer."""
@@ -684,13 +705,15 @@ def main_tr(a):
     UI = 'tr'
     fmt = a.format
     if not fmt:
-        k = datetime.now(timezone.utc).timetuple().tm_yday % 3
+        k = datetime.now(timezone.utc).timetuple().tm_yday % 4
         if k == 0:
             print('[ig_tr] bugün eski usul (fenek-shorts videosu) → üretim yok'); return
-        fmt = 'oyun' if k == 1 else 'cumle'
-    if fmt not in ('oyun', 'cumle'):
-        raise SystemExit('--ui tr yalnız oyun/cumle')
+        fmt = ('oyun', 'cumle', 'skit')[k - 1]
+    if fmt not in ('oyun', 'cumle', 'skit'):
+        raise SystemExit('--ui tr yalnız oyun/cumle/skit')
     hist = json.loads(HIST_TR.read_text(encoding='utf-8')) if HIST_TR.exists() else {}
+    if fmt == 'skit':
+        return run_skit(a, hist, HIST_TR, 'tr')
     bank = json.loads((HERE / 'content' / 'ig_bank_de.json').read_text(encoding='utf-8'))[fmt]
     used = hist.setdefault(f'used_{fmt}', [])
     if a.topic:
@@ -753,6 +776,9 @@ def main():
             HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
         print(f'[ig_en] carousel: {title} ({len(files)} slayt) → {files[0].parent}')
         return
+    if a.format == 'skit' or (not a.format and not a.lang and FORMATS[hist['count'] % len(FORMATS)] == 'skit'):
+        hist['count'] += 1
+        return run_skit(a, hist, HIST, 'en')
     t, lang, fmt, items = pick(hist, a.topic, a.lang, a.format)
     work = HERE / 'output' / f"ig-{fmt}-{t['id']}-{lang}"
     mp4, total = make_game(t, items, work) if fmt == 'oyun' else make_cards(t, lang, fmt, items, work)
