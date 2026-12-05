@@ -134,6 +134,8 @@ def logo():
 # ── ses ─────────────────────────────────────────────────────────────────
 def tts(text, voice, rate, path):
     import edge_tts
+    # 12-05 HATA: Multilingual sesler edge-tts'de dili kendisi tahmin ediyor → Almanca yerine başka dil konuştu. YASAK.
+    assert 'Multilingual' not in voice, f'çok dilli ses yasak: {voice}'
     mp3 = path.with_suffix('.mp3')
 
     async def go():
@@ -159,8 +161,8 @@ CHARS = {   # 12-02: 12 yeni animasyon karakteri (chars/<ad>.jpg) → (İngilizc
     'zeynep': ('en-US-AvaNeural', 'de-DE-KatjaNeural', 'f'), 'kofi': ('en-US-GuyNeural', 'de-DE-ConradNeural', 'm'),
     'sofia': ('en-US-EmmaNeural', 'de-DE-AmalaNeural', 'f'), 'hiro': ('en-US-BrianNeural', 'de-DE-KillianNeural', 'm'),
     'amira': ('en-US-JennyNeural', 'de-AT-IngridNeural', 'f'), 'ben': ('en-US-ChristopherNeural', 'de-CH-JanNeural', 'm'),
-    'lea': ('en-US-AriaNeural', 'de-DE-SeraphinaMultilingualNeural', 'f'), 'raj': ('en-GB-RyanNeural', 'de-AT-JonasNeural', 'm'),
-    'nina': ('en-GB-SoniaNeural', 'de-CH-LeniNeural', 'f'), 'omar': ('en-US-AndrewNeural', 'de-DE-FlorianMultilingualNeural', 'm'),
+    'lea': ('en-US-AriaNeural', 'de-DE-KatjaNeural', 'f'), 'raj': ('en-GB-RyanNeural', 'de-AT-JonasNeural', 'm'),
+    'nina': ('en-GB-SoniaNeural', 'de-CH-LeniNeural', 'f'), 'omar': ('en-US-AndrewNeural', 'de-DE-ConradNeural', 'm'),
     'grace': ('en-AU-NatashaNeural', 'de-DE-AmalaNeural', 'f'), 'tom': ('en-US-EricNeural', 'de-DE-KillianNeural', 'm')}
 UI = 'en'   # --ui tr: akşam yuvası, Türkçe arayüz + Almanca içerik (content/ig_bank_de.json)
 U = {'en': dict(practice='Practice your English', i='I say', you='You say', q4='Can you answer all 4?', turn='Your turn!',
