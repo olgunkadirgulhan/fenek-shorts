@@ -136,6 +136,8 @@ def tts(text, voice, rate, path):
     import edge_tts
     # 12-05 HATA: Multilingual sesler edge-tts'de dili kendisi tahmin ediyor → Almanca yerine başka dil konuştu. YASAK.
     assert 'Multilingual' not in voice, f'çok dilli ses yasak: {voice}'
+    # 12-05 kullanıcı: sadece bildiğimiz (Emre/Lena videolarında denenmiş) Almanca sesler
+    assert not voice.startswith('de-') or voice in ('de-DE-KatjaNeural', 'de-DE-ConradNeural'), f'denenmemiş Almanca ses: {voice}'
     mp3 = path.with_suffix('.mp3')
 
     async def go():
@@ -159,11 +161,11 @@ def tts(text, voice, rate, path):
 FORMATS = ['kelime', 'oyun', 'cumle', 'skit']   # sırayla döner (12-02: üçü de; 12-04: + Almanca mini skeç, skit.py)
 CHARS = {   # 12-02: 12 yeni animasyon karakteri (chars/<ad>.jpg) → (İngilizce ses, Almanca ses, cinsiyet)
     'zeynep': ('en-US-AvaNeural', 'de-DE-KatjaNeural', 'f'), 'kofi': ('en-US-GuyNeural', 'de-DE-ConradNeural', 'm'),
-    'sofia': ('en-US-EmmaNeural', 'de-DE-AmalaNeural', 'f'), 'hiro': ('en-US-BrianNeural', 'de-DE-KillianNeural', 'm'),
-    'amira': ('en-US-JennyNeural', 'de-AT-IngridNeural', 'f'), 'ben': ('en-US-ChristopherNeural', 'de-CH-JanNeural', 'm'),
-    'lea': ('en-US-AriaNeural', 'de-DE-KatjaNeural', 'f'), 'raj': ('en-GB-RyanNeural', 'de-AT-JonasNeural', 'm'),
-    'nina': ('en-GB-SoniaNeural', 'de-CH-LeniNeural', 'f'), 'omar': ('en-US-AndrewNeural', 'de-DE-ConradNeural', 'm'),
-    'grace': ('en-AU-NatashaNeural', 'de-DE-AmalaNeural', 'f'), 'tom': ('en-US-EricNeural', 'de-DE-KillianNeural', 'm')}
+    'sofia': ('en-US-EmmaNeural', 'de-DE-KatjaNeural', 'f'), 'hiro': ('en-US-BrianNeural', 'de-DE-ConradNeural', 'm'),
+    'amira': ('en-US-JennyNeural', 'de-DE-KatjaNeural', 'f'), 'ben': ('en-US-ChristopherNeural', 'de-DE-ConradNeural', 'm'),
+    'lea': ('en-US-AriaNeural', 'de-DE-KatjaNeural', 'f'), 'raj': ('en-GB-RyanNeural', 'de-DE-ConradNeural', 'm'),
+    'nina': ('en-GB-SoniaNeural', 'de-DE-KatjaNeural', 'f'), 'omar': ('en-US-AndrewNeural', 'de-DE-ConradNeural', 'm'),
+    'grace': ('en-AU-NatashaNeural', 'de-DE-KatjaNeural', 'f'), 'tom': ('en-US-EricNeural', 'de-DE-ConradNeural', 'm')}
 UI = 'en'   # --ui tr: akşam yuvası, Türkçe arayüz + Almanca içerik (content/ig_bank_de.json)
 U = {'en': dict(practice='Practice your English', i='I say', you='You say', q4='Can you answer all 4?', turn='Your turn!',
                 YOU='YOU', send='Send this to your study buddy!', words='{n}+ words · free', app='Fenek app · link in bio',

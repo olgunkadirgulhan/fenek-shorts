@@ -47,7 +47,7 @@ EDGE_TR = 'tr-TR-EmelNeural'
 def edge_voice(who, lang):
     v = MS_VOICE[who]
     if 'Multilingual' in v:   # 12-05: edge'de çok dilli ses dili tahmin eder → her dilde yerli ses
-        return EDGE_TR if lang == 'tr' else 'de-DE-AmalaNeural'
+        return EDGE_TR if lang == 'tr' else 'de-DE-KatjaNeural'
     return v
 LOCALE = {'de': 'de-DE', 'tr': 'tr-TR'}
 MS_RATE = {'de': '-8%', 'tr': '+0%'}   # Almanca biraz yavaş: öğrenenler rahat takip etsin
