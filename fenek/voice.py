@@ -39,6 +39,14 @@ PIPER_SLOW = 1.2   # Piper'ın konuşma süresi çarpanı: öğrenenler için ~%
 # Microsoft sinir ağı sesleri (Azure ve edge-tts'de aynı isimler). Tilki: çok dilli Vivienne (kullanıcı seçimi,
 # yerli tr-TR sesleri beğenilmedi). Yedek erkek Türkçe ses: de-DE-FlorianMultilingualNeural.
 MS_VOICE = {'emre': 'de-DE-ConradNeural', 'lena': 'de-DE-KatjaNeural', 'fenek': 'fr-FR-VivienneMultilingualNeural'}
+# 12-05 HATA DÜZELTMESİ: edge-tts dil etiketi (<lang>) kabul etmiyor (1007) → çok dilli ses Türkçeyi Fransız/Alman
+# telaffuzuyla okuyordu ("5 Almanca kelime" → "Beselman kakelin", Whisper testi). Edge'de Türkçe = yerli ses.
+EDGE_TR = 'tr-TR-EmelNeural'
+
+
+def edge_voice(who, lang):
+    v = MS_VOICE[who]
+    return EDGE_TR if lang == 'tr' and 'Multilingual' in v else v
 LOCALE = {'de': 'de-DE', 'tr': 'tr-TR'}
 MS_RATE = {'de': '-8%', 'tr': '+0%'}   # Almanca biraz yavaş: öğrenenler rahat takip etsin
 # Microsoft sesleri zaten temiz: sadece baş/son sessizlik kırpılır
@@ -99,7 +107,7 @@ def _edge(who, lang, text, raw):
     import asyncio, edge_tts
     mp3 = raw.with_suffix('.mp3')
     async def go():
-        await asyncio.wait_for(edge_tts.Communicate(text, MS_VOICE[who], rate=MS_RATE[lang]).save(str(mp3)), timeout=40)
+        await asyncio.wait_for(edge_tts.Communicate(text, edge_voice(who, lang), rate=MS_RATE[lang]).save(str(mp3)), timeout=40)
     last = None
     for _ in range(3):
         try:
@@ -190,7 +198,7 @@ def synth(who, lang, text):
         if eng == 'fallback':
             eng = 'piper' if (lang == 'de' and cfg['piper']) else 'chatterbox'
         group = 'ms' if eng in ('azure', 'edge') else eng        # Azure ve edge aynı ses → ortak önbellek
-        key = hashlib.sha1(json.dumps([group, who, lang, text, MS_VOICE.get(who), MS_RATE.get(lang), cfg, SOFTEN, CLEAN, PIPER_SLOW]).encode()).hexdigest()[:16]
+        key = hashlib.sha1(json.dumps([group, who, lang, text, MS_VOICE.get(who) if eng == 'azure' else edge_voice(who, lang) if who in MS_VOICE else None, MS_RATE.get(lang), cfg, SOFTEN, CLEAN, PIPER_SLOW]).encode()).hexdigest()[:16]
         out = TTS_CACHE / f'{key}.wav'
         if out.exists():
             return out, wav_len(out)

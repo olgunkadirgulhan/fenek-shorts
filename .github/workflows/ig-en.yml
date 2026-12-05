@@ -3,8 +3,9 @@ name: ig-en
 # YouTube'a YÜKLEMEZ. social-<run> artifact'ı → social-hub 'fenek' slug'ı 06:00 UTC yuvasında paylaşır
 # (Türkçe fenek-shorts videosu 16:00 UTC'de üretilip 15 UTC yuvasında ~17 UTC paylaşılır). Salı+Cuma: Reel yerine kaydırmalı gönderi.
 on:
-  schedule:
-    - cron: "23 4 * * *"   # 1 İngilizce gönderi: 09 UTC (17 UTC yuvası = Türkçe Almanca videos.yml, 12-02)
+  # 12-05: ZAMANLAMA KAPALI — @getfenek kitlesi Türk (İngilizce 0–4 beğeni). İngilizce ayrı hesap bağlanınca geri aç.
+  # schedule:
+  #   - cron: "23 4 * * *"
   workflow_dispatch:
     inputs:
       format:

@@ -705,7 +705,8 @@ def main_tr(a):
     UI = 'tr'
     fmt = a.format
     if not fmt:
-        k = datetime.now(timezone.utc).timetuple().tm_yday % 4
+        now = datetime.now(timezone.utc)   # 12-05: sabah (09 UTC) da Türkçe; sabah sırası 2 gün kaydırılır → aynı gün farklı format
+        k = (now.timetuple().tm_yday + (2 if now.hour < 10 else 0)) % 4
         if k == 0:
             print('[ig_tr] bugün eski usul (fenek-shorts videosu) → üretim yok'); return
         fmt = ('oyun', 'cumle', 'skit')[k - 1]
