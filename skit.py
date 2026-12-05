@@ -193,7 +193,7 @@ def captions(sk, ui):
     if ui == 'tr':
         title = f"Almanca mini sahne: {sk['title']['tr']} 😂"
         ig = (f"{title}\n\n{script}\n\nBu sahneden 3 kelime:\n{v}\n\n📩 Almanca öğrenen arkadaşına gönder!\n"
-              f"Fenek ile ücretsiz Almanca 🦊 link profilde\n\n" + ' '.join(E.TR_TAGS))
+              f"Fenek ile ücretsiz Almanca 🦊 link profilde\n📄 Ücretsiz kelime listesi: A1'den B2'ye Almanca (ve 9 dil daha), PDF olarak indir → getfenek.com · link profilde\n\n" + ' '.join(E.TR_TAGS))
         tags = E.TR_TAGS
     else:
         title = f"German mini scene: {sk['title']['en']} 😂"

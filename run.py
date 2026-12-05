@@ -180,7 +180,7 @@ def social_captions(ep, title):
     ask = {'quiz': 'Kaç tanesini bildin? Yoruma yaz 👇', 'av': 'Kaç kelime buldun? Yoruma yaz 👇',
            'kelime': 'Kaydet, yarın tekrar et 📌', 'sahne': 'Kaydet ve sesli tekrar et 🗣️', 'hata': 'Sen de bu hatayı yapıyor muydun? 👇'}.get(ep['format'], 'Kaydet 📌')
     tiktok = f"{clean}\n{ask}\n\n" + ' '.join(['#almanca', '#almancaöğren', ftags[0] if ftags else '#deutsch', f'#almanca{lvl.lower()}', '#fyp'])
-    insta = (f"{clean} 🇩🇪\n{ask}\nHer gün yeni Almanca! Takip et 🔔\n\n"
+    insta = (f"{clean} 🇩🇪\n{ask}\nHer gün yeni Almanca! Takip et 🔔\n📄 Ücretsiz kelime listesi: A1'den B2'ye Almanca (ve 9 dil daha), PDF olarak indir → getfenek.com · link profilde\n\n"
              + ' '.join(['#almanca', '#almancaöğren', '#almancadersi', *ftags, f'#almanca{lvl.lower()}', '#deutsch',
                          '#deutschlernen', '#almanya', '#almancakursu', '#keşfet']))
     return tiktok, insta

@@ -651,7 +651,7 @@ def captions(t, lang, fmt, items):
     L = LANG[lang]
     title = t['title']['en']
     if UI == 'tr':
-        send = '📩 Almanca öğrenen arkadaşına gönder, birlikte pratik yapın!\nFenek ile ücretsiz Almanca öğren 🦊 link profilde\n\n'
+        send = '📩 Almanca öğrenen arkadaşına gönder, birlikte pratik yapın!\nFenek ile ücretsiz Almanca öğren 🦊 link profilde\n📄 Ücretsiz kelime listesi: A1\'den B2\'ye Almanca (ve 9 dil daha), PDF olarak indir → getfenek.com · link profilde\n\n'
         if fmt == 'oyun':
             lines = '\n'.join(f"💬 {p['a']} ({p['a_tr']})\n🗣️ {p['b']} ({p['b_tr']})" for p in items[:4])
             head = f"Almanca pratik: {title}"
