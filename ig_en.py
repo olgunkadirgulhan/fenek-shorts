@@ -703,6 +703,19 @@ def main_tr(a):
     Eski video günü burada hiçbir şey üretilmez; social-hub o yuvada videos.yml'ye düşer."""
     global UI
     UI = 'tr'
+    # Sabitlenmiş tek seferlik gönderi (content/ig_pinned/<id>/video.mp4 + post.json): rotasyondan önce, bir kez
+    if not a.format:
+        hist0 = json.loads(HIST_TR.read_text(encoding='utf-8')) if HIST_TR.exists() else {}
+        done = hist0.setdefault('used_pinned', [])
+        for d in sorted((HERE / 'content' / 'ig_pinned').glob('*/post.json')):
+            if d.parent.name in done:
+                continue
+            out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+            (out / 'video.mp4').write_bytes((d.parent / 'video.mp4').read_bytes())
+            (out / 'post.json').write_text(d.read_text(encoding='utf-8'), encoding='utf-8')
+            if not a.no_history:
+                done.append(d.parent.name); HIST_TR.write_text(json.dumps(hist0, ensure_ascii=False, indent=1), encoding='utf-8')
+            print(f'[ig_tr] sabitlenmiş gönderi: {d.parent.name}'); return
     fmt = a.format
     if not fmt:
         now = datetime.now(timezone.utc)   # 12-05: sabah (09 UTC) da Türkçe; sabah sırası 2 gün kaydırılır → aynı gün farklı format
