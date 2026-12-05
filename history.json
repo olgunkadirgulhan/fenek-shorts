@@ -851,12 +851,18 @@
    "format": "kelime",
    "topic": "a1col",
    "title": "Almanca 9. sınıf 1. dönem 2. yazılı: Renkler 🎨 #almanca"
+  },
+  {
+   "id": "20261205-1649-kelime",
+   "format": "kelime",
+   "topic": "a2sport",
+   "title": "5 Almanca kelime: Spor ⚽ | A2 #almanca"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 142,
+ "count": 143,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -999,6 +1005,7 @@
   "kelime|a1small|aber/hier/warum/was/willkommen",
   "kelime|b1digital|das Benutzerkonto/das Smartphone/der Nutzer/die Einstellungen/die Software",
   "sahne|g_saat_kac|Emre, hast du kurz Zeit?/Es ist Zeit für einen Tee!/Ja, natürlich. Was gibt es?/Mein Handy ist leider leer./Moment, ich schaue mal nach./Weißt du, wie spät es ist?/die Zeit",
-  "kelime|a1col|bunt/die Farbe/golden/silbern/türkis"
+  "kelime|a1col|bunt/die Farbe/golden/silbern/türkis",
+  "kelime|a2sport|das Fitnessstudio/das Radfahren/das Rennen/das Skifahren/das Training"
  ]
 }
