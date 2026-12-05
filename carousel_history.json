@@ -188,6 +188,15 @@
     "die Freizeit",
     "der Fußball"
    ]
+  },
+  {
+   "date": "2026-12-05",
+   "unit": "housing",
+   "words": [
+    "die Heizung",
+    "der Vermieter",
+    "das Zimmer"
+   ]
   }
  ],
  "sentences": [
@@ -253,6 +262,9 @@
   "Ich liebe Katzen!",
   "Was machst du in deiner Freizeit?",
   "Tut mir leid, am Samstag habe ich Gitarrenunterricht.",
-  "Hast du noch andere Hobbys?"
+  "Hast du noch andere Hobbys?",
+  "Ja. Sie hat drei Zimmer, eine Küche und einen Balkon.",
+  "Neunhundert Euro, inklusive Heizung.",
+  "Muss ich eine Kaution zahlen?"
  ]
 }
