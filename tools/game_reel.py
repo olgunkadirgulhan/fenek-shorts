@@ -11,7 +11,8 @@ sys.path.insert(0, str(ROOT))
 import ig_en as g  # noqa: E402
 
 WHITE = (255, 255, 255)
-OUTRO = 4.6
+OUTRO = 6.4
+TAGS = ['#almanca', '#almanya', '#deutschlernen', '#deutsch', '#almancaöğreniyorum']   # 12-07: büyük + konuya uygun, en fazla 5
 
 
 def main(rec_dir, rid):
@@ -34,8 +35,10 @@ def main(rec_dir, rid):
             last_fx = t
             tr.sfx(t, 'thud' if v == 'bad' else 'ding', 0.4 if v == 'bad' else 0.3)
     tr.sfx(game, 'whoosh', 0.35)
-    tr.say(game + 0.35, 'Sıra sende! Sen de ücretsiz oyna. Adres ekranda.', g.TR_VOICE, '+5%')
+    n = tr.say(game + 0.35, 'Sıra sende! Sitede oyna, uygulamayı ücretsiz indir.', g.TR_VOICE, '+10%')
+    assert n < OUTRO - 0.6, f'kapanış sesi sığmıyor: {n:.1f} sn'
     tr.write(total, seed=sum(map(ord, rid)))
+    stores = Image.open(ROOT / 'channel' / 'stores.png').convert('RGBA')
     lg, fr, cache = g.logo(), r['frames'], {'i': 0, 'n': -1, 'im': None}
 
     def frame(t):
@@ -50,18 +53,22 @@ def main(rec_dir, rid):
         lt = t - game
         img = Image.new('RGB', (g.W, g.H), NAVY)
         d = ImageDraw.Draw(img)
-        sz = max(2, int(300 * g.ease(lt / 0.45)))
+        sz = max(2, int(240 * g.ease(lt / 0.45)))
         e = lg.resize((sz, sz), Image.LANCZOS)
-        img.paste(e, ((g.W - sz) // 2, 560 - sz // 2), e)
-        g.center_text(d, 760, 'Sıra sende!', g.font(g.FONT_B, 104), WHITE)
-        sub = 'Harf Çemberi ve Çapraz Bulmaca'
-        g.center_text(d, 910, sub, g.fit(sub, g.FONT_S, g.W - 160, 52), WHITE)
+        img.paste(e, ((g.W - sz) // 2, 430 - sz // 2), e)
+        g.center_text(d, 575, 'Sıra sende!', g.font(g.FONT_B, 100), WHITE)
+        g.center_text(d, 735, 'Oyunu tarayıcıda oyna', g.font(g.FONT_S, 48), WHITE)
         p = 1 + 0.025 * abs(((lt * 1.6) % 2) - 1)   # düğme hafif nefes alır
-        hw, hh = int(400 * p), int(85 * p)
-        d.rounded_rectangle((g.W // 2 - hw, 1110 - hh, g.W // 2 + hw, 1110 + hh), hh, fill=g.ORANGE)
-        g.center_text(d, 1056, 'getfenek.com', g.font(g.FONT_B, 76), WHITE)
-        g.center_text(d, 1240, 'Her gün 1 tur ücretsiz', g.font(g.FONT_B, 54), GOLD)
-        g.center_text(d, 1325, 'Tarayıcıda oyna · 10 dil', g.font(g.FONT_S, 42), (225, 225, 235))
+        hw, hh = int(400 * p), int(80 * p)
+        d.rounded_rectangle((g.W // 2 - hw, 905 - hh, g.W // 2 + hw, 905 + hh), hh, fill=g.ORANGE)
+        g.center_text(d, 852, 'getfenek.com', g.font(g.FONT_B, 74), WHITE)
+        g.center_text(d, 1005, 'Her gün 1 tur ücretsiz', g.font(g.FONT_S, 42), GOLD)
+        if lt > 0.9:                                # mağazalar: alttan yaylanarak gelir
+            y = int(80 * (1 - g.ease((lt - 0.9) / 0.4)))
+            txt = 'Fenek uygulamasını ücretsiz indir'
+            g.center_text(d, 1135 + y, txt, g.fit(txt, g.FONT_B, g.W - 130, 54), WHITE)
+            img.paste(stores, ((g.W - stores.width) // 2, 1220 + y), stores)
+            g.center_text(d, 1395 + y, 'Link profilde', g.font(g.FONT_B, 48), GOLD)
         return img
 
     mp4 = g.encode(frame, total, rec_dir)
@@ -72,10 +79,11 @@ def main(rec_dir, rid):
     clues = '\n'.join(f"{i}. {w['tr']} = ?" for i, w in enumerate(r['asked'], 1))
     head = f"{r['hook']} {'🎡' if wheel else '🧩'}🇩🇪"
     ig = (f"{head}\n\n{clues}\n\nKaç tane bildin? Yorumlara yaz 👇\n📩 Almanca öğrenen arkadaşına gönder, bakalım seni geçebilecek mi?\n\n"
-          f"Sen de oyna: getfenek.com → Pratik → {name} 🦊 Her gün 1 tur ücretsiz.\n\n" + ' '.join(g.TR_TAGS))
+          f"Sen de oyna: getfenek.com → Pratik → {name} 🦊 Her gün 1 tur ücretsiz.\n"
+          f"📲 Fenek uygulamasını ücretsiz indir: App Store ve Google Play, link profilde.\n\n" + ' '.join(TAGS))
     (out / 'post.json').write_text(json.dumps({
-        'channel': 'Fenek TR', 'title': r['hook'], 'instagram': ig, 'tiktok': f'{head}\n\n' + ' '.join(g.TR_TAGS[:4] + ['#fyp']),
-        'tags': g.TR_TAGS, 'comment': 'Kaç tane bildin? 5/5 yapan var mı? 👇 Sen de oyna: getfenek.com 🦊',
+        'channel': 'Fenek TR', 'title': r['hook'], 'instagram': ig, 'tiktok': f'{head}\n\n' + ' '.join(TAGS[:4] + ['#fyp']),
+        'tags': TAGS, 'comment': 'Kaç tane bildin? 5/5 yapan var mı? 👇 Oyun: getfenek.com 🦊 Uygulama (iPhone + Android): link profilde 📲',
         'lang': 'de', 'format': 'bulmaca', 'topic': rid}, ensure_ascii=False, indent=1), encoding='utf-8')
     print(rid, f'{total:.1f} sn', (out / 'video.mp4').stat().st_size // 1024, 'KB')
 
