@@ -1,0 +1,38 @@
+name: ig-games
+# Bot oyunu Reel (Harf Çemberi / Çapraz Bulmaca), günde 1 → social-hub 'fenek' ertesi gün 09 UTC yuvası. YouTube'a yüklemez.
+# GitHub zamanlaması saatlerce gecikebiliyor; bu yüzden akşamdan hazırlanır.
+on:
+  schedule:
+    - cron: "17 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 ig_games.py
+      - name: Commit history
+        run: |
+          git config user.name "fenek-bot"
+          git config user.email "bot@users.noreply.github.com"
+          [ -f ig_history_games.json ] || exit 0
+          git add ig_history_games.json
+          git diff --cached --quiet && exit 0
+          git commit -m "ig-games: $(date -u +%F)"
+          git pull --rebase
+          git push
+      - uses: actions/upload-artifact@v5
+        with:
+          name: social-${{ github.run_id }}
+          path: social/
+          retention-days: 3
+          if-no-files-found: ignore
