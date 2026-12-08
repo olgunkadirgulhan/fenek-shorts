@@ -869,12 +869,18 @@
    "format": "kelime",
    "topic": "a2house",
    "title": "Ev işleri Almancada nasıl söylenir? 🧹 | A2"
+  },
+  {
+   "id": "20261208-1718-kelime",
+   "format": "kelime",
+   "topic": "a1clothes",
+   "title": "Giysiler Almancada nasıl söylenir? 👕 | A1"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 145,
+ "count": 146,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -1020,6 +1026,7 @@
   "kelime|a1col|bunt/die Farbe/golden/silbern/türkis",
   "kelime|a2sport|das Fitnessstudio/das Radfahren/das Rennen/das Skifahren/das Training",
   "sahne|g_taksiyle|Aber der Fahrer fährt ganz schön schnell!/Emre, hast du ein Auto gemietet?/Genau, und wir sparen die Parkplatzsuche./Keine Sorge, er bremst gleich bei Simit./Nein, wir nehmen heute ein Taxi./Super, das geht viel schneller./das Taxi",
-  "kelime|a2house|das Bügeleisen/der Mieter/der Mülleimer/die Garage/putzen"
+  "kelime|a2house|das Bügeleisen/der Mieter/der Mülleimer/die Garage/putzen",
+  "kelime|a1clothes|der Pullover/die Hose/die Socken/die Stiefel/die Tasche"
  ]
 }
