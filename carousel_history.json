@@ -197,6 +197,15 @@
     "der Vermieter",
     "das Zimmer"
    ]
+  },
+  {
+   "date": "2026-12-09",
+   "unit": "town",
+   "words": [
+    "der Bahnhof",
+    "die Bank",
+    "das Hotel"
+   ]
   }
  ],
  "sentences": [
@@ -265,6 +274,9 @@
   "Hast du noch andere Hobbys?",
   "Ja. Sie hat drei Zimmer, eine Küche und einen Balkon.",
   "Neunhundert Euro, inklusive Heizung.",
-  "Muss ich eine Kaution zahlen?"
+  "Muss ich eine Kaution zahlen?",
+  "Links. Er ist gegenüber der Bank.",
+  "Ja, neben dem Hotel.",
+  "Leider nicht, aber auf Ihrem Handy gibt es einen!"
  ]
 }
