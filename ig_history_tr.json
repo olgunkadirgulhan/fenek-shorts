@@ -4,7 +4,7 @@
   "cafe",
   "city"
  ],
- "last": "2026-12-08T23:39:39.221652+00:00",
+ "last": "2026-12-09T18:02:59.281425+00:00",
  "used_cumle": [
   "greet",
   "cafe",
@@ -13,5 +13,8 @@
  ],
  "used_pinned": [
   "wordlist-1"
+ ],
+ "used_skit": [
+  "fliege"
  ]
 }
