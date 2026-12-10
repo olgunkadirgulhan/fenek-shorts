@@ -16,6 +16,7 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.request
@@ -89,11 +90,33 @@ def emoji_png(e, size):
     return Image.new('RGBA', (size, size), (0, 0, 0, 0))
 
 
+FONT_AR = str(HERE / 'fonts' / 'NotoSansArabic-Bold.ttf')   # 12-10: Arapça arayüz (Noto, OFL; sunum biçimleri tam — Pillow'da raqm yok)
+_AR = re.compile(r'[\u0600-\u06FF]')
+
+
 def font(path, size):
+    if path == FONT_AR:
+        f = ImageFont.truetype(path, size)
+        try:
+            f.set_variation_by_name('Bold')
+        except Exception:  # noqa: BLE001
+            pass
+        return f
     return ImageFont.truetype(path, size)
 
 
+def ar_shape(text):
+    """Arapça harfleri birleştirip sağdan sola sıraya koyar (Pillow'da raqm yok)."""
+    if not _AR.search(text or ''):
+        return text
+    import arabic_reshaper
+    from bidi.algorithm import get_display
+    return get_display(arabic_reshaper.reshape(text))
+
+
 def fit(text, path, maxw, start):
+    if _AR.search(text or ''):
+        path, text = FONT_AR, ar_shape(text)
     s = start
     while s > 40:
         f = font(path, s)
@@ -119,6 +142,11 @@ def ease(x):
 
 
 def center_text(d, y, text, f, fill):
+    if _AR.search(text or ''):
+        text = ar_shape(text)
+        if getattr(f, 'path', '') != FONT_AR:
+            f = font(FONT_AR, int(f.size))
+        y -= int(f.size * 0.22)   # Noto Arabic'in üst boşluğu Poppins'ten büyük: hapın içinde ortalansın
     d.text(((W - f.getlength(text)) / 2, y), text, font=f, fill=fill)
 
 
@@ -173,6 +201,12 @@ U = {'en': dict(practice='Practice your English', i='I say', you='You say', q4='
      'tr': dict(practice='Almanca pratik', i='Ben söylerim', you='Sen söyle', q4='4’ünü de bilebilir misin?', turn='Sıra sende!',
                 YOU='SEN', send='Almanca öğrenen arkadaşına gönder!', words='{n}+ kelime · ücretsiz', app='Fenek · link profilde',
                 wlr='İzle · Dinle · Tekrarla', say='Sen söyle!', got='Hepsini bildin mi?', new='Hangisi yeniydi?')}
+U['ar'] = dict(practice='تدرّب على الإنجليزية', i='أنا أقول', you='أنت تقول', q4='هل تعرف الإجابات الأربع؟', turn='دورك!',
+               YOU='أنت', send='أرسلها لصديق يتعلم الإنجليزية!', words='أكثر من {n} كلمة مجانًا', app='تطبيق فينك - الرابط في البايو',
+               wlr='شاهد، استمع، كرّر', say='قلها!', got='هل عرفتها كلها؟', new='أي كلمة كانت جديدة عليك؟')
+AR_VOICE = 'ar-EG-SalmaNeural'
+AR_TAGS = ['#تعلم_الانجليزية', '#انجليزي', '#اللغة_الانجليزية', '#تعلم_اللغات', '#كلمات_انجليزية']
+HIST_AR = HERE / 'ig_history_ar.json'
 TR_VOICE = 'tr-TR-EmelNeural'
 TR_TAGS = ['#almanca', '#almancaöğreniyorum', '#almanya', '#deutschlernen', '#dilöğren']
 HIST_TR = HERE / 'ig_history_tr.json'
@@ -354,9 +388,13 @@ def make_cards(t, lang, fmt, items, out):
     unit = (('Almanca kelime' if fmt == 'kelime' else 'Almanca cümle') if trui else
             L['n'] if fmt == 'kelime' else f"{L['name']} sentences")
     tr = Track(out)
-    intro_text = (f"{n} {unit}: {title}" if trui else
+    arui = UI == 'ar'
+    if arui:
+        unit = 'كلمات إنجليزية'
+        title = t['title'].get('ar') or title
+    intro_text = (f"{n} {unit}: {title}" if trui or arui else
                   f"{NUM.get(n, n)} {unit}: {title}" if lang == 'en' else f"{t['title'].get('de') or title}!")
-    INTRO = max(2.2, 0.35 + tr.say(0.35, intro_text, TR_VOICE if trui else L['voice']) + 0.35)
+    INTRO = max(2.2, 0.35 + tr.say(0.35, intro_text, AR_VOICE if arui else TR_VOICE if trui else L['voice']) + 0.35)
     segs, cur = [], INTRO
     for i, it in enumerate(items):
         a = tr.say(cur + 0.35, it['text'], L['voice'], '-5%')
@@ -366,7 +404,8 @@ def make_cards(t, lang, fmt, items, out):
         segs.append((cur, dur, it))
         cur += dur
     OUTRO_T = cur
-    o = (tr.say(cur + 0.4, 'Bunu Almanca öğrenen arkadaşına gönder! Fenek ile ücretsiz öğren.', TR_VOICE) if trui else
+    o = (tr.say(cur + 0.4, 'أرسلها لصديق يتعلم الإنجليزية! تعلّم مجانًا مع فينك.', AR_VOICE) if arui else
+         tr.say(cur + 0.4, 'Bunu Almanca öğrenen arkadaşına gönder! Fenek ile ücretsiz öğren.', TR_VOICE) if trui else
          tr.say(cur + 0.4, f"Send this to your study buddy! Learn {L['name']} free with Fenek.", LANG['en']['voice']))
     total = cur + max(3.2, 0.4 + o + 1.0)
     tr.sfx(cur + 0.05, 'ding', 0.4)
@@ -763,6 +802,37 @@ def main_tr(a):
     print(f'[ig_tr] {fmt}: {title} ({total:.1f} sn) → {out / "video.mp4"}')
 
 
+def main_ar(a):
+    """12-10: @fenek.arabic — Arapça konuşanlara İngilizce. v1: kelime kartları (İngilizce kelime + Arapça anlamı,
+    Arapça giriş/kapanış sesi, sağdan sola arayüz). Konu sırası course.json packs (A1→), ig_history_ar.json."""
+    global UI
+    UI = 'ar'
+    hist = json.loads(HIST_AR.read_text(encoding='utf-8')) if HIST_AR.exists() else {'used': []}
+    ts = [u for u in topics() if (u['title'].get('ar'))]
+    t = next(u for u in ts if u['id'] == a.topic) if a.topic else \
+        next((u for u in ts if u['id'] not in hist['used']), None) or ts[len(hist['used']) % len(ts)]
+    items = [{'emoji': w['emoji'], 'text': w['en'], 'tr': w['ar']} for w in t['words']
+             if w.get('en') and w.get('ar') and w.get('emoji') and len(w['en']) <= 22][:N_WORDS]
+    work = HERE / 'output' / f"ig-ar-kelime-{t['id']}"
+    mp4, total = make_cards(t, 'en', 'kelime', items, work)
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    (out / 'video.mp4').write_bytes(mp4.read_bytes())
+    ta = t['title']['ar']
+    head = f"{len(items)} كلمات إنجليزية: {ta}"
+    lines = '\n'.join(f"{i['emoji']} {i['text']} — {i['tr']}" for i in items)
+    ig = (f"{head} 🇬🇧\n\n{lines}\n\nاستمع وكرّر كل كلمة بصوت عالٍ 🗣️ احفظ المنشور 📌\n"
+          f"📩 أرسله لصديق يتعلم الإنجليزية!\nتعلّم الإنجليزية مجانًا مع Fenek 🦊 الرابط في البايو\n"
+          f"💬 اكتب «ابدأ» في التعليقات وسأرسل لك الرابط\n\n" + ' '.join(AR_TAGS))
+    (out / 'post.json').write_text(json.dumps({
+        'channel': 'Fenek Arabic', 'title': head, 'instagram': ig, 'tiktok': '', 'tags': AR_TAGS,
+        'comment': 'أي كلمة كانت جديدة عليك؟ اكتبها في التعليقات 👇 تابعنا لكلمات جديدة كل يوم 🦊',
+        'lang': 'en', 'format': 'kelime', 'topic': t['id']}, ensure_ascii=False, indent=1), encoding='utf-8')
+    if not a.no_history:
+        hist['used'].append(t['id']); hist['last'] = datetime.now(timezone.utc).isoformat()
+        HIST_AR.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f'[ig_ar] kelime: {t["id"]} ({total:.1f} sn) → {out / "video.mp4"}')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--lang', choices=list(LANG))
@@ -770,10 +840,12 @@ def main():
     ap.add_argument('--topic')
     ap.add_argument('--out', default=str(HERE / 'social'))
     ap.add_argument('--no-history', action='store_true')
-    ap.add_argument('--ui', choices=['en', 'tr'], default='en')
+    ap.add_argument('--ui', choices=['en', 'tr', 'ar'], default='en')
     a = ap.parse_args()
     if a.ui == 'tr':
         return main_tr(a)
+    if a.ui == 'ar':
+        return main_ar(a)
     hist = json.loads(HIST.read_text(encoding='utf-8')) if HIST.exists() else {'used': [], 'count': 0}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
