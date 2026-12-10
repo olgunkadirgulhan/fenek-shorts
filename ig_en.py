@@ -723,10 +723,12 @@ def main_tr(a):
     fmt = a.format
     if not fmt:
         now = datetime.now(timezone.utc)   # 12-05: sabah (09 UTC) da Türkçe; sabah sırası 2 gün kaydırılır → aynı gün farklı format
-        k = (now.timetuple().tm_yday + (2 if now.hour < 10 else 0)) % 4
-        if k == 0:
+        # 12-10 (IG verisi: '6 Almanca cümle' ve diyalog/yazılı videoları en çok kaydedilen/erişilen): 7 günlük sıra,
+        # 14 yuvada cümle 6, eski usul (diyalog sahnesi + yazılı dönemi başlıkları, videos.yml) 4, oyun 2, skeç 2.
+        SEQ = ('cumle', 'eski', 'oyun', 'cumle', 'eski', 'skit', 'cumle')
+        fmt = SEQ[(now.timetuple().tm_yday + (2 if now.hour < 10 else 0)) % 7]   # +2: aynı gün iki yuva hiç aynı format olmaz
+        if fmt == 'eski':
             print('[ig_tr] bugün eski usul (fenek-shorts videosu) → üretim yok'); return
-        fmt = ('oyun', 'cumle', 'skit')[k - 1]
     if fmt not in ('oyun', 'cumle', 'skit'):
         raise SystemExit('--ui tr yalnız oyun/cumle/skit')
     hist = json.loads(HIST_TR.read_text(encoding='utf-8')) if HIST_TR.exists() else {}
