@@ -1,10 +1,10 @@
 name: ig-pt
 # @fenek Brasil Reel: İngilizce kelime + Portekizce anlam, Portekizce ses/arayüz. YouTube'a YÜKLEMEZ. social-<run> → social-hub 'brasil'.
 on:
-  # 12-10: Portekizce (Brezilya) hesap. ZAMANLAMA hesap bağlanınca açılacak.
-  # schedule:
-  #   - cron: "23 4 * * *"
-  #   - cron: "23 12 * * *"
+  # @fenek.ingles bağlandı (social-hub slug 'brasil', yuvalar 9+17 UTC; ilk 7 gün günde 1).
+  schedule:
+    - cron: "23 4 * * *"
+    - cron: "23 12 * * *"
   workflow_dispatch:
     inputs:
       topic: {description: Konu id (boş = sıradaki), type: string, default: ""}
