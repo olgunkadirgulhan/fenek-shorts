@@ -655,7 +655,7 @@ def captions(t, lang, fmt, items):
     L = LANG[lang]
     title = t['title']['en']
     if UI == 'tr':
-        send = '📩 Almanca öğrenen arkadaşına gönder, birlikte pratik yapın!\nFenek ile ücretsiz Almanca öğren 🦊 link profilde\n📄 Ücretsiz kelime listesi: A1\'den B2\'ye Almanca (ve 9 dil daha), PDF olarak indir → getfenek.com · link profilde\n\n'
+        send = '📩 Almanca öğrenen arkadaşına gönder, birlikte pratik yapın!\nFenek ile ücretsiz Almanca öğren 🦊 link profilde\n📄 Ücretsiz kelime listesi: A1\'den B2\'ye Almanca (ve 9 dil daha), PDF olarak indir → getfenek.com · link profilde\n💬 Yorumlara BAŞLA yaz, uygulama linkini DM\'den göndereyim\n\n'
         if fmt == 'oyun':
             lines = '\n'.join(f"💬 {p['a']} ({p['a_tr']})\n🗣️ {p['b']} ({p['b_tr']})" for p in items[:4])
             head = f"Almanca pratik: {title}"
@@ -668,7 +668,7 @@ def captions(t, lang, fmt, items):
     if fmt == 'oyun':
         lines = '\n'.join(f"💬 {p['a']}\n🗣️ {p['b']}" for p in items[:4])
         ig = (f"Practice your English: {title} 🗣️\nCan you answer all 4? Say it out loud before the voice does 👀\n\n{lines}\n\n"
-              f"📩 Send this to your study buddy and practice together!\nLearn English for free with Fenek 🦊 link in bio\n\n" + ' '.join(GAME_TAGS))
+              f"📩 Send this to your study buddy and practice together!\nLearn English for free with Fenek 🦊 link in bio\n💬 Comment START and I'll DM you the link\n\n" + ' '.join(GAME_TAGS))
         tt = f"Practice your English: {title} 🗣️ I say… you say!\n\n" + ' '.join(GAME_TAGS[:4] + ['#fyp'])
         return ig, tt, GAME_TAGS, f"Practice your English: {title}"
     unit = L['n'] if fmt == 'kelime' else f"{L['name']} sentences"
@@ -676,7 +676,7 @@ def captions(t, lang, fmt, items):
     lines = '\n'.join(f"{i['emoji']} {i['text']}" for i in items)
     ig = (f"{head} {L['flag']}\n\n{lines}\n\nListen, then say each one out loud 🗣️ Save it for later 📌\n"
           f"📩 Send it to a friend who's learning too!\n"
-          f"Learn {L['name']} for free with Fenek 🦊 link in bio\n\n" + ' '.join(L['tags']))
+          f"Learn {L['name']} for free with Fenek 🦊 link in bio\n💬 Comment START and I'll DM you the link\n\n" + ' '.join(L['tags']))
     tt = f"{head} {L['flag']}\nSay them out loud 🗣️\n\n" + ' '.join(L['tags'][:4] + ['#fyp'])
     return ig, tt, L['tags'], head
 
@@ -784,7 +784,7 @@ def main():
         title = f"{len(words)} English words: {t['title']['en']}"
         lines = '\n'.join(f"{w['emoji']} {w['text']}" for w in words)
         ig = (f"{title} 🇬🇧\n\n{lines}\n\nSwipe, say each word out loud 🗣️ Save it for later 📌\n"
-              f"📩 Send it to your study buddy!\nLearn English for free with Fenek 🦊 link in bio\n\n" + ' '.join(LANG['en']['tags']))
+              f"📩 Send it to your study buddy!\nLearn English for free with Fenek 🦊 link in bio\n💬 Comment START and I'll DM you the link\n\n" + ' '.join(LANG['en']['tags']))
         (out / 'post.json').write_text(json.dumps({
             'channel': 'Fenek Global', 'title': title, 'instagram': ig, 'tiktok': '', 'tags': LANG['en']['tags'],
             'carousel': [RAW + str(f.relative_to(HERE)) for f in files],
