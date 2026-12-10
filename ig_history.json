@@ -2,12 +2,15 @@
  "used": [
   "greet"
  ],
- "count": 2,
- "last": "2026-12-04T05:22:19.901423+00:00",
+ "count": 3,
+ "last": "2026-12-10T10:17:16.633706+00:00",
  "used_oyun": [
   "greet"
  ],
  "used_carousel": [
+  "greet"
+ ],
+ "used_cumle": [
   "greet"
  ]
 }
