@@ -207,6 +207,21 @@ U['ar'] = dict(practice='تدرّب على الإنجليزية', i='أنا أق
 AR_VOICE = 'ar-EG-SalmaNeural'
 AR_TAGS = ['#تعلم_الانجليزية', '#انجليزي', '#اللغة_الانجليزية', '#تعلم_اللغات', '#كلمات_انجليزية']
 HIST_AR = HERE / 'ig_history_ar.json'
+U['pt'] = dict(practice='Pratique seu inglês', i='Eu digo', you='Você diz', q4='Você acerta as 4?', turn='Sua vez!',
+               YOU='VOCÊ', send='Mande para um amigo que estuda inglês!', words='{n}+ palavras · grátis', app='App Fenek · link na bio',
+               wlr='Assista · Ouça · Repita', say='Fale!', got='Acertou todas?', new='Qual palavra era nova pra você?')
+# 12-10: yerel hesaplar (İngilizce kelime + yerel anlam, yerel ses/arayüz/açıklama). Yeni dil = buraya bir satır + U[...]
+LOC = {
+    'ar': dict(unit='كلمات إنجليزية', voice=AR_VOICE, outro='أرسلها لصديق يتعلم الإنجليزية! تعلّم مجانًا مع فينك.', tags=AR_TAGS,
+               hist=HIST_AR, channel='Fenek Arabic',
+               body='استمع وكرّر كل كلمة بصوت عالٍ 🗣️ احفظ المنشور 📌\n📩 أرسله لصديق يتعلم الإنجليزية!\nتعلّم الإنجليزية مجانًا مع Fenek 🦊 الرابط في البايو\n💬 اكتب «ابدأ» في التعليقات وسأرسل لك الرابط',
+               comment='أي كلمة كانت جديدة عليك؟ اكتبها في التعليقات 👇 تابعنا لكلمات جديدة كل يوم 🦊'),
+    'pt': dict(unit='palavras em inglês', voice='pt-BR-FranciscaNeural', outro='Mande para um amigo que estuda inglês! Aprenda grátis com o Fenek.',
+               tags=['#aprenderingles', '#ingles', '#inglesonline', '#dicasdeingles', '#vocabularioingles'],
+               hist=HERE / 'ig_history_pt.json', channel='Fenek Brasil',
+               body='Ouça e repita cada palavra em voz alta 🗣️ Salve o post 📌\n📩 Mande para um amigo que estuda inglês!\nAprenda inglês grátis com o Fenek 🦊 link na bio\n💬 Comente COMEÇAR e eu te mando o link por DM',
+               comment='Qual palavra era nova pra você? Escreva aqui 👇 Siga para novas palavras todo dia 🦊'),
+}
 TR_VOICE = 'tr-TR-EmelNeural'
 TR_TAGS = ['#almanca', '#almancaöğreniyorum', '#almanya', '#deutschlernen', '#dilöğren']
 HIST_TR = HERE / 'ig_history_tr.json'
@@ -388,13 +403,13 @@ def make_cards(t, lang, fmt, items, out):
     unit = (('Almanca kelime' if fmt == 'kelime' else 'Almanca cümle') if trui else
             L['n'] if fmt == 'kelime' else f"{L['name']} sentences")
     tr = Track(out)
-    arui = UI == 'ar'
+    arui = UI in LOC    # yerel hesap (ar, pt, ...)
     if arui:
-        unit = 'كلمات إنجليزية'
-        title = t['title'].get('ar') or title
+        unit = LOC[UI]['unit']
+        title = t['title'].get(UI) or title
     intro_text = (f"{n} {unit}: {title}" if trui or arui else
                   f"{NUM.get(n, n)} {unit}: {title}" if lang == 'en' else f"{t['title'].get('de') or title}!")
-    INTRO = max(2.2, 0.35 + tr.say(0.35, intro_text, AR_VOICE if arui else TR_VOICE if trui else L['voice']) + 0.35)
+    INTRO = max(2.2, 0.35 + tr.say(0.35, intro_text, LOC[UI]['voice'] if arui else TR_VOICE if trui else L['voice']) + 0.35)
     segs, cur = [], INTRO
     for i, it in enumerate(items):
         a = tr.say(cur + 0.35, it['text'], L['voice'], '-5%')
@@ -404,7 +419,7 @@ def make_cards(t, lang, fmt, items, out):
         segs.append((cur, dur, it))
         cur += dur
     OUTRO_T = cur
-    o = (tr.say(cur + 0.4, 'أرسلها لصديق يتعلم الإنجليزية! تعلّم مجانًا مع فينك.', AR_VOICE) if arui else
+    o = (tr.say(cur + 0.4, LOC[UI]['outro'], LOC[UI]['voice']) if arui else
          tr.say(cur + 0.4, 'Bunu Almanca öğrenen arkadaşına gönder! Fenek ile ücretsiz öğren.', TR_VOICE) if trui else
          tr.say(cur + 0.4, f"Send this to your study buddy! Learn {L['name']} free with Fenek.", LANG['en']['voice']))
     total = cur + max(3.2, 0.4 + o + 1.0)
@@ -802,35 +817,32 @@ def main_tr(a):
     print(f'[ig_tr] {fmt}: {title} ({total:.1f} sn) → {out / "video.mp4"}')
 
 
-def main_ar(a):
-    """12-10: @fenek.arabic — Arapça konuşanlara İngilizce. v1: kelime kartları (İngilizce kelime + Arapça anlamı,
-    Arapça giriş/kapanış sesi, sağdan sola arayüz). Konu sırası course.json packs (A1→), ig_history_ar.json."""
+def main_loc(a):
+    """12-10: yerel hesaplar (@fenek.arabic, @fenek.ingles…): İngilizce kelime kartı + yerel anlam/ses/arayüz.
+    Konu sırası course.json (A1→), geçmiş LOC[ui]['hist']."""
     global UI
-    UI = 'ar'
-    hist = json.loads(HIST_AR.read_text(encoding='utf-8')) if HIST_AR.exists() else {'used': []}
-    ts = [u for u in topics() if (u['title'].get('ar'))]
+    UI = a.ui
+    C = LOC[UI]
+    hist = json.loads(C['hist'].read_text(encoding='utf-8')) if C['hist'].exists() else {'used': []}
+    ts = [u for u in topics() if u['title'].get(UI)]
     t = next(u for u in ts if u['id'] == a.topic) if a.topic else \
         next((u for u in ts if u['id'] not in hist['used']), None) or ts[len(hist['used']) % len(ts)]
-    items = [{'emoji': w['emoji'], 'text': w['en'], 'tr': w['ar']} for w in t['words']
-             if w.get('en') and w.get('ar') and w.get('emoji') and len(w['en']) <= 22][:N_WORDS]
-    work = HERE / 'output' / f"ig-ar-kelime-{t['id']}"
+    items = [{'emoji': w['emoji'], 'text': w['en'], 'tr': w[UI]} for w in t['words']
+             if w.get('en') and w.get(UI) and w.get('emoji') and len(w['en']) <= 22][:N_WORDS]
+    work = HERE / 'output' / f"ig-{UI}-kelime-{t['id']}"
     mp4, total = make_cards(t, 'en', 'kelime', items, work)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     (out / 'video.mp4').write_bytes(mp4.read_bytes())
-    ta = t['title']['ar']
-    head = f"{len(items)} كلمات إنجليزية: {ta}"
+    head = f"{len(items)} {C['unit']}: {t['title'][UI]}"
     lines = '\n'.join(f"{i['emoji']} {i['text']} — {i['tr']}" for i in items)
-    ig = (f"{head} 🇬🇧\n\n{lines}\n\nاستمع وكرّر كل كلمة بصوت عالٍ 🗣️ احفظ المنشور 📌\n"
-          f"📩 أرسله لصديق يتعلم الإنجليزية!\nتعلّم الإنجليزية مجانًا مع Fenek 🦊 الرابط في البايو\n"
-          f"💬 اكتب «ابدأ» في التعليقات وسأرسل لك الرابط\n\n" + ' '.join(AR_TAGS))
+    ig = f"{head} 🇬🇧\n\n{lines}\n\n{C['body']}\n\n" + ' '.join(C['tags'])
     (out / 'post.json').write_text(json.dumps({
-        'channel': 'Fenek Arabic', 'title': head, 'instagram': ig, 'tiktok': '', 'tags': AR_TAGS,
-        'comment': 'أي كلمة كانت جديدة عليك؟ اكتبها في التعليقات 👇 تابعنا لكلمات جديدة كل يوم 🦊',
+        'channel': C['channel'], 'title': head, 'instagram': ig, 'tiktok': '', 'tags': C['tags'], 'comment': C['comment'],
         'lang': 'en', 'format': 'kelime', 'topic': t['id']}, ensure_ascii=False, indent=1), encoding='utf-8')
     if not a.no_history:
         hist['used'].append(t['id']); hist['last'] = datetime.now(timezone.utc).isoformat()
-        HIST_AR.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(f'[ig_ar] kelime: {t["id"]} ({total:.1f} sn) → {out / "video.mp4"}')
+        C['hist'].write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
+    print(f'[ig_{UI}] kelime: {t["id"]} ({total:.1f} sn) → {out / "video.mp4"}')
 
 
 def main():
@@ -840,12 +852,12 @@ def main():
     ap.add_argument('--topic')
     ap.add_argument('--out', default=str(HERE / 'social'))
     ap.add_argument('--no-history', action='store_true')
-    ap.add_argument('--ui', choices=['en', 'tr', 'ar'], default='en')
+    ap.add_argument('--ui', choices=['en', 'tr', 'ar', 'pt'], default='en')
     a = ap.parse_args()
     if a.ui == 'tr':
         return main_tr(a)
-    if a.ui == 'ar':
-        return main_ar(a)
+    if a.ui in LOC:
+        return main_loc(a)
     hist = json.loads(HIST.read_text(encoding='utf-8')) if HIST.exists() else {'used': [], 'count': 0}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
