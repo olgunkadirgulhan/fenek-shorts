@@ -1,10 +1,10 @@
 name: ig-ar
 # @fenek.arabic Reel: İngilizce kelime + Arapça anlam, Arapça ses/arayüz. YouTube'a YÜKLEMEZ. social-<run> → social-hub 'arabic'.
 on:
-  # 12-10: @fenek.arabic (Arapça konuşanlara İngilizce kelime). ZAMANLAMA hesap bağlanınca açılacak.
-  # schedule:
-  #   - cron: "23 4 * * *"
-  #   - cron: "23 12 * * *"
+  # 12-10: @fenek.arabic bağlandı (social-hub slug 'arabic', yuvalar 9+17 UTC; ilk 7 gün günde 1).
+  schedule:
+    - cron: "23 4 * * *"
+    - cron: "23 12 * * *"
   workflow_dispatch:
     inputs:
       topic: {description: Konu id (boş = sıradaki), type: string, default: ""}
