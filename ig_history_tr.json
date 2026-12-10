@@ -4,12 +4,13 @@
   "cafe",
   "city"
  ],
- "last": "2026-12-09T18:02:59.281425+00:00",
+ "last": "2026-12-10T03:24:36.537758+00:00",
  "used_cumle": [
   "greet",
   "cafe",
   "city",
-  "doctor"
+  "doctor",
+  "shopping"
  ],
  "used_pinned": [
   "wordlist-1"
