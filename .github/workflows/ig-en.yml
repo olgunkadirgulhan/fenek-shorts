@@ -1,11 +1,12 @@
 name: ig-en
 # Instagram global hesabı (Fenek • Learn Languages) için çevirisiz Reel: kelime / I say-You say oyunu / cümle sırayla.
-# YouTube'a YÜKLEMEZ. social-<run> artifact'ı → social-hub 'fenek' slug'ı 06:00 UTC yuvasında paylaşır
+# YouTube'a YÜKLEMEZ. social-<run> artifact'ı → social-hub 'english' slug'ı (@fenek.english) paylaşır
 # (Türkçe fenek-shorts videosu 16:00 UTC'de üretilip 15 UTC yuvasında ~17 UTC paylaşılır). Salı+Cuma: Reel yerine kaydırmalı gönderi.
 on:
-  # 12-05: ZAMANLAMA KAPALI — @getfenek kitlesi Türk (İngilizce 0–4 beğeni). İngilizce ayrı hesap bağlanınca geri aç.
-  # schedule:
-  #   - cron: "23 4 * * *"
+  # 12-10: AÇIK — ayrı hesap @fenek.english bağlandı (social-hub slug 'english', yuvalar 9+17 UTC; ilk 7 gün günde 1).
+  schedule:
+    - cron: "23 4 * * *"
+    - cron: "23 12 * * *"
   workflow_dispatch:
     inputs:
       format:
