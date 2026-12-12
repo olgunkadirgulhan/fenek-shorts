@@ -1,9 +1,10 @@
 {
  "used": [
-  "greet"
+  "greet",
+  "family"
  ],
- "count": 4,
- "last": "2026-12-11T21:08:11.205911+00:00",
+ "count": 5,
+ "last": "2026-12-12T05:57:57.320488+00:00",
  "used_oyun": [
   "greet"
  ],
@@ -16,5 +17,6 @@
  ],
  "used_skit": [
   "fliege"
- ]
+ ],
+ "kelime_n": 1
 }
