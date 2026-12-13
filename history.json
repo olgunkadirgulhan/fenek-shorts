@@ -899,12 +899,18 @@
    "format": "sahne",
    "topic": "g_yol_sorma",
    "title": "Yol sorma: Almanca diyalog 🧭 | A1 #almanca"
+  },
+  {
+   "id": "20261213-1649-kelime",
+   "format": "kelime",
+   "topic": "a1home",
+   "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ Ev | A1"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 150,
+ "count": 151,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -1055,6 +1061,7 @@
   "sahne|shopping|Das ist nicht teuer. Ich nehme es./Es kostet dreißig Euro. Heute ist es im Angebot./Größe M. Was kostet dieses hier?/Hallo, kann ich Ihnen helfen?/Ja, ich suche ein Hemd./Mit Karte, bitte./Welche Größe brauchen Sie?/Zahlen Sie bar oder mit Karte?/das Hemd",
   "kelime|a1people|das Baby/das Paar/der Erwachsene/die Frau/die Person",
   "kelime|a1cal|der August/der Dienstag/der Februar/der Juli/der Mittwoch",
-  "sahne|g_yol_sorma|Gehen Sie geradeaus und dann nach links./Gerne! Bringen Sie mir ein Brötchen mit?/Hallo! Wo ist denn hier eine Bäckerei?/Ist es zu Fuß sehr weit?/Nein, nur zwei Minuten bis zur Ecke./Vielen Dank für Ihre Hilfe!/die Bäckerei"
+  "sahne|g_yol_sorma|Gehen Sie geradeaus und dann nach links./Gerne! Bringen Sie mir ein Brötchen mit?/Hallo! Wo ist denn hier eine Bäckerei?/Ist es zu Fuß sehr weit?/Nein, nur zwei Minuten bis zur Ecke./Vielen Dank für Ihre Hilfe!/die Bäckerei",
+  "kelime|a1home|das Wohnzimmer/der Schlüssel/der Tisch/die Dusche/die Treppe"
  ]
 }
