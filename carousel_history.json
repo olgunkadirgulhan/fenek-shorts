@@ -206,6 +206,15 @@
     "die Bank",
     "das Hotel"
    ]
+  },
+  {
+   "date": "2026-12-13",
+   "unit": "travel",
+   "words": [
+    "der Strand",
+    "das Hotel",
+    "die Reservierung"
+   ]
   }
  ],
  "sentences": [
@@ -277,6 +286,9 @@
   "Muss ich eine Kaution zahlen?",
   "Links. Er ist gegenüber der Bank.",
   "Ja, neben dem Hotel.",
-  "Leider nicht, aber auf Ihrem Handy gibt es einen!"
+  "Leider nicht, aber auf Ihrem Handy gibt es einen!",
+  "Ich bin nach Portugal geflogen und am Meer geblieben.",
+  "Das klingt toll! War das Hotel gut?",
+  "Du hast recht, ich mache heute eine Reservierung."
  ]
 }
