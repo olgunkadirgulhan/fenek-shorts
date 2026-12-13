@@ -3,8 +3,8 @@
   "greet",
   "family"
  ],
- "count": 7,
- "last": "2026-12-13T04:38:33.042810+00:00",
+ "count": 8,
+ "last": "2026-12-13T19:20:28.173882+00:00",
  "used_oyun": [
   "greet",
   "family"
@@ -18,7 +18,8 @@
   "cafe"
  ],
  "used_skit": [
-  "fliege"
+  "fliege",
+  "kuehlschrank"
  ],
  "kelime_n": 1
 }
