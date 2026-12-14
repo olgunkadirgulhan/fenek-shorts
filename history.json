@@ -905,12 +905,18 @@
    "format": "kelime",
    "topic": "a1home",
    "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ Ev | A1"
+  },
+  {
+   "id": "20261214-1650-kelime",
+   "format": "kelime",
+   "topic": "b1rel",
+   "title": "İlişkiler Almancada nasıl söylenir? 💞 | B1"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 151,
+ "count": 152,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -1062,6 +1068,7 @@
   "kelime|a1people|das Baby/das Paar/der Erwachsene/die Frau/die Person",
   "kelime|a1cal|der August/der Dienstag/der Februar/der Juli/der Mittwoch",
   "sahne|g_yol_sorma|Gehen Sie geradeaus und dann nach links./Gerne! Bringen Sie mir ein Brötchen mit?/Hallo! Wo ist denn hier eine Bäckerei?/Ist es zu Fuß sehr weit?/Nein, nur zwei Minuten bis zur Ecke./Vielen Dank für Ihre Hilfe!/die Bäckerei",
-  "kelime|a1home|das Wohnzimmer/der Schlüssel/der Tisch/die Dusche/die Treppe"
+  "kelime|a1home|das Wohnzimmer/der Schlüssel/der Tisch/die Dusche/die Treppe",
+  "kelime|b1rel|das Geheimnis/die Eifersucht/die Entschuldigung/die Treue/ledig"
  ]
 }
