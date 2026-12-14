@@ -5,7 +5,7 @@
   "city",
   "doctor"
  ],
- "last": "2026-12-13T04:44:33.661962+00:00",
+ "last": "2026-12-14T21:11:28.219433+00:00",
  "used_cumle": [
   "greet",
   "cafe",
@@ -19,6 +19,7 @@
   "wordlist-1"
  ],
  "used_skit": [
-  "fliege"
+  "fliege",
+  "kuehlschrank"
  ]
 }
