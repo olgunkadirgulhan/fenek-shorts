@@ -1,10 +1,11 @@
 {
  "used": [
   "greet",
-  "family"
+  "family",
+  "cafe"
  ],
- "count": 8,
- "last": "2026-12-13T19:20:28.173882+00:00",
+ "count": 9,
+ "last": "2026-12-14T03:51:39.561783+00:00",
  "used_oyun": [
   "greet",
   "family"
@@ -21,5 +22,5 @@
   "fliege",
   "kuehlschrank"
  ],
- "kelime_n": 1
+ "kelime_n": 2
 }
