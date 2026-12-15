@@ -4,8 +4,8 @@
   "family",
   "cafe"
  ],
- "count": 10,
- "last": "2026-12-14T21:16:58.889998+00:00",
+ "count": 11,
+ "last": "2026-12-15T10:09:52.982709+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -17,7 +17,8 @@
  ],
  "used_cumle": [
   "greet",
-  "cafe"
+  "cafe",
+  "restaurant"
  ],
  "used_skit": [
   "fliege",
