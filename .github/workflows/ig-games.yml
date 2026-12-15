@@ -3,7 +3,7 @@ name: ig-games
 # GitHub zamanlaması saatlerce gecikebiliyor; bu yüzden akşamdan hazırlanır.
 on:
   schedule:
-    - cron: "17 20 * * *"
+    - cron: "17 20 * * 2,5"   # 12-15: bulmaca zayıf (494 erişim) → haftada 2; diğer günler sabah yuvası cümle/diyalog
   workflow_dispatch:
 
 permissions:
