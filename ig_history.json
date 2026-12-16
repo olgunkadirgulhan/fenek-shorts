@@ -2,10 +2,11 @@
  "used": [
   "greet",
   "family",
-  "cafe"
+  "cafe",
+  "clothes"
  ],
- "count": 12,
- "last": "2026-12-16T00:36:54.791871+00:00",
+ "count": 13,
+ "last": "2026-12-16T06:00:48.184527+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -25,5 +26,5 @@
   "kuehlschrank",
   "ruhezeit"
  ],
- "kelime_n": 2
+ "kelime_n": 3
 }
