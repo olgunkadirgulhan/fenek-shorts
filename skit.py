@@ -61,8 +61,8 @@ def make_skit(sk, ui, out):
         rec.append(cur)
         cur += 0.15 + d + 0.55
     OUT = cur
-    o = (tr.say(cur + 0.4, 'Bunu Almanca öğrenen arkadaşına gönder!', E.TR_VOICE) if ui == 'tr' else
-         tr.say(cur + 0.4, 'Send this to your study buddy!', 'en-US-AvaNeural'))
+    o = (tr.say(cur + 0.4, 'Her gün yeni Almanca için takip et! Fenek uygulamasını da ücretsiz indir.', E.TR_VOICE) if ui == 'tr' else
+         tr.say(cur + 0.4, 'Follow for more, and download the free Fenek app!', 'en-US-AvaNeural'))
     total = cur + max(3.2, 0.4 + o + 1.0)
     tr.write(total, sum(map(ord, sk['id'])) % 1000)
 
@@ -182,7 +182,7 @@ def make_skit(sk, ui, out):
             E.center_text(d, 1000, t['say'], E.font(E.FONT_B, 56), E.ORANGE)
         return img
 
-    mp4 = E.encode(frame, total, out)
+    mp4 = E.encode(frame, total, out, OUT)
     frame(segs[0]['t0'] + 1.2).save(out / 'thumb.png')
     return mp4, total
 

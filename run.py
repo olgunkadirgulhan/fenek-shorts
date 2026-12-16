@@ -164,7 +164,15 @@ def social(mp4, title, vid, ep):
     import shutil
     soc = HERE / 'social'
     soc.mkdir(exist_ok=True)
-    shutil.copy(mp4, soc / 'video.mp4')
+    # 12-16: Instagram kopyasında marka şeridi + 'takip et, indir' kapanışı (YouTube videosu değişmez)
+    cta = next((b['t0'] for b in ep.get('beats', []) if ((b.get('st') or {}).get('overlay') or {}).get('type') == 'cta' and 't0' in b), None)
+    try:
+        import ig_en
+        ig_en.brand_clip(mp4, soc / 'video.mp4', (cta or ep['total']) - 0.05, 'Hangisi yeniydi?',
+                         'Her gün yeni Almanca için takip et! Fenek uygulamasını da ücretsiz indir.', (556, 361), 0.75)
+    except Exception as e:  # noqa: BLE001
+        log(f'marka şeridi atlandı: {e}')
+        shutil.copy(mp4, soc / 'video.mp4')
     tiktok, insta = social_captions(ep, title)
     (soc / 'post.json').write_text(json.dumps({'channel': 'Fenek TR', 'title': title, 'url': f'https://youtube.com/shorts/{vid}',
                                                'tiktok': tiktok, 'instagram': insta}, ensure_ascii=False, indent=1),

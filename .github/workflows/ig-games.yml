@@ -19,7 +19,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
-      - run: python3 ig_games.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: pip install numpy pillow edge-tts
+      - run: python ig_games.py
       - name: Commit history
         run: |
           git config user.name "fenek-bot"

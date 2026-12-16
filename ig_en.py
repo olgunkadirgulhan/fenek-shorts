@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from fenek import audio  # noqa: E402
+from fenek import audio, brand  # noqa: E402
 
 SR = audio.SR
 W, H, FPS = 1080, 1920, 30
@@ -204,6 +204,11 @@ U = {'en': dict(practice='Practice your English', i='I say', you='You say', q4='
 U['ar'] = dict(practice='تدرّب على الإنجليزية', i='أنا أقول', you='أنت تقول', q4='هل تعرف الإجابات الأربع؟', turn='دورك!',
                YOU='أنت', send='أرسلها لصديق يتعلم الإنجليزية!', words='أكثر من {n} كلمة مجانًا', app='تطبيق فينك - الرابط في البايو',
                wlr='شاهد، استمع، كرّر', say='قلها!', got='هل عرفتها كلها؟', new='أي كلمة كانت جديدة عليك؟')
+# 12-16: kapanış = takip et + uygulamayı indir (hesap adı, düğme, indir satırı, alt satır)
+FOLLOW = {'tr': ('@getfenek', 'Takip et', 'Uygulamayı ücretsiz indir', 'Link profilde'),
+          'en': ('@fenek.english', 'Follow', 'Get the free app', 'Link in bio'),
+          'ar': ('@fenek.arabic', 'تابعنا', 'حمّل التطبيق مجانًا', 'الرابط في البايو'),
+          'pt': ('@fenek.ingles', 'Siga', 'Baixe o app grátis', 'Link na bio')}
 AR_VOICE = 'ar-EG-SalmaNeural'
 AR_TAGS = ['#تعلم_الانجليزية', '#انجليزي', '#اللغة_الانجليزية', '#تعلم_اللغات', '#كلمات_انجليزية']
 HIST_AR = HERE / 'ig_history_ar.json'
@@ -212,11 +217,11 @@ U['pt'] = dict(practice='Pratique seu inglês', i='Eu digo', you='Você diz', q4
                wlr='Assista · Ouça · Repita', say='Fale!', got='Acertou todas?', new='Qual palavra era nova pra você?')
 # 12-10: yerel hesaplar (İngilizce kelime + yerel anlam, yerel ses/arayüz/açıklama). Yeni dil = buraya bir satır + U[...]
 LOC = {
-    'ar': dict(unit='كلمات إنجليزية', voice=AR_VOICE, outro='أرسلها لصديق يتعلم الإنجليزية! تعلّم مجانًا مع فينك.', tags=AR_TAGS,
+    'ar': dict(unit='كلمات إنجليزية', voice=AR_VOICE, outro='تابعنا لكلمات جديدة كل يوم، وحمّل تطبيق فينك مجانًا!', tags=AR_TAGS,
                hist=HIST_AR, channel='Fenek Arabic',
                body='استمع وكرّر كل كلمة بصوت عالٍ 🗣️ احفظ المنشور 📌\n📩 أرسله لصديق يتعلم الإنجليزية!\nتعلّم الإنجليزية مجانًا مع Fenek 🦊 الرابط في البايو\n💬 اكتب «ابدأ» في التعليقات وسأرسل لك الرابط',
                comment='أي كلمة كانت جديدة عليك؟ اكتبها في التعليقات 👇 تابعنا لكلمات جديدة كل يوم 🦊'),
-    'pt': dict(unit='palavras em inglês', voice='pt-BR-FranciscaNeural', outro='Mande para um amigo que estuda inglês! Aprenda grátis com o Fenek.',
+    'pt': dict(unit='palavras em inglês', voice='pt-BR-FranciscaNeural', outro='Siga para aprender inglês todo dia, e baixe grátis o app Fenek!',
                tags=['#aprenderingles', '#ingles', '#inglesonline', '#dicasdeingles', '#vocabularioingles'],
                hist=HERE / 'ig_history_pt.json', channel='Fenek Brasil',
                body='Ouça e repita cada palavra em voz alta 🗣️ Salve o post 📌\n📩 Mande para um amigo que estuda inglês!\nAprenda inglês grátis com o Fenek 🦊 link na bio\n💬 Comente COMEÇAR e eu te mando o link por DM',
@@ -342,15 +347,20 @@ def circle(path, size):
     return ring
 
 
-def encode(frame, total, out):
+def encode(frame, total, out, outro=None):
+    """outro: kapanışın başladığı saniye; ondan önceki her kareye marka şeridi basılır (kapanışta büyük rozetler var)."""
     mp4 = out / 'video.mp4'
+    st = brand.strip()
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
                           '-r', str(FPS), '-i', '-', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', str(out / 'track.f32'),
                           '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
                           '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', str(mp4)],
                          stdin=subprocess.PIPE)
     for k in range(int(total * FPS)):
-        p.stdin.write(frame(k / FPS).tobytes())
+        img = frame(k / FPS)
+        if outro is None or k / FPS < outro:
+            img.paste(st, ((W - st.width) // 2, brand.STRIP_Y), st)
+        p.stdin.write(img.tobytes())
     p.stdin.close()
     if p.wait():
         raise RuntimeError('ffmpeg başarısız')
@@ -381,16 +391,71 @@ class Track:
 
 def outro_frame(img, lt, lg, n_all, q):
     d = ImageDraw.Draw(img)
-    s = ease(lt / 0.45)
-    sz = max(2, int(300 * s))
+    user, follow, get, bio = FOLLOW[UI]
+    sz = max(2, int(260 * ease(lt / 0.45)))
     e = lg.resize((sz, sz), Image.LANCZOS)
-    img.paste(e, ((W - sz) // 2, 470 - (sz - 300) // 2), e)
-    center_text(d, 830, q, fit(q, FONT_B, W - 120, 72), INK)
-    u = U[UI]
-    center_text(d, 935, u['send'], fit(u['send'], FONT_B, W - 160, 56), ORANGE)
-    center_text(d, 1020, u['words'].format(n=n_all), font(FONT_S, 40), SOFT)
-    d.rounded_rectangle((140, 1100, W - 140, 1240), 70, fill=ORANGE)
-    center_text(d, 1128, u['app'], fit(u['app'], FONT_B, W - 360, 64), (255, 255, 255))
+    img.paste(e, ((W - sz) // 2, 330 - (sz - 260) // 2), e)
+    center_text(d, 625, q, fit(q, FONT_B, W - 200, 60), INK)
+    # takip düğmesi: hafif nabız
+    k = 1 + 0.03 * np.sin(lt * 6)
+    bw, bh = 340 * k, 66 * k
+    d.rounded_rectangle((W / 2 - bw, 810 - bh, W / 2 + bw, 810 + bh), bh, fill=ORANGE)
+    ff = fit(follow, FONT_B, 560, 72)
+    center_text(d, 810 - ff.size * 0.75, follow, ff, (255, 255, 255))
+    center_text(d, 890, user, font(FONT_B, 48), INK)
+    center_text(d, 1045, get, fit(get, FONT_B, W - 200, 58), INK)
+    if lt > 0.3:
+        dy = int((1 - ease((lt - 0.3) / 0.4)) * 60)
+        for st, x in (('apple', W // 2 - 415), ('play', W // 2 + 15)):
+            b = brand.badge(st)
+            img.paste(b, (x, 1150 + dy), b)
+    center_text(d, 1310, brand.SITE, font(FONT_B, 66), ORANGE)
+    center_text(d, 1405, bio, font(FONT_S, 42), SOFT)
+
+
+def brand_clip(src, dst, cut, q, say, pos, scale=1.0):
+    """Hazır videoya (bot oyunu, Emre-Lena sahnesi) marka şeridi + yeni kapanış: 0–cut arası + 'takip et, indir' kartı (Türkçe).
+    pos: şeridin sol üst köşesi. Hata olursa video olduğu gibi kullanılır (paylaşım asla durmaz)."""
+    import shutil
+    import tempfile
+    global UI
+    old, UI = UI, 'tr'
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            st = brand.strip()
+            if scale != 1:
+                st = st.resize((int(st.width * scale), int(st.height * scale)), Image.LANCZOS)
+            st.save(td / 'strip.png')
+            tr = Track(td)
+            total = max(3.6, 0.35 + tr.say(0.35, say, TR_VOICE) + 0.8)
+            tr.sfx(0.05, 'ding', 0.4)
+            tr.write(total, 7)
+            bg, lg = background(), logo()
+
+            def frame(tm):
+                img = bg.copy()
+                outro_frame(img, tm, lg, 0, q)
+                return img
+            card = encode(frame, total, td, 0)
+            af = f'aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo'
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(src), '-i', str(td / 'strip.png'), '-i', str(card),
+                            '-filter_complex',
+                            f'[0:v]trim=0:{cut:.3f},setpts=PTS-STARTPTS,fps={FPS},scale={W}:{H}[v0];'
+                            f'[v0][1:v]overlay={pos[0]}:{pos[1]},setsar=1,format=yuv420p[v];'
+                            f'[0:a]atrim=0:{cut:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={max(0, cut - 0.2):.3f}:d=0.2,{af}[a];'
+                            f'[2:v]setsar=1,format=yuv420p[cv];[2:a]loudnorm=I=-14:TP=-1.5:LRA=9,{af}[ca];'
+                            '[v][a][cv][ca]concat=n=2:v=1:a=1[ov][oa]',
+                            '-map', '[ov]', '-map', '[oa]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20',
+                            '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', str(td / 'son.mp4')], check=True)
+            shutil.copy(td / 'son.mp4', dst)
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f'::warning::marka şeridi eklenemedi, video olduğu gibi: {e}')
+        shutil.copy(src, dst)
+        return False
+    finally:
+        UI = old
 
 
 # ── format 1+3: kelime / cümle kartları ─────────────────────────────────
@@ -420,8 +485,8 @@ def make_cards(t, lang, fmt, items, out):
         cur += dur
     OUTRO_T = cur
     o = (tr.say(cur + 0.4, LOC[UI]['outro'], LOC[UI]['voice']) if arui else
-         tr.say(cur + 0.4, 'Bunu Almanca öğrenen arkadaşına gönder! Fenek ile ücretsiz öğren.', TR_VOICE) if trui else
-         tr.say(cur + 0.4, f"Send this to your study buddy! Learn {L['name']} free with Fenek.", LANG['en']['voice']))
+         tr.say(cur + 0.4, 'Her gün yeni Almanca için takip et! Fenek uygulamasını da ücretsiz indir.', TR_VOICE) if trui else
+         tr.say(cur + 0.4, f"Follow for new {L['name']} every day, and download the free Fenek app!", LANG['en']['voice']))
     total = cur + max(3.2, 0.4 + o + 1.0)
     tr.sfx(cur + 0.05, 'ding', 0.4)
     tr.write(total, hash(t['id'] + fmt) % 1000)
@@ -439,7 +504,7 @@ def make_cards(t, lang, fmt, items, out):
            else wrap(it['text'], FONT_B, W - 160, 96) for i, it in enumerate(items)}
     lg = logo()
     n_all = sum(len(u['words']) for u in topics()) // 100 * 100
-    ey, ty = (430, 1100) if fmt == 'kelime' else (380, 900)
+    ey, ty = (380, 1030) if fmt == 'kelime' else (350, 850)   # altı marka şeridine (1520) kalır
 
     def header(img, i):
         d = ImageDraw.Draw(img)
@@ -486,7 +551,7 @@ def make_cards(t, lang, fmt, items, out):
             outro_frame(img, tm - OUTRO_T, lg, n_all, u['new'])
         return img
 
-    mp4 = encode(frame, total, out)
+    mp4 = encode(frame, total, out, OUTRO_T)
     frame(segs[0][0] + 2.0).save(out / 'thumb.png')
     return mp4, total
 
@@ -521,8 +586,8 @@ def make_game(t, pairs, out):
         segs.append((cur, dur, tb - cur, tc - cur, p))
         cur += dur
     OUTRO_T = cur
-    o = (tr.say(cur + 0.4, 'Bunu Almanca öğrenen arkadaşına gönder, birlikte pratik yapın!', TR_VOICE) if trui else
-         tr.say(cur + 0.4, 'Send this to your study buddy, and practice together!', v_char))
+    o = (tr.say(cur + 0.4, 'Her gün yeni Almanca için takip et! Fenek uygulamasını da ücretsiz indir.', TR_VOICE) if trui else
+         tr.say(cur + 0.4, 'Follow for daily practice, and download the free Fenek app!', v_char))
     total = cur + max(3.2, 0.4 + o + 1.0)
     tr.write(total, hash(t['id'] + 'oyun') % 1000)
 
@@ -584,17 +649,17 @@ def make_game(t, pairs, out):
             i = next(k for k, s in enumerate(segs) if tm < s[0] + s[1])
             s0, du, ob, oc, p = segs[i]
             lt = tm - s0
-            anim(img, tm, 360)
+            anim(img, tm, 320)
             x0 = W - 70 - n * 40
             for k in range(n):
                 d.ellipse((x0 + k * 40, 1830, x0 + k * 40 + 24, 1854), fill=ORANGE if k <= i else (230, 210, 190))
             fa, la = wa[i]
-            ha = bubble(d, 800, la, fa, (255, 255, 255), INK, min(1, lt / 0.25))
+            ha = bubble(d, 740, la, fa, (255, 255, 255), INK, min(1, lt / 0.25))
             if p.get('a_tr'):                              # Türkçe anlamı
-                center_text(d, 800 + ha + 14, p['a_tr'], fit(p['a_tr'], FONT_S, W - 200, 40), SOFT)
+                center_text(d, 740 + ha + 14, p['a_tr'], fit(p['a_tr'], FONT_S, W - 200, 40), SOFT)
                 ha += 56
             if lt >= ob:
-                yb = 800 + ha + 60
+                yb = 740 + ha + 40
                 d.text((100, yb - 6), u['YOU'], font=f_lab, fill=SOFT)
                 fb, lb = wb[i]
                 hb = bubble(d, yb + 44, lb, fb, ORANGE if lt >= oc else INK, (255, 255, 255), min(1, (lt - ob) / 0.25))
@@ -614,7 +679,7 @@ def make_game(t, pairs, out):
             outro_frame(img, tm - OUTRO_T, lg, n_all, u['got'])
         return img
 
-    mp4 = encode(frame, total, out)
+    mp4 = encode(frame, total, out, OUTRO_T)
     frame(segs[0][0] + segs[0][2] + 1.0).save(out / 'thumb.png')
     return mp4, total
 
