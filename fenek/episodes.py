@@ -395,15 +395,37 @@ def exam_title(ep, item, rng):
     t = item['title']['tr'] if isinstance(item.get('title'), dict) else str(item.get('title', ''))
     term, n = season
     # 2026-11-21: both 5K-view videos used the exact search phrase "9. Sınıf Almanca 1. dönem 1. yazılıya hazırlık"
-    ep['title'] = rng.choices([f"9. Sınıf Almanca {term} {n} yazılıya hazırlık ✍️ {t} | A1",
-                               f"Almanca 9. sınıf {term} {n} yazılı: {t} {item.get('emoji', '')} #almanca",
-                               f"Almanca yazılıdan önce izle ✍️ {t} (9. sınıf, A1)"], weights=[6, 2, 2])[0]
+    # 2026-12-16 (canlandırma testi): yazılı döneminde kanal tek fikre döndü: numaralı "yazılıya hazırlık" serisi.
+    k = exam_number()
+    ep['title'] = rng.choices([f"9. Sınıf Almanca {term} {n} yazılıya hazırlık ✍️ {t} | Ders {k}",
+                               f"Almanca 9. sınıf {term} {n} yazılı: {t} {item.get('emoji', '')} Ders {k} #almanca"], weights=[7, 3])[0]
+    ep['caption'] = ['YAZILIYA HAZIRLIK', f"DERS {k}: {up(t)}"]
+    ep['tag'] = '9. SINIF · YAZILI'
+    ep['desc'] = (f"9. sınıf Almanca {term} {n} yazılıya hazırlık, ders {k}: {t}. " + ep.get('desc', '')
+                  + " Yazılı haftasına kadar her gün bir konu. Okulunun konu listesini öğretmeninden kontrol et.")
+    ep['beats'][0]['text'] = rng.choice(['Almanca yazılın mı var? Bu beş kelimeyi bil!', 'Yazılıdan önce beş kelime. Hazır mısın?',
+                                         'Dokuzuncu sınıf Almanca yazılısına hazırlık. Başla!'])
+    if (ep['beats'][-1].get('st', {}).get('overlay') or {}).get('type') == 'cta':
+        ep['beats'][-1]['text'] = rng.choice(['Yazılıya kadar her gün bir konu. Takip et!', 'Bunu kaydet, yazılıdan önce tekrar izle!',
+                                              'Hangi konu zor geliyor? Yorumlara yaz!'])
+
+
+def exam_number():
+    """Bu yazılı dönemindeki kaçıncı hazırlık videosu (2026-12-16'dan itibaren numaralı)."""
+    f = ROOT / 'published.csv'
+    if not f.exists(): return 1
+    from datetime import date, timedelta
+    import csv
+    since = max('2026-12-16', str(date.today() - timedelta(days=60)))
+    with f.open(newline='', encoding='utf-8') as fh:
+        return 1 + sum(' Ders ' in r['title'] and r['date_utc'][:10] >= since for r in csv.DictReader(fh))
 
 
 def make_episode(slot, hist, seed):
     rng = random.Random(seed)
     used = [h['topic'] for h in hist.get('recent', []) if h.get('topic')]
     fmt = SLOT_FORMATS[slot % len(SLOT_FORMATS)]
+    if SRC == 'tr' and in_exam_season(): fmt = 'kelime'   # 2026-12-16: yazılı döneminde sadece hazırlık serisi
     bank_dir = ROOT / 'bank'
     if fmt == 'sahne' and bank_dir.exists():
         done = set(hist.get('bank_used', []))
@@ -420,7 +442,7 @@ def make_episode(slot, hist, seed):
     else:
         packs = [p for p in COURSE['packs'] if len(p['words']) >= 8 and p['cefr'] in LEVELS]
         school = [p for p in packs if p['id'] in SCHOOL9 and p['cefr'] == 'A1']
-        if school and in_exam_season() and rng.random() < 0.7:   # 2026-11-02: yazılı döneminde okul konuları öne
+        if school and in_exam_season():   # 2026-11-02: yazılı döneminde okul konuları; 2026-12-16: hep
             packs = school
         pack = trend_pick(packs, lambda p: p['id'], used, rng, lw)
         ep = {'kelime': ep_kelime, 'quiz': ep_quiz, 'av': ep_av}[fmt](pack, rng)
