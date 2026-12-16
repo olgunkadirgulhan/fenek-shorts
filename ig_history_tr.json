@@ -4,9 +4,10 @@
   "cafe",
   "city",
   "doctor",
-  "shopping"
+  "shopping",
+  "restaurant"
  ],
- "last": "2026-12-16T00:32:57.215596+00:00",
+ "last": "2026-12-16T06:02:07.044023+00:00",
  "used_cumle": [
   "greet",
   "cafe",
