@@ -7,7 +7,7 @@
   "shopping",
   "restaurant"
  ],
- "last": "2026-12-16T06:02:07.044023+00:00",
+ "last": "2026-12-16T15:30:01.586226+00:00",
  "used_cumle": [
   "greet",
   "cafe",
@@ -15,7 +15,8 @@
   "doctor",
   "shopping",
   "restaurant",
-  "travel"
+  "travel",
+  "work"
  ],
  "used_pinned": [
   "wordlist-1"
