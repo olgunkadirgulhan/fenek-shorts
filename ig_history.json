@@ -5,8 +5,8 @@
   "cafe",
   "clothes"
  ],
- "count": 15,
- "last": "2026-12-16T21:12:42.171574+00:00",
+ "count": 16,
+ "last": "2026-12-17T11:08:36.536363+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -26,7 +26,8 @@
  "used_skit": [
   "fliege",
   "kuehlschrank",
-  "ruhezeit"
+  "ruhezeit",
+  "verspaetung"
  ],
  "kelime_n": 3
 }
