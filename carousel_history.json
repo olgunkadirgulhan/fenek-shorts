@@ -215,6 +215,15 @@
     "das Hotel",
     "die Reservierung"
    ]
+  },
+  {
+   "date": "2026-12-17",
+   "unit": "cafe",
+   "words": [
+    "die Milch",
+    "der Kaffee",
+    "das Brot"
+   ]
   }
  ],
  "sentences": [
@@ -289,6 +298,9 @@
   "Leider nicht, aber auf Ihrem Handy gibt es einen!",
   "Ich bin nach Portugal geflogen und am Meer geblieben.",
   "Das klingt toll! War das Hotel gut?",
-  "Du hast recht, ich mache heute eine Reservierung."
+  "Du hast recht, ich mache heute eine Reservierung.",
+  "Sonst noch etwas?",
+  "Ein Glas Wasser, bitte.",
+  "Bitte schön. Einen schönen Tag noch!"
  ]
 }
