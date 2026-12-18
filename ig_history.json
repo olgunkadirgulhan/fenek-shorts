@@ -6,13 +6,14 @@
   "clothes",
   "routine"
  ],
- "count": 17,
- "last": "2026-12-17T17:57:48.431128+00:00",
+ "count": 18,
+ "last": "2026-12-18T10:42:36.971327+00:00",
  "used_oyun": [
   "greet",
   "family",
   "cafe",
-  "city"
+  "city",
+  "shopping"
  ],
  "used_carousel": [
   "greet",
