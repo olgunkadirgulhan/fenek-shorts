@@ -6,8 +6,8 @@
   "clothes",
   "routine"
  ],
- "count": 18,
- "last": "2026-12-18T10:42:36.971327+00:00",
+ "count": 19,
+ "last": "2026-12-18T17:45:56.806584+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -23,7 +23,8 @@
   "greet",
   "cafe",
   "restaurant",
-  "travel"
+  "travel",
+  "shopping"
  ],
  "used_skit": [
   "fliege",
