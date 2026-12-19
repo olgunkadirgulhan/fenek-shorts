@@ -9,7 +9,7 @@
   "travel",
   "work"
  ],
- "last": "2026-12-18T17:47:33.688213+00:00",
+ "last": "2026-12-19T10:10:30.916474+00:00",
  "used_cumle": [
   "greet",
   "cafe",
@@ -19,7 +19,8 @@
   "restaurant",
   "travel",
   "work",
-  "routine"
+  "routine",
+  "family"
  ],
  "used_pinned": [
   "wordlist-1"
