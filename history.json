@@ -935,12 +935,18 @@
    "format": "kelime",
    "topic": "a1school",
    "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ Okul | Ders 2"
+  },
+  {
+   "id": "20261219-1649-kelime",
+   "format": "kelime",
+   "topic": "a1verbs",
+   "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ Temel fiiller | Ders 3"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 156,
+ "count": 157,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -1097,6 +1103,7 @@
   "sahne|g_dogum_gunu|Alles Gute zum Geburtstag, Emre!/Danke, Lena! Komm schnell rein./Hier ist eine Torte für dich./Ja, ohne Nüsse, wie du magst./Perfekt, ich teile sie mit niemandem./Schokolade? Oh, mein absoluter Favorit!/die Torte",
   "kelime|a1food|das Frühstück/das Sandwich/das Öl/der Fisch/die Speisekarte",
   "kelime|a1num|acht/eins/tausend/zwanzig/zwölf",
-  "kelime|a1school|das Telefon/die E-Mail/die Frage/die Lektion/die Seite"
+  "kelime|a1school|das Telefon/die E-Mail/die Frage/die Lektion/die Seite",
+  "kelime|a1verbs|reisen/schwimmen/spielen/trinken/wohnen"
  ]
 }
