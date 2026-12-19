@@ -6,8 +6,8 @@
   "clothes",
   "routine"
  ],
- "count": 19,
- "last": "2026-12-18T17:45:56.806584+00:00",
+ "count": 20,
+ "last": "2026-12-19T10:13:23.815692+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -30,7 +30,8 @@
   "fliege",
   "kuehlschrank",
   "ruhezeit",
-  "verspaetung"
+  "verspaetung",
+  "schwaeche"
  ],
  "kelime_n": 4
 }
