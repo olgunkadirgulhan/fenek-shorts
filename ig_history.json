@@ -7,8 +7,8 @@
   "routine",
   "town"
  ],
- "count": 22,
- "last": "2026-12-20T10:17:20.856899+00:00",
+ "count": 23,
+ "last": "2026-12-20T17:24:11.332614+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -26,7 +26,8 @@
   "cafe",
   "restaurant",
   "travel",
-  "shopping"
+  "shopping",
+  "doctor"
  ],
  "used_skit": [
   "fliege",
