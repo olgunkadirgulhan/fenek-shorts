@@ -7,14 +7,15 @@
   "routine",
   "town"
  ],
- "count": 21,
- "last": "2026-12-19T17:11:07.560092+00:00",
+ "count": 22,
+ "last": "2026-12-20T10:17:20.856899+00:00",
  "used_oyun": [
   "greet",
   "family",
   "cafe",
   "city",
-  "shopping"
+  "shopping",
+  "doctor"
  ],
  "used_carousel": [
   "greet",
