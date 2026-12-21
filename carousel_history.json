@@ -224,6 +224,15 @@
     "der Kaffee",
     "das Brot"
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "unit": "doctor",
+   "words": [
+    "der Kopf",
+    "das Medikament",
+    "der Bauch"
+   ]
   }
  ],
  "sentences": [
@@ -301,6 +310,9 @@
   "Du hast recht, ich mache heute eine Reservierung.",
   "Sonst noch etwas?",
   "Ein Glas Wasser, bitte.",
-  "Bitte schön. Einen schönen Tag noch!"
+  "Bitte schön. Einen schönen Tag noch!",
+  "Guten Tag, was fehlt Ihnen?",
+  "Haben Sie auch Bauchschmerzen?",
+  "Nein, nur der Kopf tut weh."
  ]
 }
