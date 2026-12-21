@@ -7,8 +7,8 @@
   "routine",
   "town"
  ],
- "count": 23,
- "last": "2026-12-20T17:24:11.332614+00:00",
+ "count": 24,
+ "last": "2026-12-21T12:05:32.991236+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -34,7 +34,8 @@
   "kuehlschrank",
   "ruhezeit",
   "verspaetung",
-  "schwaeche"
+  "schwaeche",
+  "broetchen"
  ],
  "kelime_n": 5
 }
