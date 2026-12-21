@@ -9,7 +9,7 @@
   "travel",
   "work"
  ],
- "last": "2026-12-19T10:10:30.916474+00:00",
+ "last": "2026-12-21T12:01:22.194745+00:00",
  "used_cumle": [
   "greet",
   "cafe",
@@ -27,6 +27,7 @@
  ],
  "used_skit": [
   "fliege",
-  "kuehlschrank"
+  "kuehlschrank",
+  "ruhezeit"
  ]
 }
