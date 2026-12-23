@@ -271,7 +271,9 @@ def main():
     try:
         total = build(ep, out)
         log(f'audio ok ({total}s)')
-        mp4 = render(ep, out)
+        from studio3d import show   # 3D characters (Fennec Studio engine); None → the old look
+        mp4 = show.render(ep, out, voice.synth, hist.get('count', 0)) or render(ep, out)
+        total = ep['total']
     except Exception as e:
         traceback.print_exc()
         notify.message(f"❌ Almanca kanalı: video üretilemedi ({ep['format']}).\n{str(e)[:300]}")

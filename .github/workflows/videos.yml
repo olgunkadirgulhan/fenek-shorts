@@ -30,7 +30,7 @@ permissions:
   actions: write  # yükleme sonrası comments.yml'yi tetiklemek için
 
 concurrency:
-  group: repo-writes
+  group: youtube-videos   # own group: a 3D video takes about an hour and would block the other jobs
   cancel-in-progress: false
 
 jobs:
@@ -55,12 +55,14 @@ jobs:
   make:
     needs: guard
     if: always() && ((github.event_name != 'schedule' && !inputs.auto) || needs.guard.outputs.go == '1')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    runs-on: ubuntu-24.04   # 3D: software GPU, about 1 minute of work per second of video
+    timeout-minutes: 200
     env:
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -82,8 +84,15 @@ jobs:
             ~/.cache/fenek
           key: models-chatterbox-mtl-v1-${{ hashFiles('fenek/voice.py', 'voices/**') }}
           restore-keys: models-chatterbox-mtl-v1-
+      - if: vars.ENGINE3D && vars.ENGINE3D != 'off'
+        run: npm i --no-save --no-audit --no-fund playwright@1.56   # 3D engine runs in the preinstalled Chrome
       - name: Run pipeline
         env:
+          ENGINE3D: ${{ vars.ENGINE3D }}
+          ENGINE3D_FROM: ${{ vars.ENGINE3D_FROM }}
+          FS_EMAIL: ${{ secrets.FS_EMAIL }}
+          FS_PW: ${{ secrets.FS_PW }}
+          KALITE: "1080,1,24"
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

@@ -6,3 +6,4 @@ secrets*.env
 *.raw.wav
 graphify-out/
 social/
+node_modules/
