@@ -9,7 +9,7 @@
   "travel",
   "work"
  ],
- "last": "2026-12-22T11:47:09.036711+00:00",
+ "last": "2026-12-23T11:38:44.556828+00:00",
  "used_cumle": [
   "greet",
   "cafe",
@@ -21,7 +21,8 @@
   "work",
   "routine",
   "family",
-  "weather"
+  "weather",
+  "hobby"
  ],
  "used_pinned": [
   "wordlist-1"
