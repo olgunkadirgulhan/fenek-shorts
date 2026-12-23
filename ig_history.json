@@ -6,10 +6,11 @@
   "clothes",
   "routine",
   "town",
-  "a1num"
+  "a1num",
+  "a1col"
  ],
- "count": 28,
- "last": "2026-12-23T11:42:46.407075+00:00",
+ "count": 29,
+ "last": "2026-12-23T19:06:18.101642+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -41,5 +42,5 @@
   "broetchen",
   "finger"
  ],
- "kelime_n": 6
+ "kelime_n": 7
 }
