@@ -56,7 +56,7 @@ jobs:
     needs: guard
     if: always() && ((github.event_name != 'schedule' && !inputs.auto) || needs.guard.outputs.go == '1')
     runs-on: ubuntu-24.04   # 3D: software GPU, about 1 minute of work per second of video
-    timeout-minutes: 200
+    timeout-minutes: 330
     env:
       PYTHONUTF8: "1"
     steps:
