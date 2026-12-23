@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: repo-writes
+  group: ig-games   # 12-23: ortak grupta bekleyen iş iptal oluyordu (GitHub tek bekleyen tutar)
   cancel-in-progress: false
 
 jobs:
@@ -33,8 +33,8 @@ jobs:
           git add ig_history_games.json
           git diff --cached --quiet && exit 0
           git commit -m "ig-games: $(date -u +%F)"
-          git pull --rebase
-          git push
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 4)); done
+          exit 1
       - uses: actions/upload-artifact@v5
         with:
           name: social-${{ github.run_id }}

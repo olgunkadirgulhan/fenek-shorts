@@ -28,7 +28,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: repo-writes
+  group: ig-en   # 12-23: ortak grupta bekleyen iş iptal oluyordu (GitHub tek bekleyen tutar)
   cancel-in-progress: false
 
 jobs:
@@ -61,8 +61,8 @@ jobs:
           git add -A ig_history.json $(ls -d ig_carousel 2>/dev/null)
           git diff --cached --quiet && exit 0
           git commit -m "ig-en: $(date -u +%F)"
-          git pull --rebase
-          git push
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 4)); done
+          exit 1
       - name: Kaydırmalı görsel linkleri (commit SHA)
         run: '[ -f social/post.json ] && sed -i "s/{SHA}/$(git rev-parse HEAD)/g" social/post.json || true'
       - uses: actions/upload-artifact@v5

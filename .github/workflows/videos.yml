@@ -129,8 +129,8 @@ jobs:
           for p in history.json published.csv queue; do [ -e "$p" ] && git add "$p" || true; done
           git diff --cached --quiet && exit 0
           git commit -m "video: $(date -u +%F-%H%M)"
-          git pull --rebase
-          git push
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 4)); done
+          exit 1
       - name: İlk yorum (hemen)
         if: always()
         env:

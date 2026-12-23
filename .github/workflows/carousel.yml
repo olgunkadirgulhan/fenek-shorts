@@ -48,5 +48,5 @@ jobs:
           [ -e carousel_history.json ] && git add carousel_history.json || true
           git diff --cached --quiet && exit 0
           git commit -m "carousel: $(date -u +%F)"
-          git pull --rebase
-          git push
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 4)); done
+          exit 1
