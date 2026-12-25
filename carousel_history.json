@@ -233,6 +233,15 @@
     "das Medikament",
     "der Bauch"
    ]
+  },
+  {
+   "date": "2026-12-25",
+   "unit": "restaurant",
+   "words": [
+    "die Speisekarte",
+    "das Trinkgeld",
+    "der Nachtisch"
+   ]
   }
  ],
  "sentences": [
@@ -313,6 +322,9 @@
   "Bitte schön. Einen schönen Tag noch!",
   "Guten Tag, was fehlt Ihnen?",
   "Haben Sie auch Bauchschmerzen?",
-  "Nein, nur der Kopf tut weh."
+  "Nein, nur der Kopf tut weh.",
+  "Entschuldigung, es gibt ein Problem. Mein Hauptgericht ist kalt.",
+  "Das tut mir sehr leid. Ich spreche sofort mit dem Koch.",
+  "Danke. Eigentlich beschwere ich mich nicht gern."
  ]
 }
