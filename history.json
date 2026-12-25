@@ -971,12 +971,18 @@
    "format": "kelime",
    "topic": "a1col",
    "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ Renkler | Ders 8"
+  },
+  {
+   "id": "20261225-1649-kelime",
+   "format": "kelime",
+   "topic": "a1people",
+   "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ İnsanlar ve aile | Ders 9"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 162,
+ "count": 163,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -1139,6 +1145,7 @@
   "kelime|a1num|acht/drei/fünfzig/vier/vierzehn",
   "kelime|a1time|bald/das Wochenende/die Minute/gestern/oft",
   "kelime|a1small|alle/mehr/was/wer/wie",
-  "kelime|a1col|beige/golden/grau/grün/türkis"
+  "kelime|a1col|beige/golden/grau/grün/türkis",
+  "kelime|a1people|das Baby/das Enkelkind/der Ehemann/der Erwachsene/der Jugendliche"
  ]
 }
