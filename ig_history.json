@@ -7,10 +7,11 @@
   "routine",
   "town",
   "a1num",
-  "a1col"
+  "a1col",
+  "a1cal"
  ],
- "count": 32,
- "last": "2026-12-25T11:42:07.839274+00:00",
+ "count": 33,
+ "last": "2026-12-25T18:48:52.048640+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -45,5 +46,5 @@
   "finger",
   "pronomen"
  ],
- "kelime_n": 7
+ "kelime_n": 8
 }
