@@ -9,8 +9,8 @@
   "a1num",
   "a1col"
  ],
- "count": 31,
- "last": "2026-12-24T18:54:27.392721+00:00",
+ "count": 32,
+ "last": "2026-12-25T11:42:07.839274+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -42,7 +42,8 @@
   "verspaetung",
   "schwaeche",
   "broetchen",
-  "finger"
+  "finger",
+  "pronomen"
  ],
  "kelime_n": 7
 }
