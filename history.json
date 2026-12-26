@@ -977,12 +977,18 @@
    "format": "kelime",
    "topic": "a1people",
    "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ İnsanlar ve aile | Ders 9"
+  },
+  {
+   "id": "20261226-1649-kelime",
+   "format": "kelime",
+   "topic": "a1cal",
+   "title": "Almanca 9. sınıf 1. dönem 2. yazılı: Günler ve aylar 📅 Ders 10 #almanca"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 163,
+ "count": 164,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -1146,6 +1152,7 @@
   "kelime|a1time|bald/das Wochenende/die Minute/gestern/oft",
   "kelime|a1small|alle/mehr/was/wer/wie",
   "kelime|a1col|beige/golden/grau/grün/türkis",
-  "kelime|a1people|das Baby/das Enkelkind/der Ehemann/der Erwachsene/der Jugendliche"
+  "kelime|a1people|das Baby/das Enkelkind/der Ehemann/der Erwachsene/der Jugendliche",
+  "kelime|a1cal|der Dienstag/der Juli/der Juni/der Samstag/heute"
  ]
 }
