@@ -10,8 +10,8 @@
   "a1col",
   "a1cal"
  ],
- "count": 33,
- "last": "2026-12-25T18:48:52.048640+00:00",
+ "count": 34,
+ "last": "2026-12-27T11:18:53.213018+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -20,7 +20,8 @@
   "shopping",
   "doctor",
   "travel",
-  "work"
+  "work",
+  "housing"
  ],
  "used_carousel": [
   "greet",
