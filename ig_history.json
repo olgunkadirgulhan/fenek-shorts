@@ -10,8 +10,8 @@
   "a1col",
   "a1cal"
  ],
- "count": 34,
- "last": "2026-12-27T11:18:53.213018+00:00",
+ "count": 35,
+ "last": "2026-12-27T18:08:17.582920+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -35,7 +35,8 @@
   "shopping",
   "doctor",
   "city",
-  "work"
+  "work",
+  "routine"
  ],
  "used_skit": [
   "fliege",
