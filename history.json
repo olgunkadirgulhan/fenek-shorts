@@ -989,12 +989,18 @@
    "format": "kelime",
    "topic": "a1home",
    "title": "Almanca 9. sınıf 1. dönem 2. yazılı: Ev 🏠 Ders 11 #almanca"
+  },
+  {
+   "id": "20261228-1649-kelime",
+   "format": "kelime",
+   "topic": "a1food",
+   "title": "9. Sınıf Almanca 1. dönem 2. yazılıya hazırlık ✍️ Yiyecekler | Ders 12"
   }
  ],
  "bank_used": [
   "001_kafe_will_moechte"
  ],
- "count": 165,
+ "count": 166,
  "sigs": [
   "hata|cafe|Guten Morgen! Was möchten Sie?/Ich möchte/Ich möchte einen Kaffee mit Milch, bitte./Ich möchte einen Kaffee./Ich will/Ich will ein Kaffee!/Mit Zucker?/Nein, danke. Und ein Stück Kuchen./der Kuchen",
   "kelime|a1col|beige/dunkel/golden/rot/schwarz",
@@ -1160,6 +1166,7 @@
   "kelime|a1col|beige/golden/grau/grün/türkis",
   "kelime|a1people|das Baby/das Enkelkind/der Ehemann/der Erwachsene/der Jugendliche",
   "kelime|a1cal|der Dienstag/der Juli/der Juni/der Samstag/heute",
-  "kelime|a1home|das Dach/der Kleiderschrank/der Tisch/die Lampe/die Tür"
+  "kelime|a1home|das Dach/der Kleiderschrank/der Tisch/die Lampe/die Tür",
+  "kelime|a1food|das Abendessen/der Hamburger/der Salat/die Butter/die Schokolade"
  ]
 }
