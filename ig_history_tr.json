@@ -11,7 +11,7 @@
   "family",
   "hobby"
  ],
- "last": "2026-12-28T13:25:02.829967+00:00",
+ "last": "2026-12-28T22:48:46.939830+00:00",
  "used_cumle": [
   "greet",
   "cafe",
@@ -24,6 +24,7 @@
   "fliege",
   "kuehlschrank",
   "ruhezeit",
-  "verspaetung"
+  "verspaetung",
+  "schwaeche"
  ]
 }
