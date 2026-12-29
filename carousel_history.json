@@ -242,6 +242,15 @@
     "das Trinkgeld",
     "der Nachtisch"
    ]
+  },
+  {
+   "date": "2026-12-29",
+   "unit": "weather",
+   "words": [
+    "die Temperatur",
+    "der Wetterbericht",
+    "der Regen"
+   ]
   }
  ],
  "sentences": [
@@ -325,6 +334,9 @@
   "Nein, nur der Kopf tut weh.",
   "Entschuldigung, es gibt ein Problem. Mein Hauptgericht ist kalt.",
   "Das tut mir sehr leid. Ich spreche sofort mit dem Koch.",
-  "Danke. Eigentlich beschwere ich mich nicht gern."
+  "Danke. Eigentlich beschwere ich mich nicht gern.",
+  "Hast du den Wetterbericht gesehen? Morgen gibt es Regen.",
+  "Die Temperatur liegt nur bei fünf Grad.",
+  "Ich vermisse den Frühling. Ich liebe sonnige Tage."
  ]
 }
