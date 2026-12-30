@@ -11,13 +11,14 @@
   "family",
   "hobby"
  ],
- "last": "2026-12-29T20:13:47.178970+00:00",
+ "last": "2026-12-30T12:00:36.697940+00:00",
  "used_cumle": [
   "greet",
   "cafe",
   "city",
   "doctor",
-  "shopping"
+  "shopping",
+  "restaurant"
  ],
  "used_pinned": [
   "wordlist-1"
