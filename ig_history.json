@@ -11,8 +11,8 @@
   "a1cal",
   "a1time"
  ],
- "count": 37,
- "last": "2026-12-28T22:38:41.108912+00:00",
+ "count": 38,
+ "last": "2026-12-30T12:02:45.150082+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -22,7 +22,8 @@
   "doctor",
   "travel",
   "work",
-  "housing"
+  "housing",
+  "clothes"
  ],
  "used_carousel": [
   "greet",
