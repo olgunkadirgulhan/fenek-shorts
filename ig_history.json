@@ -9,10 +9,11 @@
   "a1num",
   "a1col",
   "a1cal",
-  "a1time"
+  "a1time",
+  "a1people"
  ],
- "count": 40,
- "last": "2026-12-31T12:33:24.748315+00:00",
+ "count": 41,
+ "last": "2026-12-31T19:58:05.942788+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -53,5 +54,5 @@
   "rechnung",
   "homeoffice"
  ],
- "kelime_n": 9
+ "kelime_n": 10
 }
