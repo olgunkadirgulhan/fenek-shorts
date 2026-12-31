@@ -11,8 +11,8 @@
   "a1cal",
   "a1time"
  ],
- "count": 39,
- "last": "2026-12-30T19:42:09.166914+00:00",
+ "count": 40,
+ "last": "2026-12-31T12:33:24.748315+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -50,7 +50,8 @@
   "broetchen",
   "finger",
   "pronomen",
-  "rechnung"
+  "rechnung",
+  "homeoffice"
  ],
  "kelime_n": 9
 }
