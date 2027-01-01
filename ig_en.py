@@ -458,6 +458,11 @@ def brand_clip(src, dst, cut, q, say, pos, scale=1.0):
         UI = old
 
 
+# her setin en merak ettiren / en işe yarar cümlesi (açılış)
+HOOK_DE = dict(greet=3, cafe=4, city=5, doctor=2, shopping=5, restaurant=5, travel=1, work=4, routine=0, family=5, weather=3, hobby=5,
+               a1time=5, a1food=4, a1home=1, a1transport=3, a1school=2, a1jobs=2, a2money=2, a2health=3, a2sport=5, a2feel=5, a2dir=5, a2office=3)
+
+
 # ── format 1+3: kelime / cümle kartları ─────────────────────────────────
 def make_cards(t, lang, fmt, items, out):
     out.mkdir(parents=True, exist_ok=True)
@@ -474,7 +479,12 @@ def make_cards(t, lang, fmt, items, out):
         title = t['title'].get(UI) or title
     intro_text = (f"{n} {unit}: {title}" if trui or arui else
                   f"{NUM.get(n, n)} {unit}: {title}" if lang == 'en' else f"{t['title'].get('de') or title}!")
-    INTRO = max(2.2, 0.35 + tr.say(0.35, intro_text, LOC[UI]['voice'] if arui else TR_VOICE if trui else L['voice']) + 0.35)
+    ask = None
+    if trui and fmt == 'cumle' and items[0].get('tr'):   # 2027-01-01: ilk saniyede en güçlü cümle + soru (boş başlık kartı yerine)
+        k = HOOK_DE.get(t['id'], 0); k = k if k < n else 0
+        items = [items[k]] + items[:k] + items[k + 1:]; ask = items[0]['tr']
+        intro_text = ask   # soru ekranda yazıyor; seslendirmek açılışı 4 sn yapıyordu
+    INTRO = max(2.2, (0.1 if ask else 0.35) + tr.say(0.1 if ask else 0.35, intro_text, LOC[UI]['voice'] if arui else TR_VOICE if trui else L['voice']) + 0.35)
     segs, cur = [], INTRO
     for i, it in enumerate(items):
         a = tr.say(cur + 0.35, it['text'], L['voice'], '-5%')
@@ -506,6 +516,10 @@ def make_cards(t, lang, fmt, items, out):
     n_all = sum(len(u['words']) for u in topics()) // 100 * 100
     ey, ty = (380, 1030) if fmt == 'kelime' else (350, 850)   # altı marka şeridine (1520) kalır
 
+    f_ask = font(FONT_B, 72)
+    if ask:
+        ask_f, ask_l = wrap(ask, FONT_B, W - 140, 112)
+
     def header(img, i):
         d = ImageDraw.Draw(img)
         img.paste(flag_small, (70, 120), flag_small)
@@ -518,7 +532,15 @@ def make_cards(t, lang, fmt, items, out):
     def frame(tm):
         img = bg.copy()
         d = ImageDraw.Draw(img)
-        if tm < INTRO:
+        if tm < INTRO and ask:
+            header(img, None)
+            e = em[0]; img.paste(e, ((W - e.width) // 2, ey + int(10 * np.sin(tm * 3.2))), e)
+            h = draw_lines(d, 70, W - 70, ty - 20, ask_l, ask_f, INK)
+            y = ty + h + 40; w2 = f_ask.getlength('Almancası ne?') / 2 + 60
+            d.rounded_rectangle((W / 2 - w2, y, W / 2 + w2, y + 120), 60, fill=ORANGE)
+            center_text(d, y + 16, 'Almancası ne?', f_ask, (255, 255, 255))
+            center_text(d, 240, f"{n} {unit}: {title}", fit(f"{n} {unit}: {title}", FONT_B, W - 140, 56), ORANGE)
+        elif tm < INTRO:
             header(img, None)
             sz = max(2, int(380 * ease(tm / 0.45)))
             e = topic_em.resize((sz, sz), Image.LANCZOS)

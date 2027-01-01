@@ -6,7 +6,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import core
 
 CAST = dict(fenek=0, lena=6, emre=7); ART = dict(der='#2f7de1', die='#e0454b', das='#25a35a'); INK, DIM, SUN = '#1b1436', '#e6e2f2', '#ffd23d'
-PLACE = {'cafe': 'kafe'}; BRIGHT = ['berlin', 'berlins', 'parkp']   # 2027-01-01: 'oda' (dark sofa, giant record in front) looked bad on Instagram
+PLACE = {'cafe': 'kafe'}; WORDS = [('kafe', 'kafe|pizza|dondurma|restoran|yemeg|siparis'), ('mutfak', 'mutfak'), ('dukkan', 'market|magaza|firin|pazar|eczane|beden|kiyafet|hediye|shop'),
+    ('berlins', 'tren|otobus|taksi|bavul|havaliman|telefon|saat|transport|travel'), ('park', 'park|kopek|bisiklet|mac_|hobby'), ('ev', 'komsu|ev_|ev$|dogum|home|family')]   # place from the topic id
+BRIGHT = ['berlin', 'berlins', 'parkp']   # 2027-01-01: 'oda' (dark sofa, giant record in front) looked bad on Instagram
 
 
 def emoji(e, sz):
@@ -27,6 +29,11 @@ def put(c, e, cx, cy, sz):
 
 
 def mid(d, y, t, sz, col=INK, w=900): d.text((490, y), t, font=core.fit(d, t, sz, w), fill=col, anchor='mm')
+
+
+def place(ep3):
+    th = ep3.get('theme') or ep3.get('topic') or ''
+    return PLACE.get(th) or next((p for p, w in WORDS if re.search(w, th)), None)
 
 
 def hook(title):
@@ -70,7 +77,7 @@ def cta_start(mp4, total):
 def render(ep3, out, synth, n=0):
     if not core.on(n): return None
     try:
-        out = Path(out); ep = core.Ep(out / 'ep3d', 'tr', 'lofi'); L = []; pl = PLACE.get(ep3.get('theme')) or random.Random(ep3['id']).choice(['kafe', *BRIGHT])
+        out = Path(out); ep = core.Ep(out / 'ep3d', 'tr', 'lofi'); L = []; pl = place(ep3) or random.Random(ep3['id']).choice(['kafe', *BRIGHT])
         if ep3['format'] == 'kelime': pl = BRIGHT[n % len(BRIGHT)]
         for b in ep3['beats']:
             st = b.get('st') or {}; o = st.get('overlay') or {}
@@ -80,11 +87,12 @@ def render(ep3, out, synth, n=0):
             else: L.append(dict(who=b['who'], text=b['text'], wav=synth(b['who'], b['lang'], b['text'])[0], pause=0, pics=[picture(o, b.get('sub'))], g=st.get('key')))
         for i, l in enumerate(L):
             f = ep.dir / f'v{i}.wav'; subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(l['wav']), '-af', f"apad=pad_dur={l['pause']:.2f}", '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le', str(f)], check=True)
-            if i == 0 and not any(l['pics']): l['pics'] = [hook(ep3.get('title', ''))]
+            if i == 0 and ep3['format'] == 'sahne': l['pics'] = [hook(f"{ep3.get('unit_tr') or 'Almanca diyalog'} · Almanca: Bunu anladın mı?")]
+            elif i == 0 and not any(l['pics']): l['pics'] = [hook(ep3.get('title', ''))]
             pics = []                  # the same card twice in a row is one picture
             for p in l['pics']:
                 if p and (not pics or p.tobytes() != pics[-1].tobytes()): pics.append(p)
-            other = next((x['who'] for x in L[i + 1:] + L[:i][::-1] if x['who'] != l['who']), None)
+            other = next((x['who'] for x in L[i + 1:] + L[:i][::-1] if x['who'] != l['who'] and (ep3['format'] != 'sahne' or l['who'] == 'fenek' or x['who'] != 'fenek')), None)   # in a dialogue the fox is never the listener
             ep.say(pl, CAST[l['who']], CAST.get(other), l['text'], pics, l['g'] or f's{i}', voice=f)
         r = core.make(ep, out / 'video.mp4')
         if r:

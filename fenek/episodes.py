@@ -83,12 +83,17 @@ def lower_first(s):
 def ep_sahne(unit, rng):
     t = unit['title'][SRC]
     lines = unit['lines']
-    beats = [beat('fenek', SRC, rng.choice(HOOKS['sahne']).format(t=t, tl=lower_first(t)), phase='hook', fenek=True)]
     roles = {'A': 'lena', 'B': 'emre'}
+    cold = SRC == 'tr'
+    if cold:   # 2027-01-01 (IG verisi: ort. izlenme <4,5 sn → erişim ~205, üstü ~1.100): ilk saniyede diyaloğun son, en çarpıcı cümlesi; çevirisi sonda
+        z = lines[:8][-1]
+        beats = [beat(roles[z['who']], TGT, z[TGT], 'Bunu anladın mı?', phase='dialog', mood={'emre': 'happy'})]
+    else:
+        beats = [beat('fenek', SRC, rng.choice(HOOKS['sahne']).format(t=t, tl=lower_first(t)), phase='hook', fenek=True)]
     for i, ln in enumerate(lines[:8]):
         beats.append(beat(roles[ln['who']], TGT, ln[TGT], ln[SRC], phase='dialog', mood={'emre': 'happy' if i == 7 else 'neutral'}))
     nouns = [w for w in unit['words'] if noun(w)[0]]
-    if nouns:
+    if nouns and not cold:   # artikel sorusu (3 sn sessizlik) çıkarıldı: diyalog bitince kapanış
         w = rng.choice(nouns)
         art, n = noun(w)
         q = {'type': 'quiz', 'kind': 'art', 'emoji': w['emoji'], 'word': n, 'opts': ['der', 'die', 'das'], 'answer': art, 'tr': w[SRC]}
@@ -101,7 +106,7 @@ def ep_sahne(unit, rng):
                         f"{t} sahnesi: Emre ve Lena Almanca konuşuyor {unit['emoji']}",
                         f"Bu Almanca konuşmayı anlıyor musun? {t} {unit['emoji']} #almanca",
                         f"Gerçek hayattan Almanca: {t} {unit['emoji']} {unit['cefr']}"])  # klasik başlık en iyi gidiyordu (30.09-06.10)
-    return dict(caption=[f"{up(t)}", "ALMANCA DİYALOG " + unit['emoji']], tag=f"{unit['cefr']} · ÜNİTE", title=title,
+    return dict(unit_tr=t, caption=[f"{up(t)}", "ALMANCA DİYALOG " + unit['emoji']], tag=f"{unit['cefr']} · ÜNİTE", title=title,
                 topic=unit['id'], theme=unit['id'], poster={'emoji': unit['emoji'], 'label': unit['title'][TGT].upper()[:18]}, beats=beats,
                 desc=f"{t} ({unit['cefr']}) ünitesinden Almanca diyalog. Türkçe altyazılı, sesli.")
 
@@ -425,7 +430,7 @@ def make_episode(slot, hist, seed):
     rng = random.Random(seed)
     used = [h['topic'] for h in hist.get('recent', []) if h.get('topic')]
     fmt = SLOT_FORMATS[slot % len(SLOT_FORMATS)]
-    if SRC == 'tr' and in_exam_season(): fmt = 'kelime'   # 2026-12-16: yazılı döneminde sadece hazırlık serisi
+    if SRC == 'tr': fmt = 'sahne'   # 2027-01-01 (kullanıcı): yazılı serisi bitti (YouTube 15 video medyan 4, IG 211); diyalog IG'de en iyi (1.095 erişim, 7,1 sn)
     bank_dir = ROOT / 'bank'
     if fmt == 'sahne' and bank_dir.exists():
         done = set(hist.get('bank_used', []))
@@ -447,7 +452,7 @@ def make_episode(slot, hist, seed):
         pack = trend_pick(packs, lambda p: p['id'], used, rng, lw)
         ep = {'kelime': ep_kelime, 'quiz': ep_quiz, 'av': ep_av}[fmt](pack, rng)
     ep['format'] = fmt
-    exam_title(ep, unit if fmt == 'sahne' else pack, rng)
+    if SRC != 'tr': exam_title(ep, unit if fmt == 'sahne' else pack, rng)
     # sadece kelime kartlarında: quiz/sahne/av'da soru-cevap sessiz kalınca uzun ölü hava oluşuyordu (2026-10-06 testi)
     if NARRATION == 'lite' and fmt == 'kelime':
         lite(ep)
