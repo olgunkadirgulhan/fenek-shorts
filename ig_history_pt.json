@@ -39,9 +39,10 @@
   "a2sport",
   "a2weather"
  ],
- "last": "2027-01-01T12:58:50.667352+00:00",
+ "last": "2027-01-01T20:19:19.197582+00:00",
  "used_cumle": [
   "greet",
-  "cafe"
+  "cafe",
+  "restaurant"
  ]
 }
