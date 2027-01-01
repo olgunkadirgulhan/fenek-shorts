@@ -168,14 +168,16 @@ def social(mp4, title, vid, ep):
     cta = next((b['t0'] for b in ep.get('beats', []) if ((b.get('st') or {}).get('overlay') or {}).get('type') == 'cta' and 't0' in b), None)
     try:
         import ig_en
-        ig_en.brand_clip(mp4, soc / 'video.mp4', (cta or ep['total']) - 0.05, 'Hangisi yeniydi?',
-                         'Her gün yeni Almanca için takip et! Fenek uygulamasını da ücretsiz indir.', (556, 361), 0.75)
+        d3 = ep.get('3d')   # 3D: şerit altyazının altında (kelime kartını kapatmaz), 'Takip et' iki kez çıkmaz, kapanış kısa
+        ig_en.brand_clip(mp4, soc / 'video.mp4', (ep.get('cta_at') if d3 and ep.get('cta_at') else cta or ep['total']) - 0.05, 'Hangisi yeniydi?',
+                         'Her gün yeni Almanca için takip et!' if d3 else 'Her gün yeni Almanca için takip et! Fenek uygulamasını da ücretsiz indir.',
+                         (300, 1540) if d3 else (556, 361), 0.75)
     except Exception as e:  # noqa: BLE001
         log(f'marka şeridi atlandı: {e}')
         shutil.copy(mp4, soc / 'video.mp4')
     tiktok, insta = social_captions(ep, title)
     (soc / 'post.json').write_text(json.dumps({'channel': 'Fenek TR', 'title': title, 'url': f'https://youtube.com/shorts/{vid}',
-                                               'tiktok': tiktok, 'instagram': insta}, ensure_ascii=False, indent=1),
+                                               'tiktok': tiktok, 'instagram': insta, **({'thumb_ms': 1500} if ep.get('3d') else {})}, ensure_ascii=False, indent=1),
                                    encoding='utf-8')
 
 

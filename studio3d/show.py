@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import core
 
 CAST = dict(fenek=0, lena=6, emre=7); ART = dict(der='#2f7de1', die='#e0454b', das='#25a35a'); INK, DIM, SUN = '#1b1436', '#e6e2f2', '#ffd23d'
-PLACE = {'cafe': 'kafe', 'study': 'oda'}
+PLACE = {'cafe': 'kafe'}; BRIGHT = ['berlin', 'berlins', 'parkp']   # 2027-01-01: 'oda' (dark sofa, giant record in front) looked bad on Instagram
 
 
 def emoji(e, sz):
@@ -29,6 +29,15 @@ def put(c, e, cx, cy, sz):
 def mid(d, y, t, sz, col=INK, w=900): d.text((490, y), t, font=core.fit(d, t, sz, w), fill=col, anchor='mm')
 
 
+def hook(title):
+    """opening card: what the video is about, readable from the first second (also the Reels cover)"""
+    t = re.sub(r'#\w+', '', title.split('|')[0]); p = [x.strip(' :') for x in re.split(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\ufe0f]+|: ', t) if x.strip(' :')]
+    if not p: return None
+    c, d = sheet(330); big = p[-1]; small = p[0] if len(p) > 1 else ''
+    if small: mid(d, 88, small, 50, '#6a6480')
+    mid(d, 205 if small else 165, big, 104); return c
+
+
 def picture(o, sub, left=None):
     """overlay of the old look → card"""
     T = o.get('type')
@@ -49,11 +58,20 @@ def picture(o, sub, left=None):
     return core.banner(sub, '#ffffff', INK, 980, 62) if sub else None
 
 
+def cta_start(mp4, total):
+    """second at which the yellow 'Takip et!' card appears, None if there is none (the Instagram copy is cut there)"""
+    a = max(0, total - 9); raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', f'{a:.2f}', '-i', str(mp4), '-vf', 'fps=10,crop=iw*0.5:ih*0.14:iw*0.25:ih*0.05,scale=16:8', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+    for k in range(len(raw) // 384):
+        f = raw[k * 384:(k + 1) * 384]; sun = sum(f[j] > 215 and 170 < f[j + 1] < 235 and f[j + 2] < 120 for j in range(0, 384, 3))
+        if sun > 50: return a + k / 10
+    return None
+
+
 def render(ep3, out, synth, n=0):
     if not core.on(n): return None
     try:
-        out = Path(out); ep = core.Ep(out / 'ep3d', 'tr', 'lofi'); L = []; pl = PLACE.get(ep3.get('theme')) or random.Random(ep3['id']).choice(['kafe', 'park', 'sehir', 'meydan'])
-        if ep3['format'] == 'kelime': pl = 'oda'
+        out = Path(out); ep = core.Ep(out / 'ep3d', 'tr', 'lofi'); L = []; pl = PLACE.get(ep3.get('theme')) or random.Random(ep3['id']).choice(['kafe', *BRIGHT])
+        if ep3['format'] == 'kelime': pl = BRIGHT[n % len(BRIGHT)]
         for b in ep3['beats']:
             st = b.get('st') or {}; o = st.get('overlay') or {}
             if b.get('silence'):       # a pause belongs to the line before it: the picture changes, nobody talks
@@ -62,15 +80,17 @@ def render(ep3, out, synth, n=0):
             else: L.append(dict(who=b['who'], text=b['text'], wav=synth(b['who'], b['lang'], b['text'])[0], pause=0, pics=[picture(o, b.get('sub'))], g=st.get('key')))
         for i, l in enumerate(L):
             f = ep.dir / f'v{i}.wav'; subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(l['wav']), '-af', f"apad=pad_dur={l['pause']:.2f}", '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le', str(f)], check=True)
+            if i == 0 and not any(l['pics']): l['pics'] = [hook(ep3.get('title', ''))]
             pics = []                  # the same card twice in a row is one picture
             for p in l['pics']:
                 if p and (not pics or p.tobytes() != pics[-1].tobytes()): pics.append(p)
             other = next((x['who'] for x in L[i + 1:] + L[:i][::-1] if x['who'] != l['who']), None)
             ep.say(pl, CAST[l['who']], CAST.get(other), l['text'], pics, l['g'] or f's{i}', voice=f)
         r = core.make(ep, out / 'video.mp4')
-        if r:                          # the timings of the old look no longer fit (social copy uses them)
+        if r:
+            ep3['3d'] = True                          # the timings of the old look no longer fit (social copy uses them)
             for b in ep3['beats']: b.pop('t0', None); b.pop('t1', None)
-            s = subprocess.run(['ffmpeg', '-i', str(r)], capture_output=True, text=True).stderr; h, m, x = re.search(r'Duration: (\d+):(\d+):([\d.]+)', s).groups(); ep3['total'] = int(h) * 3600 + int(m) * 60 + float(x)
+            s = subprocess.run(['ffmpeg', '-i', str(r)], capture_output=True, text=True).stderr; h, m, x = re.search(r'Duration: (\d+):(\d+):([\d.]+)', s).groups(); ep3['total'] = int(h) * 3600 + int(m) * 60 + float(x); ep3['cta_at'] = cta_start(r, ep3['total'])
         return r
     except Exception as e:
         print(f'::warning::3D episode failed, old look: {type(e).__name__} {str(e)[:200]}', flush=True); return None
