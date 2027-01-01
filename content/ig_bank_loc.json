@@ -1,0 +1,1348 @@
+{
+ "cumle": [
+  {
+   "topic": "greet",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "👋",
+     "text": "Hi! How are you doing?",
+     "ar": "مرحبًا! كيف حالك؟",
+     "pt": "Oi! Como você está?"
+    },
+    {
+     "emoji": "😊",
+     "text": "Nice to meet you!",
+     "ar": "سعيد بلقائك!",
+     "pt": "Prazer em conhecer você!"
+    },
+    {
+     "emoji": "🌍",
+     "text": "Where are you from?",
+     "ar": "من أين أنت؟",
+     "pt": "De onde você é?"
+    },
+    {
+     "emoji": "💼",
+     "text": "What do you do for work?",
+     "ar": "ماذا تعمل؟",
+     "pt": "Com o que você trabalha?"
+    },
+    {
+     "emoji": "📱",
+     "text": "Can I get your number?",
+     "ar": "هل يمكنني أخذ رقمك؟",
+     "pt": "Pode me passar seu número?"
+    },
+    {
+     "emoji": "👋",
+     "text": "See you later!",
+     "ar": "أراك لاحقًا!",
+     "pt": "Até mais!"
+    }
+   ]
+  },
+  {
+   "topic": "cafe",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "☕",
+     "text": "Can I have a coffee, please?",
+     "ar": "هل يمكنني الحصول على قهوة، من فضلك؟",
+     "pt": "Pode me ver um café, por favor?"
+    },
+    {
+     "emoji": "🧊",
+     "text": "I'd like it iced, please.",
+     "ar": "أريدها مثلجة، من فضلك.",
+     "pt": "Quero gelado, por favor."
+    },
+    {
+     "emoji": "🥐",
+     "text": "I'll have a croissant too.",
+     "ar": "سآخذ كرواسون أيضًا.",
+     "pt": "Vou querer um croissant também."
+    },
+    {
+     "emoji": "🛍️",
+     "text": "It's to go, please.",
+     "ar": "سفري، من فضلك.",
+     "pt": "É para viagem, por favor."
+    },
+    {
+     "emoji": "💳",
+     "text": "Can I pay by card?",
+     "ar": "هل يمكنني الدفع بالبطاقة؟",
+     "pt": "Posso pagar com cartão?"
+    },
+    {
+     "emoji": "🙏",
+     "text": "Thank you, have a nice day!",
+     "ar": "شكرًا، يومك سعيد!",
+     "pt": "Obrigado, tenha um bom dia!"
+    }
+   ]
+  },
+  {
+   "topic": "restaurant",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🍽️",
+     "text": "A table for two, please.",
+     "ar": "طاولة لشخصين، من فضلك.",
+     "pt": "Uma mesa para dois, por favor."
+    },
+    {
+     "emoji": "📋",
+     "text": "Can I see the menu?",
+     "ar": "هل يمكنني رؤية قائمة الطعام؟",
+     "pt": "Posso ver o cardápio?"
+    },
+    {
+     "emoji": "🤔",
+     "text": "What do you recommend?",
+     "ar": "بماذا تنصحني؟",
+     "pt": "O que você recomenda?"
+    },
+    {
+     "emoji": "🥗",
+     "text": "I'm vegetarian.",
+     "ar": "أنا نباتي.",
+     "pt": "Sou vegetariano."
+    },
+    {
+     "emoji": "💧",
+     "text": "Could we have some water?",
+     "ar": "هل يمكننا الحصول على ماء؟",
+     "pt": "Pode nos trazer água?"
+    },
+    {
+     "emoji": "🧾",
+     "text": "Can we have the bill, please?",
+     "ar": "الحساب، من فضلك.",
+     "pt": "A conta, por favor."
+    }
+   ]
+  },
+  {
+   "topic": "travel",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "✈️",
+     "text": "Where is gate twelve?",
+     "ar": "أين البوابة رقم اثني عشر؟",
+     "pt": "Onde fica o portão doze?"
+    },
+    {
+     "emoji": "🧳",
+     "text": "My suitcase is lost.",
+     "ar": "حقيبتي ضاعت.",
+     "pt": "Minha mala sumiu."
+    },
+    {
+     "emoji": "🎫",
+     "text": "One ticket to the city, please.",
+     "ar": "تذكرة واحدة إلى المدينة، من فضلك.",
+     "pt": "Uma passagem para a cidade, por favor."
+    },
+    {
+     "emoji": "🏨",
+     "text": "I have a reservation.",
+     "ar": "لدي حجز.",
+     "pt": "Tenho uma reserva."
+    },
+    {
+     "emoji": "🗺️",
+     "text": "How do I get downtown?",
+     "ar": "كيف أصل إلى وسط المدينة؟",
+     "pt": "Como chego ao centro?"
+    },
+    {
+     "emoji": "🚕",
+     "text": "Can you call a taxi for me?",
+     "ar": "هل يمكنك أن تطلب لي سيارة أجرة؟",
+     "pt": "Pode chamar um táxi para mim?"
+    }
+   ]
+  },
+  {
+   "topic": "shopping",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "👕",
+     "text": "Do you have this in medium?",
+     "ar": "هل لديكم هذا بمقاس وسط؟",
+     "pt": "Tem este no tamanho M?"
+    },
+    {
+     "emoji": "🪞",
+     "text": "Where is the fitting room?",
+     "ar": "أين غرفة القياس؟",
+     "pt": "Onde fica o provador?"
+    },
+    {
+     "emoji": "🏷️",
+     "text": "How much is this?",
+     "ar": "بكم هذا؟",
+     "pt": "Quanto custa?"
+    },
+    {
+     "emoji": "💸",
+     "text": "Is it on sale?",
+     "ar": "هل عليه تخفيض؟",
+     "pt": "Está em promoção?"
+    },
+    {
+     "emoji": "🔄",
+     "text": "Can I return it?",
+     "ar": "هل يمكنني إرجاعه؟",
+     "pt": "Posso devolver?"
+    },
+    {
+     "emoji": "🛍️",
+     "text": "I'll take it!",
+     "ar": "سآخذه!",
+     "pt": "Vou levar!"
+    }
+   ]
+  },
+  {
+   "topic": "doctor",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🤒",
+     "text": "I don't feel well.",
+     "ar": "لا أشعر أنني بخير.",
+     "pt": "Não estou me sentindo bem."
+    },
+    {
+     "emoji": "🤕",
+     "text": "My head hurts.",
+     "ar": "رأسي يؤلمني.",
+     "pt": "Estou com dor de cabeça."
+    },
+    {
+     "emoji": "🌡️",
+     "text": "I have a fever.",
+     "ar": "لدي حمى.",
+     "pt": "Estou com febre."
+    },
+    {
+     "emoji": "💊",
+     "text": "Do I need medicine?",
+     "ar": "هل أحتاج إلى دواء؟",
+     "pt": "Preciso de remédio?"
+    },
+    {
+     "emoji": "📅",
+     "text": "Can I make an appointment?",
+     "ar": "هل يمكنني حجز موعد؟",
+     "pt": "Posso marcar uma consulta?"
+    },
+    {
+     "emoji": "🛌",
+     "text": "I need to rest today.",
+     "ar": "أحتاج إلى الراحة اليوم.",
+     "pt": "Preciso descansar hoje."
+    }
+   ]
+  },
+  {
+   "topic": "city",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🗺️",
+     "text": "Excuse me, where is the station?",
+     "ar": "عفوًا، أين المحطة؟",
+     "pt": "Com licença, onde fica a estação?"
+    },
+    {
+     "emoji": "➡️",
+     "text": "Is it far from here?",
+     "ar": "هل هي بعيدة من هنا؟",
+     "pt": "É longe daqui?"
+    },
+    {
+     "emoji": "🚌",
+     "text": "Which bus goes downtown?",
+     "ar": "أي حافلة تذهب إلى وسط المدينة؟",
+     "pt": "Qual ônibus vai para o centro?"
+    },
+    {
+     "emoji": "🚶",
+     "text": "Can I walk there?",
+     "ar": "هل يمكنني الذهاب مشيًا؟",
+     "pt": "Dá para ir a pé?"
+    },
+    {
+     "emoji": "📍",
+     "text": "Can you show me on the map?",
+     "ar": "هل يمكنك أن تريني على الخريطة؟",
+     "pt": "Pode me mostrar no mapa?"
+    },
+    {
+     "emoji": "🙏",
+     "text": "Thanks for your help!",
+     "ar": "شكرًا على مساعدتك!",
+     "pt": "Obrigado pela ajuda!"
+    }
+   ]
+  },
+  {
+   "topic": "work",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "💼",
+     "text": "I have a meeting at ten.",
+     "ar": "لدي اجتماع في العاشرة.",
+     "pt": "Tenho uma reunião às dez."
+    },
+    {
+     "emoji": "📧",
+     "text": "I'll send you an email.",
+     "ar": "سأرسل لك بريدًا إلكترونيًا.",
+     "pt": "Vou te mandar um e-mail."
+    },
+    {
+     "emoji": "⏰",
+     "text": "Sorry, I'm running late.",
+     "ar": "آسف، سأتأخر.",
+     "pt": "Desculpe, estou atrasado."
+    },
+    {
+     "emoji": "🤝",
+     "text": "Nice working with you!",
+     "ar": "سررت بالعمل معك!",
+     "pt": "Foi bom trabalhar com você!"
+    },
+    {
+     "emoji": "📞",
+     "text": "Can I call you back later?",
+     "ar": "هل يمكنني الاتصال بك لاحقًا؟",
+     "pt": "Posso te ligar mais tarde?"
+    },
+    {
+     "emoji": "🏠",
+     "text": "I'm working from home today.",
+     "ar": "أعمل من المنزل اليوم.",
+     "pt": "Hoje trabalho de casa."
+    }
+   ]
+  },
+  {
+   "topic": "routine",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "⏰",
+     "text": "I wake up at seven.",
+     "ar": "أستيقظ في السابعة.",
+     "pt": "Acordo às sete."
+    },
+    {
+     "emoji": "🚿",
+     "text": "I take a quick shower.",
+     "ar": "آخذ حمامًا سريعًا.",
+     "pt": "Tomo um banho rápido."
+    },
+    {
+     "emoji": "☕",
+     "text": "I drink coffee every morning.",
+     "ar": "أشرب القهوة كل صباح.",
+     "pt": "Tomo café toda manhã."
+    },
+    {
+     "emoji": "🚌",
+     "text": "I take the bus to work.",
+     "ar": "أذهب إلى العمل بالحافلة.",
+     "pt": "Vou de ônibus para o trabalho."
+    },
+    {
+     "emoji": "🍝",
+     "text": "I cook dinner at eight.",
+     "ar": "أطبخ العشاء في الثامنة.",
+     "pt": "Faço o jantar às oito."
+    },
+    {
+     "emoji": "😴",
+     "text": "I go to bed at eleven.",
+     "ar": "أنام في الحادية عشرة.",
+     "pt": "Vou dormir às onze."
+    }
+   ]
+  },
+  {
+   "topic": "weather",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "☀️",
+     "text": "It's a beautiful day!",
+     "ar": "إنه يوم جميل!",
+     "pt": "Que dia lindo!"
+    },
+    {
+     "emoji": "🌧️",
+     "text": "It's raining again.",
+     "ar": "إنها تمطر مرة أخرى.",
+     "pt": "Está chovendo de novo."
+    },
+    {
+     "emoji": "❄️",
+     "text": "It's freezing outside!",
+     "ar": "الجو متجمد في الخارج!",
+     "pt": "Está congelando lá fora!"
+    },
+    {
+     "emoji": "🌬️",
+     "text": "It's really windy today.",
+     "ar": "الرياح قوية اليوم.",
+     "pt": "Hoje está ventando muito."
+    },
+    {
+     "emoji": "☂️",
+     "text": "Don't forget your umbrella.",
+     "ar": "لا تنسَ مظلتك.",
+     "pt": "Não esqueça o guarda-chuva."
+    },
+    {
+     "emoji": "🌡️",
+     "text": "It's too hot for me!",
+     "ar": "الجو حار جدًا بالنسبة لي!",
+     "pt": "Está quente demais para mim!"
+    }
+   ]
+  },
+  {
+   "topic": "hobby",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🎸",
+     "text": "I play the guitar.",
+     "ar": "أعزف على الغيتار.",
+     "pt": "Eu toco violão."
+    },
+    {
+     "emoji": "📚",
+     "text": "I love reading books.",
+     "ar": "أحب قراءة الكتب.",
+     "pt": "Adoro ler livros."
+    },
+    {
+     "emoji": "⚽",
+     "text": "Do you want to play football?",
+     "ar": "هل تريد أن تلعب كرة القدم؟",
+     "pt": "Quer jogar futebol?"
+    },
+    {
+     "emoji": "🎮",
+     "text": "I play video games on weekends.",
+     "ar": "ألعب ألعاب الفيديو في عطلة نهاية الأسبوع.",
+     "pt": "Jogo videogame nos fins de semana."
+    },
+    {
+     "emoji": "🏃",
+     "text": "I go running every morning.",
+     "ar": "أركض كل صباح.",
+     "pt": "Corro toda manhã."
+    },
+    {
+     "emoji": "🎨",
+     "text": "Painting helps me relax.",
+     "ar": "الرسم يساعدني على الاسترخاء.",
+     "pt": "Pintar me ajuda a relaxar."
+    }
+   ]
+  },
+  {
+   "topic": "family",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "👨‍👩‍👧",
+     "text": "I have a big family.",
+     "ar": "لدي عائلة كبيرة.",
+     "pt": "Tenho uma família grande."
+    },
+    {
+     "emoji": "👵",
+     "text": "My grandma lives with us.",
+     "ar": "جدتي تعيش معنا.",
+     "pt": "Minha avó mora com a gente."
+    },
+    {
+     "emoji": "👶",
+     "text": "My sister just had a baby!",
+     "ar": "أختي رُزقت بمولود للتو!",
+     "pt": "Minha irmã acabou de ter um bebê!"
+    },
+    {
+     "emoji": "🏡",
+     "text": "We visit my parents on Sundays.",
+     "ar": "نزور والديّ كل يوم أحد.",
+     "pt": "Visitamos meus pais aos domingos."
+    },
+    {
+     "emoji": "❤️",
+     "text": "I miss my family.",
+     "ar": "أشتاق إلى عائلتي.",
+     "pt": "Sinto saudade da minha família."
+    },
+    {
+     "emoji": "📸",
+     "text": "This is my brother.",
+     "ar": "هذا أخي.",
+     "pt": "Este é meu irmão."
+    }
+   ]
+  },
+  {
+   "topic": "housing",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🏠",
+     "text": "I'm looking for an apartment.",
+     "ar": "أبحث عن شقة.",
+     "pt": "Estou procurando um apartamento."
+    },
+    {
+     "emoji": "💰",
+     "text": "How much is the rent?",
+     "ar": "كم الإيجار؟",
+     "pt": "Quanto é o aluguel?"
+    },
+    {
+     "emoji": "🛏️",
+     "text": "It has two bedrooms.",
+     "ar": "فيها غرفتا نوم.",
+     "pt": "Tem dois quartos."
+    },
+    {
+     "emoji": "🔑",
+     "text": "When can I move in?",
+     "ar": "متى يمكنني الانتقال إليها؟",
+     "pt": "Quando posso me mudar?"
+    },
+    {
+     "emoji": "🔧",
+     "text": "The heating is broken.",
+     "ar": "التدفئة معطلة.",
+     "pt": "O aquecedor está quebrado."
+    },
+    {
+     "emoji": "📦",
+     "text": "I'm moving next week.",
+     "ar": "سأنتقل الأسبوع القادم.",
+     "pt": "Vou me mudar na semana que vem."
+    }
+   ]
+  },
+  {
+   "topic": "cooking",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🍳",
+     "text": "I'm making breakfast.",
+     "ar": "أُعدّ الفطور.",
+     "pt": "Estou fazendo o café da manhã."
+    },
+    {
+     "emoji": "🧂",
+     "text": "Can you pass the salt?",
+     "ar": "هل يمكنك أن تناولني الملح؟",
+     "pt": "Pode me passar o sal?"
+    },
+    {
+     "emoji": "🔥",
+     "text": "Turn on the oven, please.",
+     "ar": "شغّل الفرن، من فضلك.",
+     "pt": "Ligue o forno, por favor."
+    },
+    {
+     "emoji": "🥕",
+     "text": "Cut the vegetables, please.",
+     "ar": "قطّع الخضار، من فضلك.",
+     "pt": "Corte os legumes, por favor."
+    },
+    {
+     "emoji": "😋",
+     "text": "This tastes amazing!",
+     "ar": "طعمه رائع!",
+     "pt": "Isso está uma delícia!"
+    },
+    {
+     "emoji": "🍽️",
+     "text": "Dinner is ready!",
+     "ar": "العشاء جاهز!",
+     "pt": "O jantar está pronto!"
+    }
+   ]
+  },
+  {
+   "topic": "digital",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "📶",
+     "text": "What's the Wi-Fi password?",
+     "ar": "ما كلمة مرور الواي فاي؟",
+     "pt": "Qual é a senha do Wi-Fi?"
+    },
+    {
+     "emoji": "🔋",
+     "text": "My battery is almost dead.",
+     "ar": "بطاريتي على وشك النفاد.",
+     "pt": "Minha bateria está quase acabando."
+    },
+    {
+     "emoji": "🔌",
+     "text": "Can I charge my phone here?",
+     "ar": "هل يمكنني شحن هاتفي هنا؟",
+     "pt": "Posso carregar meu celular aqui?"
+    },
+    {
+     "emoji": "📸",
+     "text": "Can you send me the photo?",
+     "ar": "هل يمكنك أن ترسل لي الصورة؟",
+     "pt": "Pode me mandar a foto?"
+    },
+    {
+     "emoji": "🔒",
+     "text": "I forgot my password.",
+     "ar": "نسيت كلمة المرور.",
+     "pt": "Esqueci minha senha."
+    },
+    {
+     "emoji": "💻",
+     "text": "My laptop is not working.",
+     "ar": "حاسوبي المحمول لا يعمل.",
+     "pt": "Meu notebook não está funcionando."
+    }
+   ]
+  },
+  {
+   "topic": "education",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "📚",
+     "text": "I have an exam tomorrow.",
+     "ar": "لدي امتحان غدًا.",
+     "pt": "Tenho uma prova amanhã."
+    },
+    {
+     "emoji": "✏️",
+     "text": "Can I borrow a pen?",
+     "ar": "هل يمكنني استعارة قلم؟",
+     "pt": "Pode me emprestar uma caneta?"
+    },
+    {
+     "emoji": "🙋",
+     "text": "Can you repeat that, please?",
+     "ar": "هل يمكنك إعادة ذلك، من فضلك؟",
+     "pt": "Pode repetir, por favor?"
+    },
+    {
+     "emoji": "❓",
+     "text": "I don't understand this word.",
+     "ar": "لا أفهم هذه الكلمة.",
+     "pt": "Não entendo esta palavra."
+    },
+    {
+     "emoji": "📝",
+     "text": "What's the homework?",
+     "ar": "ما الواجب المنزلي؟",
+     "pt": "Qual é a lição de casa?"
+    },
+    {
+     "emoji": "🎓",
+     "text": "I want to study abroad.",
+     "ar": "أريد الدراسة في الخارج.",
+     "pt": "Quero estudar no exterior."
+    }
+   ]
+  },
+  {
+   "topic": "relations",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "💌",
+     "text": "Do you want to go out sometime?",
+     "ar": "هل تريد أن نخرج معًا يومًا ما؟",
+     "pt": "Quer sair qualquer dia?"
+    },
+    {
+     "emoji": "🍕",
+     "text": "Let's grab dinner this weekend.",
+     "ar": "لنتناول العشاء معًا في عطلة نهاية الأسبوع.",
+     "pt": "Vamos jantar neste fim de semana."
+    },
+    {
+     "emoji": "😂",
+     "text": "You're so funny!",
+     "ar": "أنت مضحك جدًا!",
+     "pt": "Você é muito engraçado!"
+    },
+    {
+     "emoji": "🤗",
+     "text": "I'm so happy to see you!",
+     "ar": "أنا سعيد جدًا برؤيتك!",
+     "pt": "Que bom te ver!"
+    },
+    {
+     "emoji": "🙏",
+     "text": "Thanks for always being there.",
+     "ar": "شكرًا لأنك دائمًا بجانبي.",
+     "pt": "Obrigado por estar sempre ao meu lado."
+    },
+    {
+     "emoji": "❤️",
+     "text": "I really like you.",
+     "ar": "أنت تعجبني حقًا.",
+     "pt": "Gosto muito de você."
+    }
+   ]
+  },
+  {
+   "topic": "clothes",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "👟",
+     "text": "These shoes are so comfortable.",
+     "ar": "هذا الحذاء مريح جدًا.",
+     "pt": "Estes sapatos são muito confortáveis."
+    },
+    {
+     "emoji": "🧥",
+     "text": "Take a jacket, it's cold.",
+     "ar": "خذ سترة، الجو بارد.",
+     "pt": "Leve uma jaqueta, está frio."
+    },
+    {
+     "emoji": "👗",
+     "text": "That dress looks great on you.",
+     "ar": "هذا الفستان رائع عليك.",
+     "pt": "Esse vestido ficou ótimo em você."
+    },
+    {
+     "emoji": "🧦",
+     "text": "I can't find my other sock!",
+     "ar": "لا أجد جوربي الآخر!",
+     "pt": "Não acho minha outra meia!"
+    },
+    {
+     "emoji": "👔",
+     "text": "Do I need to wear a tie?",
+     "ar": "هل يجب أن أرتدي ربطة عنق؟",
+     "pt": "Preciso usar gravata?"
+    },
+    {
+     "emoji": "🕶️",
+     "text": "I love your sunglasses!",
+     "ar": "تعجبني نظارتك الشمسية!",
+     "pt": "Adorei seus óculos de sol!"
+    }
+   ]
+  },
+  {
+   "topic": "town",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🏦",
+     "text": "Where is the nearest bank?",
+     "ar": "أين أقرب بنك؟",
+     "pt": "Onde fica o banco mais próximo?"
+    },
+    {
+     "emoji": "💊",
+     "text": "Is there a pharmacy near here?",
+     "ar": "هل توجد صيدلية قريبة من هنا؟",
+     "pt": "Tem uma farmácia aqui perto?"
+    },
+    {
+     "emoji": "📮",
+     "text": "I need to go to the post office.",
+     "ar": "أحتاج إلى الذهاب إلى مكتب البريد.",
+     "pt": "Preciso ir ao correio."
+    },
+    {
+     "emoji": "🛒",
+     "text": "The supermarket closes at ten.",
+     "ar": "السوبرماركت يغلق في العاشرة.",
+     "pt": "O supermercado fecha às dez."
+    },
+    {
+     "emoji": "🌳",
+     "text": "Let's meet at the park.",
+     "ar": "لنلتقِ في الحديقة.",
+     "pt": "Vamos nos encontrar no parque."
+    },
+    {
+     "emoji": "☕",
+     "text": "There's a nice café on the corner.",
+     "ar": "يوجد مقهى جميل عند الزاوية.",
+     "pt": "Tem um café legal na esquina."
+    }
+   ]
+  },
+  {
+   "topic": "business",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🤝",
+     "text": "Thank you for your time.",
+     "ar": "شكرًا على وقتك.",
+     "pt": "Obrigado pelo seu tempo."
+    },
+    {
+     "emoji": "📊",
+     "text": "Let me show you the numbers.",
+     "ar": "دعني أريك الأرقام.",
+     "pt": "Deixe-me mostrar os números."
+    },
+    {
+     "emoji": "📅",
+     "text": "Are you free next Tuesday?",
+     "ar": "هل أنت متفرغ الثلاثاء القادم؟",
+     "pt": "Você está livre na próxima terça?"
+    },
+    {
+     "emoji": "✅",
+     "text": "That sounds like a good plan.",
+     "ar": "تبدو خطة جيدة.",
+     "pt": "Parece um bom plano."
+    },
+    {
+     "emoji": "💡",
+     "text": "I have an idea.",
+     "ar": "لدي فكرة.",
+     "pt": "Tenho uma ideia."
+    },
+    {
+     "emoji": "📧",
+     "text": "I'll send you the details.",
+     "ar": "سأرسل لك التفاصيل.",
+     "pt": "Vou te mandar os detalhes."
+    }
+   ]
+  },
+  {
+   "topic": "a1time",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🕒",
+     "text": "What time is it?",
+     "ar": "كم الساعة؟",
+     "pt": "Que horas são?"
+    },
+    {
+     "emoji": "🕗",
+     "text": "It's eight o'clock.",
+     "ar": "الساعة الثامنة.",
+     "pt": "São oito horas."
+    },
+    {
+     "emoji": "⏳",
+     "text": "I don't have time today.",
+     "ar": "ليس لدي وقت اليوم.",
+     "pt": "Hoje não tenho tempo."
+    },
+    {
+     "emoji": "📅",
+     "text": "See you tomorrow!",
+     "ar": "أراك غدًا!",
+     "pt": "Até amanhã!"
+    },
+    {
+     "emoji": "🚪",
+     "text": "When does it open?",
+     "ar": "متى يفتح؟",
+     "pt": "Quando abre?"
+    },
+    {
+     "emoji": "🏃",
+     "text": "We're too late!",
+     "ar": "لقد تأخرنا!",
+     "pt": "Estamos atrasados!"
+    }
+   ]
+  },
+  {
+   "topic": "a1food",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "😋",
+     "text": "I'm hungry.",
+     "ar": "أنا جائع.",
+     "pt": "Estou com fome."
+    },
+    {
+     "emoji": "💧",
+     "text": "I'm thirsty.",
+     "ar": "أنا عطشان.",
+     "pt": "Estou com sede."
+    },
+    {
+     "emoji": "🍕",
+     "text": "What's your favorite food?",
+     "ar": "ما طعامك المفضل؟",
+     "pt": "Qual é a sua comida favorita?"
+    },
+    {
+     "emoji": "🥩",
+     "text": "I don't eat meat.",
+     "ar": "أنا لا آكل اللحم.",
+     "pt": "Eu não como carne."
+    },
+    {
+     "emoji": "🌶️",
+     "text": "It's too spicy for me.",
+     "ar": "هذا حار جدًا بالنسبة لي.",
+     "pt": "É picante demais para mim."
+    },
+    {
+     "emoji": "🍽️",
+     "text": "Enjoy your meal!",
+     "ar": "بالهناء والشفاء!",
+     "pt": "Bom apetite!"
+    }
+   ]
+  },
+  {
+   "topic": "a1home",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🏠",
+     "text": "Come in, please!",
+     "ar": "تفضل بالدخول!",
+     "pt": "Entre, por favor!"
+    },
+    {
+     "emoji": "🔑",
+     "text": "Where are my keys?",
+     "ar": "أين مفاتيحي؟",
+     "pt": "Onde estão minhas chaves?"
+    },
+    {
+     "emoji": "🚿",
+     "text": "Where is the bathroom?",
+     "ar": "أين الحمام؟",
+     "pt": "Onde fica o banheiro?"
+    },
+    {
+     "emoji": "💡",
+     "text": "Turn on the light, please.",
+     "ar": "أشعل الضوء، من فضلك.",
+     "pt": "Acenda a luz, por favor."
+    },
+    {
+     "emoji": "🪟",
+     "text": "Can you close the window?",
+     "ar": "هل يمكنك إغلاق النافذة؟",
+     "pt": "Pode fechar a janela?"
+    },
+    {
+     "emoji": "🛋️",
+     "text": "Make yourself at home!",
+     "ar": "البيت بيتك!",
+     "pt": "Sinta-se em casa!"
+    }
+   ]
+  },
+  {
+   "topic": "a1transport",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🎫",
+     "text": "A ticket to Berlin, please.",
+     "ar": "تذكرة إلى برلين، من فضلك.",
+     "pt": "Uma passagem para Berlim, por favor."
+    },
+    {
+     "emoji": "🚆",
+     "text": "When does the train leave?",
+     "ar": "متى يغادر القطار؟",
+     "pt": "Quando o trem sai?"
+    },
+    {
+     "emoji": "🔄",
+     "text": "Do I have to change trains?",
+     "ar": "هل يجب أن أغيّر القطار؟",
+     "pt": "Preciso trocar de trem?"
+    },
+    {
+     "emoji": "💺",
+     "text": "Is this seat free?",
+     "ar": "هل هذا المقعد شاغر؟",
+     "pt": "Este lugar está livre?"
+    },
+    {
+     "emoji": "⏰",
+     "text": "The bus is late.",
+     "ar": "الحافلة متأخرة.",
+     "pt": "O ônibus está atrasado."
+    },
+    {
+     "emoji": "🚏",
+     "text": "I get off here.",
+     "ar": "سأنزل هنا.",
+     "pt": "Eu desço aqui."
+    }
+   ]
+  },
+  {
+   "topic": "a1school",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🙋",
+     "text": "I have a question.",
+     "ar": "لدي سؤال.",
+     "pt": "Tenho uma pergunta."
+    },
+    {
+     "emoji": "🤷",
+     "text": "I don't understand.",
+     "ar": "لا أفهم.",
+     "pt": "Não entendo."
+    },
+    {
+     "emoji": "🐢",
+     "text": "Please speak slowly.",
+     "ar": "تكلم ببطء، من فضلك.",
+     "pt": "Fale devagar, por favor."
+    },
+    {
+     "emoji": "✍️",
+     "text": "How do you spell that?",
+     "ar": "كيف تُكتب هذه؟",
+     "pt": "Como se escreve isso?"
+    },
+    {
+     "emoji": "❓",
+     "text": "What does this word mean?",
+     "ar": "ماذا تعني هذه الكلمة؟",
+     "pt": "O que significa esta palavra?"
+    },
+    {
+     "emoji": "🎯",
+     "text": "I learn every day.",
+     "ar": "أتعلم كل يوم.",
+     "pt": "Eu estudo todos os dias."
+    }
+   ]
+  },
+  {
+   "topic": "a1jobs",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "💼",
+     "text": "What's your job?",
+     "ar": "ما مهنتك؟",
+     "pt": "Qual é a sua profissão?"
+    },
+    {
+     "emoji": "🏥",
+     "text": "I work in a hospital.",
+     "ar": "أعمل في مستشفى.",
+     "pt": "Trabalho em um hospital."
+    },
+    {
+     "emoji": "🔎",
+     "text": "I'm looking for a job.",
+     "ar": "أبحث عن عمل.",
+     "pt": "Estou procurando emprego."
+    },
+    {
+     "emoji": "🌅",
+     "text": "I start at seven.",
+     "ar": "أبدأ في السابعة.",
+     "pt": "Começo às sete."
+    },
+    {
+     "emoji": "🏖️",
+     "text": "I'm on vacation.",
+     "ar": "أنا في إجازة.",
+     "pt": "Estou de férias."
+    },
+    {
+     "emoji": "❤️",
+     "text": "I like my job.",
+     "ar": "أحب عملي.",
+     "pt": "Gosto do meu trabalho."
+    }
+   ]
+  },
+  {
+   "topic": "a2money",
+   "cefr": "A2",
+   "items": [
+    {
+     "emoji": "🏦",
+     "text": "I'd like to open an account.",
+     "ar": "أريد فتح حساب.",
+     "pt": "Gostaria de abrir uma conta."
+    },
+    {
+     "emoji": "🏧",
+     "text": "Where is the ATM?",
+     "ar": "أين الصراف الآلي؟",
+     "pt": "Onde fica o caixa eletrônico?"
+    },
+    {
+     "emoji": "💳",
+     "text": "I've lost my card.",
+     "ar": "لقد فقدت بطاقتي.",
+     "pt": "Perdi meu cartão."
+    },
+    {
+     "emoji": "💸",
+     "text": "I'd like to transfer money.",
+     "ar": "أريد تحويل مال.",
+     "pt": "Gostaria de transferir dinheiro."
+    },
+    {
+     "emoji": "✍️",
+     "text": "Where do I have to sign?",
+     "ar": "أين يجب أن أوقّع؟",
+     "pt": "Onde preciso assinar?"
+    },
+    {
+     "emoji": "🧾",
+     "text": "Can I have a receipt?",
+     "ar": "هل يمكنني الحصول على إيصال؟",
+     "pt": "Pode me dar um recibo?"
+    }
+   ]
+  },
+  {
+   "topic": "a2health",
+   "cefr": "A2",
+   "items": [
+    {
+     "emoji": "💊",
+     "text": "I need something for a cough.",
+     "ar": "أحتاج إلى شيء للسعال.",
+     "pt": "Preciso de algo para tosse."
+    },
+    {
+     "emoji": "📄",
+     "text": "Here is my prescription.",
+     "ar": "هذه وصفتي الطبية.",
+     "pt": "Aqui está minha receita."
+    },
+    {
+     "emoji": "🤧",
+     "text": "I've caught a cold.",
+     "ar": "أُصبت بنزلة برد.",
+     "pt": "Peguei um resfriado."
+    },
+    {
+     "emoji": "🕐",
+     "text": "How often should I take it?",
+     "ar": "كم مرة يجب أن آخذه؟",
+     "pt": "Quantas vezes devo tomar?"
+    },
+    {
+     "emoji": "🥜",
+     "text": "I'm allergic to nuts.",
+     "ar": "لدي حساسية من المكسرات.",
+     "pt": "Sou alérgico a nozes."
+    },
+    {
+     "emoji": "🌷",
+     "text": "Get well soon!",
+     "ar": "سلامتك!",
+     "pt": "Melhoras!"
+    }
+   ]
+  },
+  {
+   "topic": "a2sport",
+   "cefr": "A2",
+   "items": [
+    {
+     "emoji": "💪",
+     "text": "I go to the gym twice a week.",
+     "ar": "أذهب إلى النادي الرياضي مرتين في الأسبوع.",
+     "pt": "Vou à academia duas vezes por semana."
+    },
+    {
+     "emoji": "⚽",
+     "text": "Who is playing today?",
+     "ar": "من يلعب اليوم؟",
+     "pt": "Quem joga hoje?"
+    },
+    {
+     "emoji": "🏆",
+     "text": "We won!",
+     "ar": "لقد فزنا!",
+     "pt": "Nós ganhamos!"
+    },
+    {
+     "emoji": "🏊",
+     "text": "Can you swim?",
+     "ar": "هل تستطيع السباحة؟",
+     "pt": "Você sabe nadar?"
+    },
+    {
+     "emoji": "😮‍💨",
+     "text": "I need a break.",
+     "ar": "أحتاج إلى استراحة.",
+     "pt": "Preciso de uma pausa."
+    },
+    {
+     "emoji": "🚴",
+     "text": "Do you want to come along?",
+     "ar": "هل تريد أن تأتي معنا؟",
+     "pt": "Quer vir junto?"
+    }
+   ]
+  },
+  {
+   "topic": "a2feel",
+   "cefr": "A2",
+   "items": [
+    {
+     "emoji": "😴",
+     "text": "I'm really tired.",
+     "ar": "أنا متعب جدًا.",
+     "pt": "Estou muito cansado."
+    },
+    {
+     "emoji": "😄",
+     "text": "I'm looking forward to it!",
+     "ar": "أتطلع إلى ذلك!",
+     "pt": "Mal posso esperar!"
+    },
+    {
+     "emoji": "😟",
+     "text": "I'm worried about you.",
+     "ar": "أنا قلق عليك.",
+     "pt": "Estou preocupado com você."
+    },
+    {
+     "emoji": "😡",
+     "text": "Why are you angry?",
+     "ar": "لماذا أنت غاضب؟",
+     "pt": "Por que você está bravo?"
+    },
+    {
+     "emoji": "🙏",
+     "text": "I'm sorry.",
+     "ar": "أنا آسف.",
+     "pt": "Sinto muito."
+    },
+    {
+     "emoji": "🌟",
+     "text": "I'm proud of you!",
+     "ar": "أنا فخور بك!",
+     "pt": "Tenho orgulho de você!"
+    }
+   ]
+  },
+  {
+   "topic": "a2dir",
+   "cefr": "A2",
+   "items": [
+    {
+     "emoji": "⬆️",
+     "text": "Go straight ahead.",
+     "ar": "اذهب إلى الأمام مباشرة.",
+     "pt": "Siga em frente."
+    },
+    {
+     "emoji": "⬅️",
+     "text": "Turn left at the corner.",
+     "ar": "انعطف يسارًا عند الزاوية.",
+     "pt": "Vire à esquerda na esquina."
+    },
+    {
+     "emoji": "🚦",
+     "text": "Turn right at the traffic light.",
+     "ar": "انعطف يمينًا عند الإشارة.",
+     "pt": "Vire à direita no semáforo."
+    },
+    {
+     "emoji": "🌉",
+     "text": "Go across the bridge.",
+     "ar": "اعبر الجسر.",
+     "pt": "Atravesse a ponte."
+    },
+    {
+     "emoji": "🚶",
+     "text": "It's five minutes on foot.",
+     "ar": "خمس دقائق سيرًا على الأقدام.",
+     "pt": "São cinco minutos a pé."
+    },
+    {
+     "emoji": "🗺️",
+     "text": "I'm lost.",
+     "ar": "لقد ضللت الطريق.",
+     "pt": "Estou perdido."
+    }
+   ]
+  },
+  {
+   "topic": "a2office",
+   "cefr": "A2",
+   "items": [
+    {
+     "emoji": "📅",
+     "text": "I have an appointment at nine.",
+     "ar": "لدي موعد في التاسعة.",
+     "pt": "Tenho um horário marcado às nove."
+    },
+    {
+     "emoji": "📝",
+     "text": "I need this form.",
+     "ar": "أحتاج إلى هذه الاستمارة.",
+     "pt": "Preciso deste formulário."
+    },
+    {
+     "emoji": "🪪",
+     "text": "Here is my ID.",
+     "ar": "هذه بطاقة هويتي.",
+     "pt": "Aqui está meu documento."
+    },
+    {
+     "emoji": "📂",
+     "text": "Which documents do I need?",
+     "ar": "ما الوثائق التي أحتاجها؟",
+     "pt": "De quais documentos preciso?"
+    },
+    {
+     "emoji": "🤝",
+     "text": "Can you help me, please?",
+     "ar": "هل يمكنك مساعدتي، من فضلك؟",
+     "pt": "Pode me ajudar, por favor?"
+    },
+    {
+     "emoji": "⏳",
+     "text": "How long does it take?",
+     "ar": "كم يستغرق ذلك؟",
+     "pt": "Quanto tempo demora?"
+    }
+   ]
+  }
+ ]
+}

@@ -1181,6 +1181,378 @@
    ],
    "title": "A work meeting",
    "cefr": "A1"
+  },
+  {
+   "topic": "a1time",
+   "items": [
+    {
+     "emoji": "🕒",
+     "text": "What time is it?"
+    },
+    {
+     "emoji": "🕗",
+     "text": "It's eight o'clock."
+    },
+    {
+     "emoji": "⏳",
+     "text": "I don't have time today."
+    },
+    {
+     "emoji": "📅",
+     "text": "See you tomorrow!"
+    },
+    {
+     "emoji": "🚪",
+     "text": "When does it open?"
+    },
+    {
+     "emoji": "🏃",
+     "text": "We're too late!"
+    }
+   ],
+   "title": "Talking about time",
+   "cefr": "A1"
+  },
+  {
+   "topic": "a1food",
+   "items": [
+    {
+     "emoji": "😋",
+     "text": "I'm hungry."
+    },
+    {
+     "emoji": "💧",
+     "text": "I'm thirsty."
+    },
+    {
+     "emoji": "🍕",
+     "text": "What's your favorite food?"
+    },
+    {
+     "emoji": "🥩",
+     "text": "I don't eat meat."
+    },
+    {
+     "emoji": "🌶️",
+     "text": "It's too spicy for me."
+    },
+    {
+     "emoji": "🍽️",
+     "text": "Enjoy your meal!"
+    }
+   ],
+   "title": "Talking about food",
+   "cefr": "A1"
+  },
+  {
+   "topic": "a1home",
+   "items": [
+    {
+     "emoji": "🏠",
+     "text": "Come in, please!"
+    },
+    {
+     "emoji": "🔑",
+     "text": "Where are my keys?"
+    },
+    {
+     "emoji": "🚿",
+     "text": "Where is the bathroom?"
+    },
+    {
+     "emoji": "💡",
+     "text": "Turn on the light, please."
+    },
+    {
+     "emoji": "🪟",
+     "text": "Can you close the window?"
+    },
+    {
+     "emoji": "🛋️",
+     "text": "Make yourself at home!"
+    }
+   ],
+   "title": "At home",
+   "cefr": "A1"
+  },
+  {
+   "topic": "a1transport",
+   "items": [
+    {
+     "emoji": "🎫",
+     "text": "A ticket to Berlin, please."
+    },
+    {
+     "emoji": "🚆",
+     "text": "When does the train leave?"
+    },
+    {
+     "emoji": "🔄",
+     "text": "Do I have to change trains?"
+    },
+    {
+     "emoji": "💺",
+     "text": "Is this seat free?"
+    },
+    {
+     "emoji": "⏰",
+     "text": "The bus is late."
+    },
+    {
+     "emoji": "🚏",
+     "text": "I get off here."
+    }
+   ],
+   "title": "Bus and train",
+   "cefr": "A1"
+  },
+  {
+   "topic": "a1school",
+   "items": [
+    {
+     "emoji": "🙋",
+     "text": "I have a question."
+    },
+    {
+     "emoji": "🤷",
+     "text": "I don't understand."
+    },
+    {
+     "emoji": "🐢",
+     "text": "Please speak slowly."
+    },
+    {
+     "emoji": "✍️",
+     "text": "How do you spell that?"
+    },
+    {
+     "emoji": "❓",
+     "text": "What does this word mean?"
+    },
+    {
+     "emoji": "🎯",
+     "text": "I learn every day."
+    }
+   ],
+   "title": "In language class",
+   "cefr": "A1"
+  },
+  {
+   "topic": "a1jobs",
+   "items": [
+    {
+     "emoji": "💼",
+     "text": "What's your job?"
+    },
+    {
+     "emoji": "🏥",
+     "text": "I work in a hospital."
+    },
+    {
+     "emoji": "🔎",
+     "text": "I'm looking for a job."
+    },
+    {
+     "emoji": "🌅",
+     "text": "I start at seven."
+    },
+    {
+     "emoji": "🏖️",
+     "text": "I'm on vacation."
+    },
+    {
+     "emoji": "❤️",
+     "text": "I like my job."
+    }
+   ],
+   "title": "Talking about jobs",
+   "cefr": "A1"
+  },
+  {
+   "topic": "a2money",
+   "items": [
+    {
+     "emoji": "🏦",
+     "text": "I'd like to open an account."
+    },
+    {
+     "emoji": "🏧",
+     "text": "Where is the ATM?"
+    },
+    {
+     "emoji": "💳",
+     "text": "I've lost my card."
+    },
+    {
+     "emoji": "💸",
+     "text": "I'd like to transfer money."
+    },
+    {
+     "emoji": "✍️",
+     "text": "Where do I have to sign?"
+    },
+    {
+     "emoji": "🧾",
+     "text": "Can I have a receipt?"
+    }
+   ],
+   "title": "At the bank",
+   "cefr": "A2"
+  },
+  {
+   "topic": "a2health",
+   "items": [
+    {
+     "emoji": "💊",
+     "text": "I need something for a cough."
+    },
+    {
+     "emoji": "📄",
+     "text": "Here is my prescription."
+    },
+    {
+     "emoji": "🤧",
+     "text": "I've caught a cold."
+    },
+    {
+     "emoji": "🕐",
+     "text": "How often should I take it?"
+    },
+    {
+     "emoji": "🥜",
+     "text": "I'm allergic to nuts."
+    },
+    {
+     "emoji": "🌷",
+     "text": "Get well soon!"
+    }
+   ],
+   "title": "At the pharmacy",
+   "cefr": "A2"
+  },
+  {
+   "topic": "a2sport",
+   "items": [
+    {
+     "emoji": "💪",
+     "text": "I go to the gym twice a week."
+    },
+    {
+     "emoji": "⚽",
+     "text": "Who is playing today?"
+    },
+    {
+     "emoji": "🏆",
+     "text": "We won!"
+    },
+    {
+     "emoji": "🏊",
+     "text": "Can you swim?"
+    },
+    {
+     "emoji": "😮‍💨",
+     "text": "I need a break."
+    },
+    {
+     "emoji": "🚴",
+     "text": "Do you want to come along?"
+    }
+   ],
+   "title": "Sports and fitness",
+   "cefr": "A2"
+  },
+  {
+   "topic": "a2feel",
+   "items": [
+    {
+     "emoji": "😴",
+     "text": "I'm really tired."
+    },
+    {
+     "emoji": "😄",
+     "text": "I'm looking forward to it!"
+    },
+    {
+     "emoji": "😟",
+     "text": "I'm worried about you."
+    },
+    {
+     "emoji": "😡",
+     "text": "Why are you angry?"
+    },
+    {
+     "emoji": "🙏",
+     "text": "I'm sorry."
+    },
+    {
+     "emoji": "🌟",
+     "text": "I'm proud of you!"
+    }
+   ],
+   "title": "Talking about feelings",
+   "cefr": "A2"
+  },
+  {
+   "topic": "a2dir",
+   "items": [
+    {
+     "emoji": "⬆️",
+     "text": "Go straight ahead."
+    },
+    {
+     "emoji": "⬅️",
+     "text": "Turn left at the corner."
+    },
+    {
+     "emoji": "🚦",
+     "text": "Turn right at the traffic light."
+    },
+    {
+     "emoji": "🌉",
+     "text": "Go across the bridge."
+    },
+    {
+     "emoji": "🚶",
+     "text": "It's five minutes on foot."
+    },
+    {
+     "emoji": "🗺️",
+     "text": "I'm lost."
+    }
+   ],
+   "title": "Giving directions",
+   "cefr": "A2"
+  },
+  {
+   "topic": "a2office",
+   "items": [
+    {
+     "emoji": "📅",
+     "text": "I have an appointment at nine."
+    },
+    {
+     "emoji": "📝",
+     "text": "I need this form."
+    },
+    {
+     "emoji": "🪪",
+     "text": "Here is my ID."
+    },
+    {
+     "emoji": "📂",
+     "text": "Which documents do I need?"
+    },
+    {
+     "emoji": "🤝",
+     "text": "Can you help me, please?"
+    },
+    {
+     "emoji": "⏳",
+     "text": "How long does it take?"
+    }
+   ],
+   "title": "At a public office",
+   "cefr": "A2"
   }
  ]
 }

@@ -51,6 +51,7 @@ jobs:
           restore-keys: ig-emoji-v1-
       - name: Render
         env:
+          SCHED: ${{ github.event.schedule }}   # yuva, gecikmeden etkilenmesin
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # sadece banka bitince yedek
         run: python ig_en.py --ui tr ${{ inputs.format && format('--format {0}', inputs.format) || '' }} ${{ inputs.topic && format('--topic {0}', inputs.topic) || '' }}
       - name: Commit history

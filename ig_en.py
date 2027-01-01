@@ -203,7 +203,7 @@ U = {'en': dict(practice='Practice your English', i='I say', you='You say', q4='
                 wlr='İzle · Dinle · Tekrarla', say='Sen söyle!', got='Hepsini bildin mi?', new='Hangisi yeniydi?')}
 U['ar'] = dict(practice='تدرّب على الإنجليزية', i='أنا أقول', you='أنت تقول', q4='هل تعرف الإجابات الأربع؟', turn='دورك!',
                YOU='أنت', send='أرسلها لصديق يتعلم الإنجليزية!', words='أكثر من {n} كلمة مجانًا', app='تطبيق فينك - الرابط في البايو',
-               wlr='شاهد، استمع، كرّر', say='قلها!', got='هل عرفتها كلها؟', new='أي كلمة كانت جديدة عليك؟')
+               wlr='شاهد، استمع، كرّر', say='قلها!', got='هل عرفتها كلها؟', new='أي جملة كانت جديدة عليك؟')
 # 12-16: kapanış = takip et + uygulamayı indir (hesap adı, düğme, indir satırı, alt satır)
 FOLLOW = {'tr': ('@getfenek', 'Takip et', 'Uygulamayı ücretsiz indir', 'Link profilde'),
           'en': ('@fenek.english', 'Follow', 'Get the free app', 'Link in bio'),
@@ -214,18 +214,18 @@ AR_TAGS = ['#تعلم_الانجليزية', '#انجليزي', '#اللغة_ا�
 HIST_AR = HERE / 'ig_history_ar.json'
 U['pt'] = dict(practice='Pratique seu inglês', i='Eu digo', you='Você diz', q4='Você acerta as 4?', turn='Sua vez!',
                YOU='VOCÊ', send='Mande para um amigo que estuda inglês!', words='{n}+ palavras · grátis', app='App Fenek · link na bio',
-               wlr='Assista · Ouça · Repita', say='Fale!', got='Acertou todas?', new='Qual palavra era nova pra você?')
+               wlr='Assista · Ouça · Repita', say='Fale!', got='Acertou todas?', new='Qual frase era nova pra você?')
 # 12-10: yerel hesaplar (İngilizce kelime + yerel anlam, yerel ses/arayüz/açıklama). Yeni dil = buraya bir satır + U[...]
 LOC = {
-    'ar': dict(unit='كلمات إنجليزية', voice=AR_VOICE, outro='تابعنا لكلمات جديدة كل يوم، وحمّل تطبيق فينك مجانًا!', tags=AR_TAGS,
+    'ar': dict(unit='جمل إنجليزية', voice=AR_VOICE, outro='تابعنا لجمل جديدة كل يوم، وحمّل تطبيق فينك مجانًا!', tags=AR_TAGS,
                hist=HIST_AR, channel='Fenek Arabic',
-               body='استمع وكرّر كل كلمة بصوت عالٍ 🗣️ احفظ المنشور 📌\n📩 أرسله لصديق يتعلم الإنجليزية!\nتعلّم الإنجليزية مجانًا مع Fenek 🦊 الرابط في البايو\n💬 اكتب «ابدأ» في التعليقات وسأرسل لك الرابط',
-               comment='أي كلمة كانت جديدة عليك؟ اكتبها في التعليقات 👇 تابعنا لكلمات جديدة كل يوم 🦊'),
-    'pt': dict(unit='palavras em inglês', voice='pt-BR-FranciscaNeural', outro='Siga para aprender inglês todo dia, e baixe grátis o app Fenek!',
+               body='استمع وكرّر كل جملة بصوت عالٍ 🗣️ احفظ المنشور 📌\n📩 أرسله لصديق يتعلم الإنجليزية!\nتعلّم الإنجليزية مجانًا مع Fenek 🦊 الرابط في البايو\n💬 اكتب «ابدأ» في التعليقات وسأرسل لك الرابط',
+               comment='أي جملة كانت جديدة عليك؟ اكتبها في التعليقات 👇 تابعنا لجمل جديدة كل يوم 🦊'),
+    'pt': dict(unit='frases em inglês', voice='pt-BR-FranciscaNeural', outro='Siga para aprender inglês todo dia, e baixe grátis o app Fenek!',
                tags=['#aprenderingles', '#ingles', '#inglesonline', '#dicasdeingles', '#vocabularioingles'],
                hist=HERE / 'ig_history_pt.json', channel='Fenek Brasil',
-               body='Ouça e repita cada palavra em voz alta 🗣️ Salve o post 📌\n📩 Mande para um amigo que estuda inglês!\nAprenda inglês grátis com o Fenek 🦊 link na bio\n💬 Comente COMEÇAR e eu te mando o link por DM',
-               comment='Qual palavra era nova pra você? Escreva aqui 👇 Siga para novas palavras todo dia 🦊'),
+               body='Ouça e repita cada frase em voz alta 🗣️ Salve o post 📌\n📩 Mande para um amigo que estuda inglês!\nAprenda inglês grátis com o Fenek 🦊 link na bio\n💬 Comente COMEÇAR e eu te mando o link por DM',
+               comment='Qual frase era nova pra você? Escreva aqui 👇 Siga para novas frases todo dia 🦊'),
 }
 TR_VOICE = 'tr-TR-EmelNeural'
 TR_TAGS = ['#almanca', '#almancaöğreniyorum', '#almanya', '#deutschlernen', '#dilöğren']
@@ -844,8 +844,8 @@ def main_tr(a):
         now = datetime.now(timezone.utc)   # 12-05: sabah (09 UTC) da Türkçe; sabah sırası 2 gün kaydırılır → aynı gün farklı format
         # 12-10 (IG verisi: '6 Almanca cümle' ve diyalog/yazılı videoları en çok kaydedilen/erişilen): 7 günlük sıra,
         # 14 yuvada cümle 6, eski usul (diyalog sahnesi + yazılı dönemi başlıkları, videos.yml) 4, oyun 2, skeç 2.
-        SEQ = ('cumle', 'eski', 'oyun', 'cumle', 'eski', 'skit', 'cumle')
-        fmt = SEQ[(now.timetuple().tm_yday + (2 if now.hour < 10 else 0)) % 7]   # +2: aynı gün iki yuva hiç aynı format olmaz
+        SEQ = ('cumle', 'eski', 'oyun', 'cumle', 'eski', 'cumle', 'cumle')   # 2027-01-01: skeç çıktı (ort. 38 erişim), cümle 8/14
+        fmt = SEQ[(now.timetuple().tm_yday + (2 if (os.environ.get('SCHED') or '').startswith('23 4 ') or (not os.environ.get('SCHED') and now.hour < 10) else 0)) % 7]   # +2: aynı gün iki yuva hiç aynı format olmaz
         if fmt == 'eski':
             print('[ig_tr] bugün eski usul (fenek-shorts videosu) → üretim yok'); return
     if fmt not in ('oyun', 'cumle', 'skit'):
@@ -883,19 +883,25 @@ def main_tr(a):
 
 
 def main_loc(a):
-    """12-10: yerel hesaplar (@fenek.arabic, @fenek.ingles…): İngilizce kelime kartı + yerel anlam/ses/arayüz.
+    """12-10: yerel hesaplar (@fenek.arabic, @fenek.ingles…): günlük İngilizce cümle + yerel anlam/ses/arayüz.
     Konu sırası course.json (A1→), geçmiş LOC[ui]['hist']."""
     global UI
     UI = a.ui
     C = LOC[UI]
     hist = json.loads(C['hist'].read_text(encoding='utf-8')) if C['hist'].exists() else {'used': []}
-    ts = [u for u in topics() if u['title'].get(UI)]
-    t = next(u for u in ts if u['id'] == a.topic) if a.topic else \
-        next((u for u in ts if u['id'] not in hist['used']), None) or ts[len(hist['used']) % len(ts)]
-    items = [{'emoji': w['emoji'], 'text': w['en'], 'tr': w[UI]} for w in t['words']
-             if w.get('en') and w.get(UI) and w.get('emoji') and len(w['en']) <= 22][:N_WORDS]
-    work = HERE / 'output' / f"ig-{UI}-kelime-{t['id']}"
-    mp4, total = make_cards(t, 'en', 'kelime', items, work)
+    # 2027-01-01: kelime kartı (ort. 2-4 erişim) yerine günlük cümle (content/ig_bank_loc.json)
+    bank = json.loads((HERE / 'content' / 'ig_bank_loc.json').read_text(encoding='utf-8'))['cumle']
+    used = hist.setdefault('used_cumle', [])
+    if a.topic:
+        e = next(b for b in bank if b['topic'] == a.topic)
+    else:
+        e = next((b for b in bank if b['topic'] not in used), None)
+        if e is None:                                # banka bitti → baştan (yeni set yazılana kadar)
+            used.clear(); e = bank[0]
+    t = dict(next(u for u in topics() if u['id'] == e['topic']), cefr=e['cefr'])
+    items = [{'emoji': i['emoji'], 'text': i['text'], 'tr': i[UI]} for i in e['items']]
+    work = HERE / 'output' / f"ig-{UI}-cumle-{t['id']}"
+    mp4, total = make_cards(t, 'en', 'cumle', items, work)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     (out / 'video.mp4').write_bytes(mp4.read_bytes())
     head = f"{len(items)} {C['unit']}: {t['title'][UI]}"
@@ -903,11 +909,11 @@ def main_loc(a):
     ig = f"{head} 🇬🇧\n\n{lines}\n\n{C['body']}\n\n" + ' '.join(C['tags'])
     (out / 'post.json').write_text(json.dumps({
         'channel': C['channel'], 'title': head, 'instagram': ig, 'tiktok': '', 'tags': C['tags'], 'comment': C['comment'],
-        'lang': 'en', 'format': 'kelime', 'topic': t['id']}, ensure_ascii=False, indent=1), encoding='utf-8')
+        'lang': 'en', 'format': 'cumle', 'topic': t['id']}, ensure_ascii=False, indent=1), encoding='utf-8')
     if not a.no_history:
-        hist['used'].append(t['id']); hist['last'] = datetime.now(timezone.utc).isoformat()
+        used.append(t['id']); hist['last'] = datetime.now(timezone.utc).isoformat()
         C['hist'].write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(f'[ig_{UI}] kelime: {t["id"]} ({total:.1f} sn) → {out / "video.mp4"}')
+    print(f'[ig_{UI}] cumle: {t["id"]} ({total:.1f} sn) → {out / "video.mp4"}')
 
 
 def main():

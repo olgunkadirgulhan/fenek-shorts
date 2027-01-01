@@ -829,6 +829,450 @@
      "tr": "Sinemaya gidelim mi?"
     }
    ]
+  },
+  {
+   "topic": "a1time",
+   "title": "Saat ve zaman",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🕒",
+     "text": "Wie spät ist es?",
+     "tr": "Saat kaç?"
+    },
+    {
+     "emoji": "🕗",
+     "text": "Es ist acht Uhr.",
+     "tr": "Saat sekiz."
+    },
+    {
+     "emoji": "⏳",
+     "text": "Ich habe heute keine Zeit.",
+     "tr": "Bugün vaktim yok."
+    },
+    {
+     "emoji": "📅",
+     "text": "Bis morgen!",
+     "tr": "Yarın görüşürüz!"
+    },
+    {
+     "emoji": "🚪",
+     "text": "Wann macht es auf?",
+     "tr": "Ne zaman açılıyor?"
+    },
+    {
+     "emoji": "🏃",
+     "text": "Wir sind zu spät!",
+     "tr": "Çok geç kaldık!"
+    }
+   ]
+  },
+  {
+   "topic": "a1food",
+   "title": "Yemek",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "😋",
+     "text": "Ich habe Hunger.",
+     "tr": "Acıktım."
+    },
+    {
+     "emoji": "💧",
+     "text": "Ich habe Durst.",
+     "tr": "Susadım."
+    },
+    {
+     "emoji": "🍕",
+     "text": "Was isst du am liebsten?",
+     "tr": "En çok ne yemeyi seversin?"
+    },
+    {
+     "emoji": "🥩",
+     "text": "Ich esse kein Fleisch.",
+     "tr": "Et yemiyorum."
+    },
+    {
+     "emoji": "🌶️",
+     "text": "Das ist mir zu scharf.",
+     "tr": "Bu bana çok acı."
+    },
+    {
+     "emoji": "🍽️",
+     "text": "Guten Appetit!",
+     "tr": "Afiyet olsun!"
+    }
+   ]
+  },
+  {
+   "topic": "a1home",
+   "title": "Evde",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🏠",
+     "text": "Komm bitte rein!",
+     "tr": "Lütfen içeri gel!"
+    },
+    {
+     "emoji": "🔑",
+     "text": "Wo sind meine Schlüssel?",
+     "tr": "Anahtarlarım nerede?"
+    },
+    {
+     "emoji": "🚿",
+     "text": "Wo ist das Bad?",
+     "tr": "Banyo nerede?"
+    },
+    {
+     "emoji": "💡",
+     "text": "Mach bitte das Licht an.",
+     "tr": "Işığı aç lütfen."
+    },
+    {
+     "emoji": "🪟",
+     "text": "Kannst du das Fenster zumachen?",
+     "tr": "Pencereyi kapatabilir misin?"
+    },
+    {
+     "emoji": "🛋️",
+     "text": "Fühl dich wie zu Hause!",
+     "tr": "Kendini evinde hisset!"
+    }
+   ]
+  },
+  {
+   "topic": "a1transport",
+   "title": "Otobüs ve tren",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🎫",
+     "text": "Eine Fahrkarte nach Berlin, bitte.",
+     "tr": "Berlin'e bir bilet, lütfen."
+    },
+    {
+     "emoji": "🚆",
+     "text": "Wann fährt der Zug ab?",
+     "tr": "Tren ne zaman kalkıyor?"
+    },
+    {
+     "emoji": "🔄",
+     "text": "Muss ich umsteigen?",
+     "tr": "Aktarma yapmam gerekiyor mu?"
+    },
+    {
+     "emoji": "💺",
+     "text": "Ist dieser Platz noch frei?",
+     "tr": "Burası boş mu?"
+    },
+    {
+     "emoji": "⏰",
+     "text": "Der Bus hat Verspätung.",
+     "tr": "Otobüs gecikti."
+    },
+    {
+     "emoji": "🚏",
+     "text": "Ich steige hier aus.",
+     "tr": "Ben burada iniyorum."
+    }
+   ]
+  },
+  {
+   "topic": "a1school",
+   "title": "Kursta",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "🙋",
+     "text": "Ich habe eine Frage.",
+     "tr": "Bir sorum var."
+    },
+    {
+     "emoji": "🤷",
+     "text": "Ich verstehe das nicht.",
+     "tr": "Bunu anlamıyorum."
+    },
+    {
+     "emoji": "🐢",
+     "text": "Bitte sprechen Sie langsam.",
+     "tr": "Lütfen yavaş konuşun."
+    },
+    {
+     "emoji": "✍️",
+     "text": "Wie schreibt man das?",
+     "tr": "Bu nasıl yazılıyor?"
+    },
+    {
+     "emoji": "❓",
+     "text": "Was bedeutet dieses Wort?",
+     "tr": "Bu kelime ne demek?"
+    },
+    {
+     "emoji": "🎯",
+     "text": "Ich lerne jeden Tag.",
+     "tr": "Her gün öğreniyorum."
+    }
+   ]
+  },
+  {
+   "topic": "a1jobs",
+   "title": "Meslek ve iş",
+   "cefr": "A1",
+   "items": [
+    {
+     "emoji": "💼",
+     "text": "Was sind Sie von Beruf?",
+     "tr": "Mesleğiniz ne?"
+    },
+    {
+     "emoji": "🏥",
+     "text": "Ich arbeite im Krankenhaus.",
+     "tr": "Hastanede çalışıyorum."
+    },
+    {
+     "emoji": "🔎",
+     "text": "Ich suche Arbeit.",
+     "tr": "İş arıyorum."
+    },
+    {
+     "emoji": "🌅",
+     "text": "Ich fange um sieben an.",
+     "tr": "Yedide başlıyorum."
+    },
+    {
+     "emoji": "🏖️",
+     "text": "Ich habe Urlaub.",
+     "tr": "İzindeyim."
+    },
+    {
+     "emoji": "❤️",
+     "text": "Meine Arbeit gefällt mir.",
+     "tr": "İşimi seviyorum."
+    }
+   ]
+  },
+  {
+   "topic": "a2money",
+   "title": "Bankada",
+   "cefr": "A2",
+   "items": [
+    {
+     "emoji": "🏦",
+     "text": "Ich möchte ein Konto eröffnen.",
+     "tr": "Hesap açmak istiyorum."
+    },
+    {
+     "emoji": "🏧",
+     "text": "Wo ist der Geldautomat?",
+     "tr": "Bankamatik nerede?"
+    },
+    {
+     "emoji": "💳",
+     "text": "Ich habe meine Karte verloren.",
+     "tr": "Kartımı kaybettim."
+    },
+    {
+     "emoji": "💸",
+     "text": "Ich möchte Geld überweisen.",
+     "tr": "Para havale etmek istiyorum."
+    },
+    {
+     "emoji": "✍️",
+     "text": "Wo muss ich unterschreiben?",
+     "tr": "Nereyi imzalamam gerekiyor?"
+    },
+    {
+     "emoji": "🧾",
+     "text": "Kann ich eine Quittung bekommen?",
+     "tr": "Makbuz alabilir miyim?"
+    }
+   ]
+  },
+  {
+   "topic": "a2health",
+   "title": "Eczanede",
+   "cefr": "A2",
+   "items": [
+    {
+     "emoji": "💊",
+     "text": "Ich brauche etwas gegen Husten.",
+     "tr": "Öksürük için bir şey lazım."
+    },
+    {
+     "emoji": "📄",
+     "text": "Hier ist mein Rezept.",
+     "tr": "İşte reçetem."
+    },
+    {
+     "emoji": "🤧",
+     "text": "Ich habe mich erkältet.",
+     "tr": "Üşüttüm."
+    },
+    {
+     "emoji": "🕐",
+     "text": "Wie oft soll ich das nehmen?",
+     "tr": "Bunu ne sıklıkla almalıyım?"
+    },
+    {
+     "emoji": "🥜",
+     "text": "Ich bin gegen Nüsse allergisch.",
+     "tr": "Kuruyemişe alerjim var."
+    },
+    {
+     "emoji": "🌷",
+     "text": "Gute Besserung!",
+     "tr": "Geçmiş olsun!"
+    }
+   ]
+  },
+  {
+   "topic": "a2sport",
+   "title": "Spor",
+   "cefr": "A2",
+   "items": [
+    {
+     "emoji": "💪",
+     "text": "Ich gehe zweimal pro Woche ins Fitnessstudio.",
+     "tr": "Haftada iki kez spor salonuna gidiyorum."
+    },
+    {
+     "emoji": "⚽",
+     "text": "Wer spielt heute?",
+     "tr": "Bugün kim oynuyor?"
+    },
+    {
+     "emoji": "🏆",
+     "text": "Wir haben gewonnen!",
+     "tr": "Kazandık!"
+    },
+    {
+     "emoji": "🏊",
+     "text": "Kannst du schwimmen?",
+     "tr": "Yüzebiliyor musun?"
+    },
+    {
+     "emoji": "😮‍💨",
+     "text": "Ich brauche eine Pause.",
+     "tr": "Molaya ihtiyacım var."
+    },
+    {
+     "emoji": "🚴",
+     "text": "Möchtest du mitkommen?",
+     "tr": "Sen de gelmek ister misin?"
+    }
+   ]
+  },
+  {
+   "topic": "a2feel",
+   "title": "Duygular",
+   "cefr": "A2",
+   "items": [
+    {
+     "emoji": "😴",
+     "text": "Ich bin total müde.",
+     "tr": "Çok yorgunum."
+    },
+    {
+     "emoji": "😄",
+     "text": "Ich freue mich darauf!",
+     "tr": "Dört gözle bekliyorum!"
+    },
+    {
+     "emoji": "😟",
+     "text": "Ich mache mir Sorgen um dich.",
+     "tr": "Senin için endişeleniyorum."
+    },
+    {
+     "emoji": "😡",
+     "text": "Warum bist du sauer?",
+     "tr": "Neden kızgınsın?"
+    },
+    {
+     "emoji": "🙏",
+     "text": "Es tut mir leid.",
+     "tr": "Üzgünüm."
+    },
+    {
+     "emoji": "🌟",
+     "text": "Ich bin stolz auf dich!",
+     "tr": "Seninle gurur duyuyorum!"
+    }
+   ]
+  },
+  {
+   "topic": "a2dir",
+   "title": "Yol tarifi",
+   "cefr": "A2",
+   "items": [
+    {
+     "emoji": "⬆️",
+     "text": "Gehen Sie geradeaus.",
+     "tr": "Düz gidin."
+    },
+    {
+     "emoji": "⬅️",
+     "text": "Biegen Sie an der Ecke links ab.",
+     "tr": "Köşeden sola dönün."
+    },
+    {
+     "emoji": "🚦",
+     "text": "Biegen Sie an der Ampel rechts ab.",
+     "tr": "Trafik ışığından sağa dönün."
+    },
+    {
+     "emoji": "🌉",
+     "text": "Gehen Sie über die Brücke.",
+     "tr": "Köprüden geçin."
+    },
+    {
+     "emoji": "🚶",
+     "text": "Es sind fünf Minuten zu Fuß.",
+     "tr": "Yürüyerek beş dakika."
+    },
+    {
+     "emoji": "🗺️",
+     "text": "Ich habe mich verlaufen.",
+     "tr": "Kayboldum."
+    }
+   ]
+  },
+  {
+   "topic": "a2office",
+   "title": "Resmî dairede",
+   "cefr": "A2",
+   "items": [
+    {
+     "emoji": "📅",
+     "text": "Ich habe um neun einen Termin.",
+     "tr": "Saat dokuzda randevum var."
+    },
+    {
+     "emoji": "📝",
+     "text": "Ich brauche dieses Formular.",
+     "tr": "Bu forma ihtiyacım var."
+    },
+    {
+     "emoji": "🪪",
+     "text": "Hier ist mein Ausweis.",
+     "tr": "İşte kimliğim."
+    },
+    {
+     "emoji": "📂",
+     "text": "Welche Unterlagen brauche ich?",
+     "tr": "Hangi belgeler gerekiyor?"
+    },
+    {
+     "emoji": "🤝",
+     "text": "Können Sie mir bitte helfen?",
+     "tr": "Bana yardım edebilir misiniz?"
+    },
+    {
+     "emoji": "⏳",
+     "text": "Wie lange dauert das?",
+     "tr": "Bu ne kadar sürer?"
+    }
+   ]
   }
  ]
 }
