@@ -12,8 +12,8 @@
   "a1time",
   "a1people"
  ],
- "count": 41,
- "last": "2026-12-31T19:58:05.942788+00:00",
+ "count": 42,
+ "last": "2027-01-01T13:00:13.454572+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -24,7 +24,8 @@
   "travel",
   "work",
   "housing",
-  "clothes"
+  "clothes",
+  "routine"
  ],
  "used_carousel": [
   "greet",
