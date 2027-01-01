@@ -12,8 +12,8 @@
   "a1time",
   "a1people"
  ],
- "count": 42,
- "last": "2027-01-01T13:00:13.454572+00:00",
+ "count": 43,
+ "last": "2027-01-01T19:59:23.339678+00:00",
  "used_oyun": [
   "greet",
   "family",
@@ -41,7 +41,8 @@
   "city",
   "work",
   "routine",
-  "weather"
+  "weather",
+  "hobby"
  ],
  "used_skit": [
   "fliege",
