@@ -11,7 +11,7 @@
   "family",
   "hobby"
  ],
- "last": "2026-12-30T19:46:28.076952+00:00",
+ "last": "2027-01-01T12:57:39.846711+00:00",
  "used_cumle": [
   "greet",
   "cafe",
@@ -19,7 +19,8 @@
   "doctor",
   "shopping",
   "restaurant",
-  "travel"
+  "travel",
+  "work"
  ],
  "used_pinned": [
   "wordlist-1"
